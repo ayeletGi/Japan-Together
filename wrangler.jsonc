@@ -22,7 +22,7 @@
     {
       "binding": "DB",
       "database_name": "japan-together-demo",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "8f85ec72-d099-488d-a0e4-e53600a6f865",
       "migrations_dir": "migrations",
     },
   ],

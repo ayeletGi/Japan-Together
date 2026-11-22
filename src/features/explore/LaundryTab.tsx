@@ -4,12 +4,18 @@ import { paths } from '../../app/router';
 import { Card } from '../../components/Card';
 import { Pill } from '../../components/Pill';
 import { hotels } from '../../data/hotels';
-import { hotelLaundry, laundryEvents, laundryKit, type HotelLaundry } from '../../data/laundry';
+import {
+  hotelLaundry,
+  KOBE_WASH,
+  laundryEvents,
+  laundryKit,
+  OMORI_WASH,
+  type HotelLaundry,
+} from '../../data/laundry';
 import { useContentProps } from '../../i18n';
+import { formatDayDot, formatDayRange } from '../../lib/dates';
 import { directionsUrl } from '../../lib/maps';
 import { PlaceCard, PlaceFact } from './PlaceCard';
-
-const shortDate = (iso: string) => `${Number(iso.slice(8))}.${Number(iso.slice(5, 7))}`;
 
 const planIcons = { planned: CalendarCheck, backup: Clock, optional: Clock, none: CircleSlash };
 const planTones = { planned: 'mint', backup: 'sun', optional: 'gray', none: 'gray' } as const;
@@ -46,7 +52,7 @@ function LaundryCard({ stay, date }: { stay: HotelLaundry; date?: string }) {
           {event?.date && (
             <PlaceFact icon={<Clock size={13} aria-hidden="true" />}>
               <a className="inline-link" href={paths.day(event.date)} dir="ltr">
-                {shortDate(event.date)} · {event.time}–{event.end}
+                {formatDayDot(event.date)} · {event.time}–{event.end}
               </a>
             </PlaceFact>
           )}
@@ -55,9 +61,7 @@ function LaundryCard({ stay, date }: { stay: HotelLaundry; date?: string }) {
       pills={
         <>
           <Pill tone="gray">
-            <span dir="ltr">
-              {shortDate(hotel.checkIn)}–{shortDate(hotel.checkOut)}
-            </span>
+            <span dir="ltr">{formatDayRange(hotel.checkIn, hotel.checkOut)}</span>
           </Pill>
           <Pill tone={planTones[stay.plan]} icon={<PlanIcon size={12} aria-hidden="true" />}>
             {t(`laundry.plan.${stay.plan}`)}
@@ -86,7 +90,9 @@ export function LaundryTab({ date }: { date?: string }) {
   const list = selected.length ? selected : hotelLaundry;
   return (
     <div className="discover-panel">
-      <p className="discover-note">{t('laundry.intro')}</p>
+      <p className="discover-note">
+        {t('laundry.intro', { first: formatDayDot(KOBE_WASH), second: formatDayDot(OMORI_WASH) })}
+      </p>
       {date && selected.length === 0 && <p className="discover-note">{t('laundry.noneThatDay')}</p>}
       <div className="places">
         {list.map((stay) => (

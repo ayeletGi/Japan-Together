@@ -2,7 +2,7 @@
 
 A trip companion web app for a 17-day itinerary in Japan, built with React, TypeScript and Vite. The interface is bilingual: Hebrew (RTL, default) and English (LTR).
 
-> **Demo copy.** This is a public copy of a private repository. The traveller names, trip year and booking amounts are sample data; the code is the same.
+> **Demo copy.** This is a public copy of a private repository, with sample data. The places, route and hotels are real; the second traveller's name, every amount, the journal, the lists, the receipts and who paid what are invented. The code is the same.
 
 **Status:** all 17 days, 89 activities and every screen are implemented. The app runs on Cloudflare Workers with a D1 (SQLite) database for changes made during the trip (see [Publishing](#publishing)), with a one-file offline copy for use without signal.
 
@@ -17,8 +17,8 @@ npm run dev
 
 | Screen                         | Route                                  |
 | ------------------------------ | -------------------------------------- |
-| Day timeline (any trip day)    | `/#/day/2037-11-04`                    |
-| Day route, leg by leg          | `/#/day/2037-11-04/route`              |
+| Day timeline (any trip day)    | `/#/day/2026-11-04`                    |
+| Day route, leg by leg          | `/#/day/2026-11-04/route`              |
 | Departure planning             | `/#/departures`                        |
 | Trip schedule (month + list)   | `/#/schedule`                          |
 | Discover: vegan food           | `/#/discover/food?date=…&event=…`      |
@@ -107,9 +107,11 @@ scripts/          # Source audit and build-time privacy scan
 
 The app runs on Cloudflare Workers: static files from `dist-web/` are served as they are, and only `/api/*` reaches `worker/index.ts`, which stores changes made during the trip in Cloudflare D1 (SQLite, schema in `migrations/`).
 
-1. Set your own D1 `database_id` in `wrangler.jsonc` and the access codes as Worker secrets (`PIN_DANA`, `PIN_NOA`, `PIN_CLAUDE`).
-2. `npx wrangler d1 migrations apply japan-together-demo --remote`, then `npx wrangler deploy` (it runs `npm run build:web` first).
-3. `npm run build:artifact` also writes `dist/japan-together-offline.html`, a single file with everything inlined for use without signal.
+1. `npx wrangler d1 create japan-together-demo`, and put its `database_id` in `wrangler.jsonc`.
+2. Set the access codes as Worker secrets: `npx wrangler secret put PIN_AYELET` (and `PIN_FLORA`, `PIN_CLAUDE`).
+3. `npx wrangler d1 migrations apply japan-together-demo --remote`.
+4. Load the sample data: `npm run live -- seed-sql > seed.sql`, then `npx wrangler d1 execute japan-together-demo --remote --file seed.sql`.
+5. `npx wrangler deploy` (it runs `npm run build:web` first). The site then works offline too: its service worker caches every built file.
 
 ## Privacy
 

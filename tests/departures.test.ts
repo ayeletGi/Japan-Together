@@ -42,12 +42,12 @@ describe('confirmed attraction departures', () => {
     expect(departureFor({ id: 'd4-01', status: 'confirmed' })?.leave).toBe('08:45');
     expect(events.find((event) => event.id === 'd4-01')?.time).toBe('10:00');
     expect(departureFor({ id: 'd10-05', status: 'confirmed' })).toBeUndefined();
-    const html = renderToStaticMarkup(React.createElement(DayPage, { date: '2037-11-04' }));
-    expect(html.match(/class="plan-row/g) ?? []).toHaveLength(7);
+    const html = renderToStaticMarkup(React.createElement(DayPage, { date: '2026-11-04' }));
+    expect(html.match(/class="plan-row/g) ?? []).toHaveLength(6);
     expect(html).toContain('08:45');
     const overview = renderToStaticMarkup(React.createElement(DeparturesPage));
     expect(overview.match(/class="leave-block"/g) ?? []).toHaveLength(6);
-    expect(overview).toContain('שעת פתיחת הפארק ל־10.11 לא אומתה כאן');
+    expect(overview).toContain('הפארק פתוח ב־10.11 מ־09:00 עד 21:00');
   });
   it('links to the correct hotel and venue, with a current-location option for the spa', () => {
     for (const plan of departurePlans) {

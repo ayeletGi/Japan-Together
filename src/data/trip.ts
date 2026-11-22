@@ -2,18 +2,12 @@ import { laundryEvents, laundryTags } from './laundry';
 import { luggageEvents } from './luggage';
 import raw from './trip-days.json';
 import { liveChanges, onLiveChange, type EventChange, type LiveChanges } from './live';
+import { TRIP } from './tripDates';
 import type { TripDay, TripEvent } from './types';
-import { addDays, daysBetween, japanToday, toMinutes, wallClock, type TimeZone } from '../lib/time';
+import { addDays, japanToday, toMinutes, wallClock, type TimeZone } from '../lib/time';
 import { ISRAEL_TZ, JAPAN_TZ } from '../lib/time';
 
-const START = '2037-11-02';
-const END = '2037-11-18';
-
-export const TRIP = {
-  start: START,
-  end: END,
-  dayCount: daysBetween(START, END) + 1,
-} as const;
+export { TRIP };
 
 /** The original meal notes point to a separate hours table; the meal card shows those hours itself. */
 const HOURS_POINTER =
@@ -92,6 +86,20 @@ export function getEvent(id: string): TripEvent | undefined {
   return allEvents.find((event) => event.id === id);
 }
 
+/**
+ * The day of an activity in the original plan. Later changes never move an activity to another day,
+ * and this still answers for one they removed; an unknown id is a typo, so it throws.
+ */
+export function plannedDate(eventId: string): string {
+  const date = (raw as { days: TripDay[] }).days.find((day) =>
+    day.events.some((event) => event.id === eventId),
+  )?.date;
+  if (!date) throw new Error(`No activity ${eventId} in the original plan`);
+  return date;
+}
+
+export const isConfirmed = (event: TripEvent) => event.status === 'confirmed';
+
 export function isTripDate(date: string): boolean {
   return tripDates.includes(date);
 }
@@ -100,7 +108,7 @@ export function isTripDate(date: string): boolean {
  * The clock a day is lived by. The departure day happens in Israel (the flight leaves at 19:00
  * Israel time, when it is already the next day in Japan); every other day is lived in Japan.
  */
-const dayZones: Record<string, TimeZone> = { [START]: ISRAEL_TZ };
+const dayZones: Record<string, TimeZone> = { [TRIP.start]: ISRAEL_TZ };
 
 export function dayTimeZone(date: string): TimeZone {
   return dayZones[date] ?? JAPAN_TZ;
@@ -116,7 +124,7 @@ export function tripToday(now: Date = new Date()): string {
   );
 }
 
-/** The day the app opens on: today during the trip, otherwise the first day. */
+/** The day the Today tab opens on: today during the trip, otherwise the first day. */
 export function defaultDate(now: Date = new Date()): string {
   const today = tripToday(now);
   return isTripDate(today) ? today : TRIP.start;
@@ -156,7 +164,6 @@ const untimedOrder: Record<string, string> = {
   'd11-01': '09:00',
   'd13-05': '17:00',
   'd14-01': '09:00',
-  'd14-02': '20:50',
   'd15-01': '09:00',
   'd16-01': '08:05',
   'd16-02': '12:30',
@@ -165,7 +172,7 @@ const untimedOrder: Record<string, string> = {
   'd17-02': '12:30',
   'shuttle-back-17': '21:00',
   'd18-01': '09:00',
-  'd18-02': '10:00',
+  'd18-02': '11:03',
 };
 
 export function sortKey(event: TripEvent): number {

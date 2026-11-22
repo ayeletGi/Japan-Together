@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../i18n';
-import { checklistGroups } from '../checklist/items';
+import { checklistGroups } from '../../data/checklist';
 import { isCategoryKey, isTranslatedCategory, type List } from './lists';
 
 /**

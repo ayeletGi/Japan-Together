@@ -52,7 +52,7 @@ function ShoppingDaySection({
         <div>
           <span className="shopping-day-date">{formatWeekdayDayMonth(day.date, lang)}</span>
           <h2 id={`shop-${day.date}`}>
-            <bdi>{day.area}</bdi>
+            <bdi {...content}>{day.area}</bdi>
           </h2>
         </div>
         <a className="text-link" href={paths.day(day.date)}>
@@ -120,7 +120,7 @@ function ShoppingDaySection({
             {day.hours.map((entry) => (
               <li key={entry.name}>
                 <strong>
-                  <bdi>{entry.name}</bdi>
+                  <bdi {...content}>{entry.name}</bdi>
                 </strong>{' '}
                 <span dir="auto">{entry.hours}</span>
                 {entry.note && <small> · {entry.note}</small>}{' '}

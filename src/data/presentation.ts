@@ -1,4 +1,9 @@
 import type { EventPresentation } from './types';
+import { formatDayDot } from '../lib/dates';
+import { hotels } from './hotels';
+import { trainToTokyo } from './journeys';
+import { luggageDays } from './luggage';
+import { HE_NAMES } from './travellers';
 
 /**
  * Friendly display copy per event ID. Events without an entry show their source title and note;
@@ -7,7 +12,7 @@ import type { EventPresentation } from './types';
 export const eventPresentation: Record<string, EventPresentation> = {
   'd2-01': {
     title: 'ממריאות ליפן ✈︎',
-    description: 'LY91 מנתב״ג. מגיעות עם מרווח לצ׳ק־אין ולביטחון.',
+    description: 'LY91 מנתב״ג T3. הצ׳ק־אין כבר בוצע: מוסרות מזוודות וממשיכות לבידוק.',
   },
   'd3-01': {
     title: 'נוחתות בנריטה',
@@ -34,18 +39,14 @@ export const eventPresentation: Record<string, EventPresentation> = {
     description:
       'מסיימות את הסיבוב בגינזה בארוחה. טבעוני לפי התכנון המקורי; שעות הפעילות דורשות אימות.',
   },
-  'gym-2037-11-04': {
-    title: 'עוד קצת אנרגיה? אימון במלון',
-    description:
-      'אימון אופציונלי ראשון לשבוע. שעות, ציוד ותנאי כניסה לפי התכנון המקורי — נדרש אימות.',
-  },
+
   'd5-03': {
     title: 'שינקנסן לקובה',
     description: 'NOZOMI 53 משינגאווה. להיות בשערים עד 16:45, עם QR מ־SmartEX או IC משויך.',
   },
   'd6-03': {
     title: 'חזרה למלון והכנות לשבת',
-    description: 'זמן רגוע להתארגן לפני הדלקת נרות. הכביסה עברה לבוקר יום ראשון 8.11.',
+    description: `זמן רגוע להתארגן לפני הדלקת נרות. הכביסה עברה לבוקר יום ראשון ${formatDayDot(hotels.kobe.checkOut)}.`,
   },
   'd6-04': {
     title: 'ליל שבת בחב״ד קובה',
@@ -69,7 +70,7 @@ export const eventPresentation: Record<string, EventPresentation> = {
   },
   'd11-04': {
     title: 'שינקנסן חזרה לטוקיו',
-    description: 'NOZOMI 46 משין־אוסקה. להיות באזור הרציף עד 18:00.',
+    description: `${trainToTokyo.number} משין־אוסקה ב־${trainToTokyo.depart.clock} (מתחילה שם). להיות באזור הרציף עד ${trainToTokyo.platformBy}. קרון ${trainToTokyo.seating.car}, מושבים ${trainToTokyo.seating.pair}: פוג׳י בצד שמאל, מחלון 14E.`,
   },
   'd12-04': {
     title: 'ספא ראש ב־Shibuya ANNEX',
@@ -90,36 +91,30 @@ export const eventPresentation: Record<string, EventPresentation> = {
   },
   'laundry-osaka-backup': {
     title: 'כביסה קטנה — רק אם צריך',
-    description: 'גיבוי בלבד, אם חסרים בגדים לפני הימים באומורי. מכונה אחת לפני הצ׳ק־אאוט.',
-  },
-  'laundry-oriental': {
-    title: 'כביסה לפני דיסני',
     description:
-      'מיד אחרי הצ׳ק־אין, בחדר הכביסה ליד הדלפק. תשלום באשראי או QR בלבד, בלי צורך באבקה. מה שלא התייבש — לתלות בחדר.',
+      'גיבוי בלבד, אם חסרים בגדים לפני הימים באומורי. מכונה אחת, לפני ששולחות את המזוודות.',
   },
-  'luggage-narita-sameday': {
-    title: 'מזוודות מנריטה ישר למלון',
+  'laundry-omori': {
+    title: 'כביסה לפני שליחת המזוודות',
     description:
-      'אופציה: דלפק SAGAWA באולם ההגעה, עד 14:00. המזוודות מחכות ב־Shinagawa Prince, ואתן אוכלות בלעדיהן.',
+      'ב־07:00 במכבסה הציבורית ליד המלון באומורי. הבגדים הנקיים נכנסים למזוודות שנשלחות ב־10:30, והתיק ליום נשאר קטן.',
   },
+
   'luggage-to-kobe': {
     title: 'מזוודות לקובה',
-    description:
-      'אופציה: להשאיר בדלפק לפני היציאה. מגיעות ל־CANDEO Kobe ב־5.11, ושוב לא צריך לחזור למלון לפני השינקנסן.',
+    description: `אופציה: להשאיר בדלפק לפני היציאה. מגיעות ל־${hotels.kobe.shortName} ב־${formatDayDot(hotels.kobe.checkIn)}, ושוב לא צריך לחזור למלון לפני השינקנסן.`,
   },
   'luggage-kobe-osaka': {
-    title: 'מזוודות איתנו',
-    description: 'רכבת קצרה לאוסקה, אז לא שולחות. משאירות בדלפק של CANDEO Osaka Namba עד הצ׳ק־אין.',
+    title: 'מזוודות לאוסקה',
+    description: `איתנו ב־Hanshin, ומשאירות בדלפק של ${hotels.osakaNamba.shortName}. אם הידית של ${HE_NAMES.flora} עדיין שבורה — מזוודה חדשה בקובה עד ${formatDayDot(luggageDays.suitcaseBy)}.`,
   },
   'luggage-to-omori': {
     title: 'מזוודות לאומורי',
-    description:
-      'מומלץ: להשאיר בדלפק לפני USJ. מגיעות ל־MYSTAYS Omori ב־11.11, ויום המעבר בלי מזוודות.',
+    description: `להשאיר בדלפק בצ׳ק־אאוט. מגיעות ל־${hotels.omori.shortName} ב־${formatDayDot(luggageDays.omoriArrives)} (לכל המאוחר ${formatDayDot(luggageDays.omoriLatest)}), ויום המעבר בלי מזוודות.`,
   },
   'luggage-to-oriental': {
     title: 'מזוודות למלון בדיסני',
-    description:
-      'אופציה: לשלוח בצ׳ק־אאוט. מגיעות ל־Oriental ב־16.11, ולא צריך לחזור לאומורי לאסוף אותן.',
+    description: `אופציה: לשלוח בצ׳ק־אאוט. מגיעות ל־${hotels.orientalTokyoBay.shortName} ב־${formatDayDot(luggageDays.orientalArrives)}, ולא צריך לחזור לאומורי לאסוף אותן.`,
   },
   'd16-01': {
     title: 'יום ב־Tokyo Disneyland',
@@ -128,6 +123,10 @@ export const eventPresentation: Record<string, EventPresentation> = {
   'd17-01': {
     title: 'יום ב־Tokyo DisneySea',
     description: 'שני כרטיסים, QR נפרד לכל אחת.',
+  },
+  'd18-02': {
+    title: '🚌 אוטובוס לימוזינה לנריטה T1',
+    description: 'מוזמן ושולם לשתיכן. מראות לנהג את ה־QR מקישור ההזמנה.',
   },
   'd18-03': {
     title: 'טסות הביתה',

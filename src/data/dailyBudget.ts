@@ -2,9 +2,14 @@
  * The daily budget, per person: what is still to pay in Japan each day (food, things paid on the
  * spot, shopping in the day's area), plus local rides and luggage forwarding. Prepaid bookings
  * (flights, hotels, teamLab, USJ, Disney, the Shinkansen on SmartEX, Chabad Shabbat meals, UZU
- * Kyoto) are left out. Built 19.10.2026: prices with a `source` were checked online then; every
- * other price is an estimate by the kind of place, and shopping amounts are targets we chose.
+ * Kyoto, the Airport Limousine to Narita) are not in the days' lists; `PREPAID_DAYS` puts each of them
+ * on the days it covers, so the day's line can show them apart. Built 19.10.2026: prices with a `source`
+ * were checked online then; every other price is an estimate by the kind of place, and shopping
+ * amounts are targets we chose.
  */
+
+import { hotels, nightDates } from './hotels';
+import { TRIP } from './trip';
 
 export type DailyKind = 'food' | 'extra' | 'shop';
 
@@ -34,7 +39,7 @@ export interface DailyDay {
   foodBudget: number;
   /** Local rides, yen per person, at Suica fares unless `notSuica`. */
   rides: number;
-  /** Part of `rides` that is not on Suica (the N'EX and the limousine), paid by card. */
+  /** Part of `rides` that is not on Suica (the N'EX), paid by card. */
   notSuica?: number;
   /** Forwarding one regular suitcase, yen per person. */
   luggage?: {
@@ -52,6 +57,29 @@ export const POCKET_YEN = 1_000;
 /** Emergency cash to carry, per person, outside the budget. */
 export const EMERGENCY_YEN = 10_000;
 
+/**
+ * The days each booking paid in advance covers (expense id → dates): a hotel by its nights, the
+ * Tokyo Chabad meals over Friday and Shabbat, the flight on the day we fly each way. Bookings paid on the day (the kimono, the head spa) are in the lists.
+ */
+export const PREPAID_DAYS: Record<string, string[]> = {
+  flight: [TRIP.start, TRIP.end],
+  shinagawa: nightDates(hotels.shinagawa),
+  kobe_hotel: nightDates(hotels.kobe),
+  osaka_hotel: nightDates(hotels.osakaNamba),
+  omori_hotel: nightDates(hotels.omori),
+  oriental_hotel: nightDates(hotels.orientalTokyoBay),
+  teamlab: ['2026-11-04'],
+  shinkansen_out: ['2026-11-05'],
+  kobe_chabad: ['2026-11-07'],
+  uzukyoto: ['2026-11-09'],
+  usj: ['2026-11-10'],
+  shinkansen_back: ['2026-11-11'],
+  tokyo_chabad: ['2026-11-13', '2026-11-14'],
+  disneyland: ['2026-11-16'],
+  disneysea: ['2026-11-17'],
+  limousine_narita: ['2026-11-18'],
+};
+
 export const CASH_WHY = {
   ticketMachine: 'הזמנה במכונת כרטיסים; לא מצאנו אם מקבלים כרטיס',
   noCardInfo: 'לא מצאנו אם הקופה מקבלת אשראי',
@@ -63,16 +91,10 @@ export const CASH_WHY = {
 
 export const dailyBudget: DailyDay[] = [
   {
-    date: '2037-11-03',
+    date: '2026-11-03',
     area: 'נחיתה · טוקיו',
     food: [
-      {
-        label: 'T’s Tantan בתחנת Tokyo',
-        yen: 1600,
-        source: 'ממוצע ¥1,500 לפי מדריך',
-        stop: 'd3-04',
-      },
-      { label: 'TSUMINAKI Mapo Tofu', yen: 1800, stop: 'd3-05' },
+      { label: 'Equal Cafe', yen: 1800, stop: 'd3-05' },
       { label: 'קנייה ראשונה: ביצים, חלב, פירות, אורז', yen: 1500 },
       { label: 'מים וחטיפים', yen: 600 },
     ],
@@ -84,11 +106,10 @@ export const dailyBudget: DailyDay[] = [
     foodBudget: 8000,
     rides: 3750,
     notSuica: 3140,
-    luggage: { yen: 2840, note: 'SAGAWA מנריטה (עד 140 ס״מ)' },
     tip: 'קונות את ערכת המטבח כבר היום, כדי לבשל מהערב הראשון.',
   },
   {
-    date: '2037-11-04',
+    date: '2026-11-04',
     area: 'Toyosu · Ginza',
     food: [
       {
@@ -112,7 +133,7 @@ export const dailyBudget: DailyDay[] = [
     tip: 'גינזה יקרה. Itoya הוא העיקר; את האופנה עדיף להשאיר לאוסקה ושיבויה.',
   },
   {
-    date: '2037-11-05',
+    date: '2026-11-05',
     area: 'Nakano → קובה',
     food: [
       { label: 'צהריים ב־Nakano', yen: 1500 },
@@ -122,14 +143,14 @@ export const dailyBudget: DailyDay[] = [
     extra: [],
     shop: [
       { label: 'Nakano Broadway: מנגה ואספנות', yen: 3000, stop: 'd5-02' },
-      { label: 'Mandarake: קלפי פוקימון בודדים (לנבו)', yen: 3000, stop: 'd5-02' },
+      { label: 'Mandarake: קלפי פוקימון בודדים', yen: 3000, stop: 'd5-02' },
     ],
     foodBudget: 7000,
     rides: 850,
     tip: 'קלפים בודדים זולים כאן יותר מאשר ב־Pokémon Center.',
   },
   {
-    date: '2037-11-06',
+    date: '2026-11-06',
     area: 'קובה · ערב שבת',
     food: [
       { label: 'Veggie Junkies Burger', yen: 1800, cash: CASH_WHY.ticketMachine, stop: 'd6-02' },
@@ -151,34 +172,31 @@ export const dailyBudget: DailyDay[] = [
     tip: 'ארוחת ליל שבת בחב״ד כבר שולמה.',
   },
   {
-    date: '2037-11-07',
+    date: '2026-11-07',
     area: 'שבת בקובה',
-    food: [
-      { label: 'Vegan Bread 4690 במוצ״ש', yen: 1000, cash: CASH_WHY.smallBakery, stop: 'd7-02' },
-    ],
+    food: [],
     extra: [
       {
         label: 'Gold’s Gym Kobe, כניסה יומית',
-        yen: 2860,
-        optional: true,
-        source: 'מהערות חדר הכושר באפליקציה',
+        yen: 2700,
+        source: '¥2,700 לכניסה לפי fitmap.jp (נבדק 1.11)',
         stop: 'gym-kobe-motzash',
       },
     ],
     shop: [],
     foodBudget: 2500,
     rides: 0,
-    tip: 'שבת בחב״ד שולמה. הכניסה ל־Gold’s עוד לא אושרה.',
+    tip: 'שבת בחב״ד שולמה. במוצ״ש רק אימון, עם דרכון.',
   },
   {
-    date: '2037-11-08',
+    date: '2026-11-08',
     area: 'קובה → אוסקה',
     food: [
       { label: 'MERCY Vegan Factory', yen: 2000, source: 'סט צהריים ¥1,980', stop: 'd8-03' },
       {
-        label: 'Shojin Sushi Minamo',
+        label: 'OKO Takoyaki',
         yen: 3500,
-        source: '¥450–880 ליחידה לפי ביקורות; סכום הארוחה הערכה',
+        source: 'הערכה; המחירים לא נבדקו',
         stop: 'd8-06',
       },
       { label: 'חטיפים ושתייה', yen: 700 },
@@ -194,14 +212,14 @@ export const dailyBudget: DailyDay[] = [
     tip: 'יום הקניות הכי משתלם בטיול: הכל בהליכה, ומחירי האופנה באוסקה נוחים יותר מטוקיו.',
   },
   {
-    date: '2037-11-09',
+    date: '2026-11-09',
     area: 'קיוטו · קימונו',
     food: [
-      { label: 'ארוחת בוקר מוקדמת', yen: 800, stop: 'd9-01' },
+      { label: 'ארוחת בוקר בחדר (קונים ערב קודם)', yen: 800, stop: 'd9-01' },
       {
-        label: 'ZIRAEL בגיון',
+        label: 'mumokuteki cafe&foods',
         yen: 2000,
-        source: 'צלחת ¥1,500 ב־2023; הערכה עם עלייה',
+        source: 'הערכה; המחיר לא נבדק',
         stop: 'd9-04',
       },
       { label: 'מאצ׳ה ומתוק בגיון', yen: 800, stop: 'gion-walk' },
@@ -227,7 +245,7 @@ export const dailyBudget: DailyDay[] = [
     tip: 'ארוחת הערב ב־UZU Kyoto כבר שולמה. הקימונו נגבה בחנות.',
   },
   {
-    date: '2037-11-10',
+    date: '2026-11-10',
     area: 'Universal Studios',
     food: [
       { label: 'אוכל ושתייה בפארק', yen: 2500, stop: 'd10-01' },
@@ -238,11 +256,10 @@ export const dailyBudget: DailyDay[] = [
     shop: [{ label: 'מרצ׳נדייז Nintendo / Minions', yen: 4000, stop: 'd10-04' }],
     foodBudget: 7500,
     rides: 800,
-    luggage: { yen: 3160, note: 'Yamato לאומורי (160 ס״מ)', hotelDesk: true },
     tip: 'כניסה ו־Express שולמו. לקחת חטיפי חלבון מהבית לתורים.',
   },
   {
-    date: '2037-11-11',
+    date: '2026-11-11',
     area: 'אוסקה → טוקיו',
     food: [
       {
@@ -263,14 +280,21 @@ export const dailyBudget: DailyDay[] = [
     ],
     foodBudget: 7000,
     rides: 600,
+    luggage: { yen: 3160, note: 'Yamato לאומורי (160 ס״מ)', hotelDesk: true },
     tip: 'COPIC רק אם יש זמן לפני הרכבת; אחרת Sekaido בטוקיו ב־13.11.',
   },
   {
-    date: '2037-11-12',
+    date: '2026-11-12',
     area: 'Shibuya · Harajuku',
     food: [
       { label: 'Brown Rice Tokyo', yen: 2200, stop: 'd12-02' },
-      { label: 'Vegan Sushi Tokyo', yen: 3500, optional: true, stop: 'd12-03' },
+      {
+        label: 'Vegan Bistro Jangara',
+        yen: 3500,
+        optional: true,
+        source: 'הערכה; המחירים לא נבדקו',
+        stop: 'd12-03',
+      },
       { label: 'ארוחת בוקר בחדר', yen: 300 },
       { label: 'חטיפים', yen: 700 },
     ],
@@ -287,10 +311,9 @@ export const dailyBudget: DailyDay[] = [
     tip: 'היום היקר ביותר. הספא נגבה באשראי בלבד, במקום.',
   },
   {
-    date: '2037-11-13',
+    date: '2026-11-13',
     area: 'Shinjuku · Nakano · ערב שבת',
     food: [
-      { label: 'HealthyTOKYO, ארוחת בוקר', yen: 1500, stop: 'd13-01' },
       {
         label: 'AIN SOPH. Journey',
         yen: 2500,
@@ -307,38 +330,34 @@ export const dailyBudget: DailyDay[] = [
         stop: 'd13-02',
       },
     ],
-    shop: [
-      { label: 'Sekaido: ציוד ציור ומנגה', yen: 4000, stop: 'sekaido-shinjuku' },
-      { label: 'Nakano Broadway, השלמות', yen: 2000, stop: 'd13-04' },
-    ],
+    shop: [{ label: 'Sekaido: ציוד ציור ומנגה', yen: 4000, stop: 'sekaido-shinjuku' }],
     foodBudget: 6500,
     rides: 1000,
     tip: 'ארוחת ליל שבת בחב״ד טוקיו כבר שולמה.',
   },
   {
-    date: '2037-11-14',
+    date: '2026-11-14',
     area: 'שבת בטוקיו',
-    food: [{ label: 'Vegan Sushi BABYLON במוצ״ש', yen: 2500, optional: true, stop: 'd14-02' }],
+    food: [],
     extra: [
       {
         label: 'Gold’s Gym Omori, כניסה יומית',
         yen: 2860,
-        optional: true,
         source: 'מהערות חדר הכושר באפליקציה',
-        stop: 'gym-2037-11-14',
+        stop: 'gym-2026-11-14',
       },
     ],
     shop: [],
     foodBudget: 3500,
     rides: 0,
-    tip: 'שבת בחב״ד שולמה. במוצ״ש בוחרות: אימון או סושי.',
+    tip: 'שבת בחב״ד שולמה. במוצ״ש רק אימון.',
   },
   {
-    date: '2037-11-15',
+    date: '2026-11-15',
     area: 'Shibuya · Ebisu → מלון דיסני',
     food: [
       { label: 'Hemp Cafe Tokyo', yen: 1800, stop: 'd15-03' },
-      { label: 'T’s Tantan', yen: 1600, stop: 'd15-04' },
+      { label: 'ארוחת ערב ליד המלון (AEON)', yen: 1600, stop: 'd15-04' },
       { label: 'ארוחת בוקר בחדר', yen: 300 },
       { label: 'קניות לפיקניק בדיסני', yen: 1500 },
     ],
@@ -359,7 +378,7 @@ export const dailyBudget: DailyDay[] = [
     tip: 'קונות היום את האוכל לשני ימי הפארק; Lawson פתוח 24 שעות במלון.',
   },
   {
-    date: '2037-11-16',
+    date: '2026-11-16',
     area: 'Tokyo Disneyland',
     food: [
       { label: 'פופקורן, צ׳ורוס ושתייה בפארק', yen: 1500, stop: 'd16-01' },
@@ -373,7 +392,7 @@ export const dailyBudget: DailyDay[] = [
     tip: 'הכרטיס והשאטל כבר מכוסים.',
   },
   {
-    date: '2037-11-17',
+    date: '2026-11-17',
     area: 'Tokyo DisneySea',
     food: [
       { label: 'חטיפים ושתייה בפארק', yen: 1500, stop: 'd17-01' },
@@ -387,7 +406,7 @@ export const dailyBudget: DailyDay[] = [
     tip: 'להשאיר מקום במזוודה, מחר טסות.',
   },
   {
-    date: '2037-11-18',
+    date: '2026-11-18',
     area: 'טיסה הביתה',
     food: [
       { label: 'ארוחת בוקר', yen: 500 },
@@ -396,8 +415,7 @@ export const dailyBudget: DailyDay[] = [
     extra: [],
     shop: [{ label: 'Duty free בנריטה: ממתקים, KitKat', yen: 3000 }],
     foodBudget: 4500,
-    // The airport limousine (¥2,900 each) was prepaid on 1.11 and is in the trip costs.
     rides: 0,
-    tip: 'האוטובוס לנריטה כבר שולם. לבזבז את המטבעות האחרונים בשדה.',
+    tip: 'הלימוזינה לנריטה שולמה מראש. לבזבז את המטבעות האחרונים בשדה.',
   },
 ];

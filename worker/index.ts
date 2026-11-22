@@ -6,15 +6,21 @@
  * POST /api/change            `{ kind, key, data | null, merge?, why? }` saves or deletes one entry,
  *                             or `{ changes: [{ kind, key, data, merge? }], why? }` several at once.
  *                             With `merge`, `data` holds only the fields to change.
- * POST /api/undo              reverts the latest change that wasn't undone yet (all of it, when
- *                             several entries were saved at once). `{ kind, key? }` limits it to
- *                             changes of that kind (and entry).
+ * POST /api/undo              reverts the latest change a person made that wasn't undone yet (all
+ *                             of it, when several entries were saved at once), skipping the
+ *                             Worker's own weather saves. `{ kind, key? }` limits it to changes of
+ *                             that kind (and entry), the Worker's included.
  * GET  /api/history?limit=N   the latest changes.
  * GET  /api/me                whose code this is: `{ who }`.
  * POST /api/photo             a list item's photo (JPEG, PNG or WebP bytes): `{ id }`.
  * GET  /api/photo/<id>        that photo. Open, and kept by phones for good: a photo never changes.
+ * GET  /api/private           the private purchases of whoever's code it is: `{ items }`.
+ * POST /api/private           `{ key, data | null }` or `{ changes: [{ key, data | null }] }` saves
+ *                             or deletes them. Kept per code, outside the open changes and history.
+ * Every hour (`triggers` in wrangler.jsonc) it also saves the final weather of each trip day that has
+ * ended, as live kind `weather`.
  * Writes and history need `Authorization: Bearer <code>`; each person has their own code (secrets
- * PIN_DANA, PIN_NOA, PIN_CLAUDE). After too many wrong codes from one address, that address is
+ * PIN_AYELET, PIN_FLORA, PIN_CLAUDE). After too many wrong codes from one address, that address is
  * refused for an hour; a right code clears its count.
  */
 import {
@@ -25,15 +31,19 @@ import {
   LIVE_TABLES,
   MAX_DATA_CHARS,
   MAX_ENTRIES,
+  privateProblem,
   type LiveKind,
 } from '../shared/liveSchema';
-import { LOCK_MS, MAX_FAILURES, MAX_PHOTO_BYTES } from './limits';
+import { weatherPlaces } from '../src/data/weather';
+import { forecastUrl, parseForecast, type OpenMeteoDaily } from '../src/lib/openMeteo';
+import { japanToday } from '../src/lib/time';
+import { LOCK_MS, MAX_FAILURES, MAX_PHOTO_BYTES, SERVER_WHO } from './limits';
 
 export interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
-  PIN_DANA?: string;
-  PIN_NOA?: string;
+  PIN_AYELET?: string;
+  PIN_FLORA?: string;
   PIN_CLAUDE?: string;
 }
 
@@ -76,15 +86,25 @@ function parseObject(text: string | null): Record<string, unknown> | null {
   }
 }
 
+/**
+ * Every kind's entries. A kind whose migration hasn't reached this database yet reads as empty,
+ * so new code can go live before its table and the rest keeps syncing meanwhile.
+ */
 async function allChanges(db: D1Database) {
+  const { results: tables } = await db
+    .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
+    .all<{ name: string }>();
+  const present = new Set(tables.map(({ name }) => name));
+  const kinds = LIVE_KINDS.filter((kind) => present.has(LIVE_TABLES[kind]));
   const results = await db.batch([
     db.prepare("SELECT value FROM meta WHERE key = 'version'"),
-    ...LIVE_KINDS.map((kind) => db.prepare(`SELECT key, data FROM ${LIVE_TABLES[kind]}`)),
+    ...kinds.map((kind) => db.prepare(`SELECT key, data FROM ${LIVE_TABLES[kind]}`)),
   ]);
   const body: Record<string, unknown> = {
     version: Number((results[0].results[0] as { value: string } | undefined)?.value ?? 0),
   };
-  LIVE_KINDS.forEach((kind, index) => {
+  for (const kind of LIVE_KINDS) body[kind] = {};
+  kinds.forEach((kind, index) => {
     const rows = results[index + 1].results as { key: string; data: string }[];
     const entries: Record<string, unknown> = {};
     for (const row of rows) {
@@ -113,8 +133,8 @@ async function authorize(request: Request, env: Env): Promise<string | Response>
 
   const given = (request.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim();
   const people: [string, string | undefined][] = [
-    ['dana', env.PIN_DANA],
-    ['noa', env.PIN_NOA],
+    ['ayelet', env.PIN_AYELET],
+    ['flora', env.PIN_FLORA],
     ['claude', env.PIN_CLAUDE],
   ];
   if (given) {
@@ -233,6 +253,22 @@ async function readBody(request: Request): Promise<Record<string, unknown> | nul
   }
 }
 
+/**
+ * Every live kind's table has the same shape, so a kind whose migration hasn't been applied to this
+ * database yet gets its table on its first save, and nothing waits on someone running wrangler.
+ * The migration itself uses `IF NOT EXISTS`, so applying it later is harmless.
+ */
+async function ensureTables(db: D1Database, kinds: LiveKind[]) {
+  const tables = [...new Set(kinds.map((kind) => LIVE_TABLES[kind]))];
+  await db.batch(
+    tables.map((table) =>
+      db.prepare(
+        `CREATE TABLE IF NOT EXISTS ${table} (key TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL, updated_by TEXT NOT NULL)`,
+      ),
+    ),
+  );
+}
+
 /** What the entries will store, or a response that refuses them. */
 async function prepareWrites(db: D1Database, entries: Entry[]): Promise<Write[] | Response> {
   const writes: Write[] = [];
@@ -265,6 +301,10 @@ async function handleChange(request: Request, env: Env, who: string): Promise<Re
     }
     entries.push(entry);
   }
+  await ensureTables(
+    env.DB,
+    entries.map((entry) => entry.kind),
+  );
   const writes = await prepareWrites(env.DB, entries);
   if (writes instanceof Response) return writes;
   const why = typeof body.why === 'string' ? body.why.slice(0, 500) : null;
@@ -275,11 +315,16 @@ async function handleUndo(request: Request, env: Env, who: string): Promise<Resp
   const body = (await readBody(request)) ?? {};
   const kind = isLiveKind(body.kind) ? body.kind : null;
   const key = kind && typeof body.key === 'string' ? body.key : null;
-  const filter = kind ? (key ? ' AND kind = ?1 AND key = ?2' : ' AND kind = ?1') : '';
+  // Without a scope, undo takes back a person's change, never the weather the Worker saved meanwhile.
+  const [filter, params] = kind
+    ? key
+      ? [' AND kind = ?1 AND key = ?2', [kind, key]]
+      : [' AND kind = ?1', [kind]]
+    : [' AND who != ?1', [SERVER_WHO]];
   const last = await env.DB.prepare(
     `SELECT id, batch FROM history WHERE undone = 0${filter} ORDER BY id DESC LIMIT 1`,
   )
-    .bind(...[kind, key].filter((value) => value !== null))
+    .bind(...params)
     .first<{ id: number; batch: string | null }>();
   if (!last) return json({ error: 'nothing to undo' }, 404);
   // Older rows have no batch; they are undone one at a time.
@@ -309,6 +354,44 @@ async function handleUndo(request: Request, env: Env, who: string): Promise<Resp
   // The undo itself is history too, but it is not undone by the next undo.
   const next = await commit(env.DB, who, writes, `undo #${ids.join(', #')}`, ids);
   return json({ version: next, undid: rows });
+}
+
+/** One finished day's final weather as a live entry, or null when Open-Meteo has none. */
+async function readFinalWeather(date: string, now: Date): Promise<Record<string, unknown> | null> {
+  const place = weatherPlaces[date];
+  try {
+    const response = await fetch(forecastUrl(place, date));
+    if (!response.ok) return null;
+    const forecast = parseForecast((await response.json()) as OpenMeteoDaily, now.toISOString());
+    if (forecast?.date !== date) return null;
+    const { max, min, rainChance, code } = forecast;
+    const data = { place: place.name, max, min, rainChance, code, at: now.getTime() };
+    return entryProblem('weather', date, data) ? null : data;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Saves the final weather of every trip day that has ended in Japan and has none saved yet, in one
+ * change. It runs hourly, so a day is saved soon after its midnight and a failed read tries again.
+ */
+async function saveFinishedWeather(db: D1Database, now: Date): Promise<void> {
+  const today = japanToday(now);
+  const ended = Object.keys(weatherPlaces).filter((date) => date < today);
+  if (!ended.length) return;
+  await ensureTables(db, ['weather']);
+  const { results } = await db
+    .prepare(`SELECT key FROM ${LIVE_TABLES.weather}`)
+    .all<{ key: string }>();
+  const saved = new Set(results.map((row) => row.key));
+  const writes: Write[] = [];
+  for (const date of ended.filter((date) => !saved.has(date))) {
+    const data = await readFinalWeather(date, now);
+    if (data)
+      writes.push({ kind: 'weather', key: date, before: null, after: JSON.stringify(data) });
+  }
+  if (writes.length) await commit(db, SERVER_WHO, writes, "a finished day's final weather");
 }
 
 /** The photo types we keep, by their first bytes, so nothing else is ever served as a photo. */
@@ -360,6 +443,57 @@ async function servePhoto(env: Env, id: string): Promise<Response> {
   });
 }
 
+const PRIVATE_TABLE =
+  'CREATE TABLE IF NOT EXISTS private_items (who TEXT NOT NULL, key TEXT NOT NULL, data TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY (who, key))';
+
+/** Only this person's own private purchases; nobody else's code ever reads them. */
+async function listPrivate(env: Env, who: string): Promise<Response> {
+  await env.DB.prepare(PRIVATE_TABLE).run();
+  const { results } = await env.DB.prepare('SELECT key, data FROM private_items WHERE who = ?1')
+    .bind(who)
+    .all<{ key: string; data: string }>();
+  const items: Record<string, unknown> = {};
+  for (const row of results) {
+    const data = parseObject(row.data);
+    if (data) items[row.key] = data;
+  }
+  return json({ items });
+}
+
+async function handlePrivate(request: Request, env: Env, who: string): Promise<Response> {
+  const body = await readBody(request);
+  if (!body) return json({ error: 'expected { key, data }' }, 400);
+  const raw: unknown[] = Array.isArray(body.changes) ? body.changes : [body];
+  if (!raw.length) return json({ error: 'no changes' }, 400);
+  if (raw.length > MAX_ENTRIES) return json({ error: 'too many changes' }, 400);
+  const at = new Date().toISOString();
+  const statements: D1PreparedStatement[] = [];
+  const keys = new Set<string>();
+  for (const item of raw) {
+    const { key, data } = (item ?? {}) as Record<string, unknown>;
+    if (typeof key !== 'string' || keys.has(key)) return json({ error: 'bad key' }, 400);
+    keys.add(key);
+    if (data === null) {
+      statements.push(
+        env.DB.prepare('DELETE FROM private_items WHERE who = ?1 AND key = ?2').bind(who, key),
+      );
+      continue;
+    }
+    const problem = privateProblem(key, data);
+    if (problem) return json({ error: `${key}: ${problem}` }, 400);
+    const text = JSON.stringify(data);
+    if (text.length > MAX_DATA_CHARS) return json({ error: 'too long' }, 413);
+    statements.push(
+      env.DB.prepare(
+        `INSERT INTO private_items (who, key, data, updated_at) VALUES (?1, ?2, ?3, ?4)
+         ON CONFLICT(who, key) DO UPDATE SET data = ?3, updated_at = ?4`,
+      ).bind(who, key, text, at),
+    );
+  }
+  await env.DB.batch([env.DB.prepare(PRIVATE_TABLE), ...statements]);
+  return listPrivate(env, who);
+}
+
 async function handleApi(request: Request, env: Env, url: URL): Promise<Response> {
   const { pathname } = url;
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
@@ -380,6 +514,8 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
     'POST /api/change': (who) => handleChange(request, env, who),
     'POST /api/undo': (who) => handleUndo(request, env, who),
     'GET /api/me': async (who) => json({ who }),
+    'GET /api/private': (who) => listPrivate(env, who),
+    'POST /api/private': (who) => handlePrivate(request, env, who),
     'GET /api/history': async () => {
       const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 20, 1), 200);
       const rows = await env.DB.prepare('SELECT * FROM history ORDER BY id DESC LIMIT ?1')
@@ -406,5 +542,8 @@ export default {
       }
     }
     return env.ASSETS.fetch(request);
+  },
+  async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(saveFinishedWeather(env.DB, new Date(controller.scheduledTime)));
   },
 } satisfies ExportedHandler<Env>;

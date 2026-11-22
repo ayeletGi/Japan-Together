@@ -10,7 +10,7 @@ import { Sheet, SheetHeader } from '../../components/Sheet';
 import { cityTone } from '../../data/cities';
 import { hotels, nights, type HotelId } from '../../data/hotels';
 import { placeName, useContentProps } from '../../i18n';
-import { formatDayDot } from '../../lib/dates';
+import { formatDayDot, formatDayRange } from '../../lib/dates';
 import { searchUrl } from '../../lib/maps';
 import { nightDates } from './hotelStays';
 import { TaxiCard } from './TaxiCard';
@@ -40,10 +40,8 @@ export function HotelSheet({ hotelId }: { hotelId: HotelId }) {
         kicker={
           <>
             {placeName(hotel.city, t)} ·{' '}
-            <bdi dir="ltr">
-              {formatDayDot(hotel.checkIn)}–{formatDayDot(hotel.checkOut)}
-            </bdi>{' '}
-            · {t('hotels.nights', { count: nights(hotel) })}
+            <bdi dir="ltr">{formatDayRange(hotel.checkIn, hotel.checkOut)}</bdi> ·{' '}
+            {t('hotels.nights', { count: nights(hotel) })}
           </>
         }
         title={<bdi>{hotel.name}</bdi>}

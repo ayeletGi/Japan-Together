@@ -1,7 +1,8 @@
 import { paths } from '../../app/router';
 import { shoppingFor } from '../../data/shopping';
+import { isConfirmed } from '../../data/trip';
 import type { TripEvent } from '../../data/types';
-import { eventCategory, isConfirmed } from './eventDisplay';
+import { eventCategory } from './eventDisplay';
 
 export type RecommendationKind = 'mealAlternatives' | 'food' | 'shopping' | 'gyms';
 

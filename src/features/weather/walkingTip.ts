@@ -1,4 +1,4 @@
-import type { DailyForecast } from './forecast';
+import type { DailyForecast } from '../../lib/openMeteo';
 
 export type WalkingTip = 'umbrella' | 'layer' | 'perfect';
 

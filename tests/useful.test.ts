@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { DRIVE_FOLDER_URL } from '../src/data/privateFolder';
 import { phrases } from '../src/data/phrases';
-import { checklistItems } from '../src/features/checklist/items';
+import { toiletParts } from '../src/data/toilet';
+import { checklistItems } from '../src/data/checklist';
 import { hotelList } from '../src/data/hotels';
 import { TicketsPage } from '../src/features/tickets/TicketsPage';
 import { UsefulPage } from '../src/features/useful/UsefulPage';
@@ -16,6 +17,8 @@ describe('checklist', () => {
   });
 });
 
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 describe('useful page', () => {
   const html = renderToStaticMarkup(React.createElement(UsefulPage));
 
@@ -24,8 +27,25 @@ describe('useful page', () => {
     for (const number of ['110', '119', '050-3816-2787', '+81-3-3264-0911']) {
       expect(html).toContain(number);
     }
-    expect(html).toContain('taxi-card');
+    expect(html).toContain('class="taxi-card');
     expect(html).toContain(phrases[0].ja);
+  });
+
+  it('puts the taxi card last, after the phrases', () => {
+    expect(html.indexOf('class="taxi-card')).toBeGreaterThan(html.indexOf(phrases.at(-1)!.ja));
+  });
+
+  it('draws every toilet button with its symbol, named in Hebrew next to its Japanese', () => {
+    expect(new Set(toiletParts.map((part) => part.id)).size).toBe(toiletParts.length);
+    for (const part of toiletParts) {
+      // Within this button's own row: never reaching into the next button.
+      const sameRow = '(?:(?!toilet-button--)[\\s\\S])*?';
+      expect(html).toMatch(
+        new RegExp(
+          `toilet-button--${part.id}"[^>]*><svg${sameRow}<span class="jp" lang="ja">${escapeRegExp(part.ja)}</span>${sameRow}<strong>${escapeRegExp(part.label.he)}</strong>`,
+        ),
+      );
+    }
   });
 
   it('has a vegan line that mentions dashi', () => {

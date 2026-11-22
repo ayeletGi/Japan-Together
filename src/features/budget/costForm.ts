@@ -1,6 +1,8 @@
 import type { CostCategory, Currency, Expense, Payment, Traveller, Who } from '../../data/budget';
 import type { ExpenseChange, PaymentChange } from '../../data/live';
 import { formatDayDot } from '../../lib/dates';
+import { driveFileIds, driveFileUrl } from '../../lib/drive';
+import { round2 } from '../../lib/money';
 import { parseAmount } from '../yen/rate';
 
 /**
@@ -9,21 +11,23 @@ import { parseAmount } from '../yen/rate';
  */
 
 export type ForWhom = 'both' | Traveller | 'parts';
-export type CostProblem = 'title' | 'amount' | 'shekels' | 'parts' | 'date';
+export type CostProblem = 'title' | 'amount' | 'shekels' | 'parts' | 'date' | 'receipts';
 
 export interface CostForm {
   title: string;
   amount: string;
   currency: Currency;
-  /** The shekel value, for yen or dollars; empty means "at today's rate" for yen. */
+  /** The shekel value, for yen or dollars; empty means "at the rate of the day it was paid" for yen. */
   shekels: string;
   paidBy: Traveller;
   forWhom: ForWhom;
-  danaPart: string;
-  noaPart: string;
+  ayeletPart: string;
+  floraPart: string;
   category: CostCategory;
   date: string;
   note: string;
+  /** Drive links to the receipt photos, one per line. */
+  receipts: string;
 }
 
 export interface PaymentForm {
@@ -35,8 +39,9 @@ export interface PaymentForm {
   note: string;
 }
 
-export const otherOne = (who: Traveller): Traveller => (who === 'dana' ? 'noa' : 'dana');
-export const asTraveller = (who: string | undefined): Traveller => (who === 'noa' ? 'noa' : 'dana');
+export const otherOne = (who: Traveller): Traveller => (who === 'ayelet' ? 'flora' : 'ayelet');
+export const asTraveller = (who: string | undefined): Traveller =>
+  who === 'flora' ? 'flora' : 'ayelet';
 
 /** Today on this phone, YYYY-MM-DD (in Japan, Japan's date). */
 export function today(now = new Date()): string {
@@ -46,7 +51,6 @@ export function today(now = new Date()): string {
 
 const newId = (prefix: string) =>
   `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-const round2 = (value: number) => Math.round(value * 100) / 100;
 const text = (value: number | null | undefined) => (value == null ? '' : String(value));
 
 export function emptyCostForm(me: Traveller, date = today()): CostForm {
@@ -57,11 +61,12 @@ export function emptyCostForm(me: Traveller, date = today()): CostForm {
     shekels: '',
     paidBy: me,
     forWhom: 'both',
-    danaPart: '',
-    noaPart: '',
+    ayeletPart: '',
+    floraPart: '',
     category: 'food',
     date,
     note: '',
+    receipts: '',
   };
 }
 
@@ -78,12 +83,33 @@ export function costFormFrom(expense: Expense, me: Traveller): CostForm {
     shekels: expense.currency === 'ILS' ? '' : text(expense.shekels),
     paidBy: expense.paidBy ?? me,
     forWhom,
-    danaPart: text(expense.parts?.dana),
-    noaPart: text(expense.parts?.noa),
+    ayeletPart: text(expense.parts?.ayelet),
+    floraPart: text(expense.parts?.flora),
     category: expense.category,
     date: expense.date ?? '',
     note: expense.note ?? '',
+    receipts: (expense.receipts ?? []).map(driveFileUrl).join('\n'),
   };
+}
+
+/**
+ * The typed shekel value, or '' to work it out at the rate, and whether the price changed. When
+ * the amount or currency changed but the shekel field still holds the old saved value, that value
+ * belonged to the old price, so it is dropped instead of being saved again (a ¥5,800 charge left on
+ * a ¥220 fee). A new date counts too for yen, which go by the rate of the day they were paid; a
+ * saved dollar value may be the card charge itself, so it stays.
+ */
+function shekelsFor(
+  form: { shekels: string; currency: Currency; date: string },
+  amount: number,
+  before?: { amount: number; currency: Currency; shekels?: number | null; date?: string | null },
+): { typed: string; repriced: boolean } {
+  const redated = form.currency === 'JPY' && (before?.date ?? '') !== form.date;
+  const repriced =
+    !!before && (before.amount !== amount || before.currency !== form.currency || redated);
+  const text = form.shekels.trim();
+  const stale = repriced && text !== '' && parseAmount(text) === before?.shekels;
+  return { typed: stale ? '' : text, repriced };
 }
 
 /** The other part when one is typed, so the two always add up to the amount. */
@@ -96,18 +122,23 @@ export function restOf(amount: string, part: string): string {
 
 /**
  * The cost to save, or what is missing. With `before` (an edit), only the fields that differ; a
- * cost from the sheet keeps its state, date label and rate unless the amount changed.
+ * cost from the sheet keeps its state, date label and rate unless the price changed (for yen, its
+ * date too).
  */
 export function buildCost(
   form: CostForm,
   ilsPerJpy: number,
   before?: Expense,
+  /** That day's dollar rate; without it (offline) a dollar cost needs its shekel charge typed. */
+  ilsPerUsd: number | null = null,
 ): { change: ExpenseChange } | { problem: CostProblem } {
   const title = form.title.trim();
   if (!title) return { problem: 'title' };
   const amount = parseAmount(form.amount);
   if (!amount) return { problem: 'amount' };
   if (!before && !form.date) return { problem: 'date' };
+  const receipts = driveFileIds(form.receipts);
+  if (!receipts) return { problem: 'receipts' };
 
   const full: ExpenseChange = {
     title,
@@ -117,25 +148,28 @@ export function buildCost(
     paidBy: form.paidBy,
     note: form.note.trim(),
   };
+  if (receipts.length || before?.receipts) full.receipts = receipts;
 
+  const { typed, repriced } = shekelsFor(form, amount, before);
   if (form.currency === 'ILS') full.shekels = null;
-  else if (form.shekels.trim()) {
-    const shekels = parseAmount(form.shekels);
+  else if (typed) {
+    const shekels = parseAmount(typed);
     if (shekels === null) return { problem: 'shekels' };
     full.shekels = shekels;
-  } else if (form.currency === 'USD') return { problem: 'shekels' };
-  else if (!before || before.amount !== amount || before.currency !== form.currency) {
-    full.shekels = round2(amount * ilsPerJpy);
+  } else if (!before || repriced) {
+    const rate = form.currency === 'USD' ? ilsPerUsd : ilsPerJpy;
+    if (!rate) return { problem: 'shekels' };
+    full.shekels = round2(amount * rate);
   }
 
   if (form.forWhom === 'parts') {
-    const dana = parseAmount(form.danaPart);
-    const noa = parseAmount(form.noaPart);
-    if (dana === null || noa === null || Math.abs(dana + noa - amount) > 0.005) {
+    const ayelet = parseAmount(form.ayeletPart);
+    const flora = parseAmount(form.floraPart);
+    if (ayelet === null || flora === null || Math.abs(ayelet + flora - amount) > 0.005) {
       return { problem: 'parts' };
     }
     full.owner = 'both';
-    full.parts = { dana, noa };
+    full.parts = { ayelet, flora };
   } else {
     full.owner = form.forWhom;
     full.parts = null;
@@ -165,7 +199,7 @@ export function newCost(change: ExpenseChange, who: string | undefined): [string
 }
 
 const isWho = (who: string | undefined): who is Who =>
-  who === 'dana' || who === 'noa' || who === 'claude';
+  who === 'ayelet' || who === 'flora' || who === 'claude';
 
 export function emptyPaymentForm(
   owed: { from: Traveller; amount: number } | null,
@@ -202,9 +236,10 @@ export function buildPayment(
   if (!amount) return { problem: 'amount' };
   if (!form.date) return { problem: 'date' };
   let shekels: number | null = null;
+  const { typed } = shekelsFor(form, amount, before);
   if (form.currency === 'JPY') {
-    if (form.shekels.trim()) {
-      shekels = parseAmount(form.shekels);
+    if (typed) {
+      shekels = parseAmount(typed);
       if (shekels === null) return { problem: 'shekels' };
     } else shekels = round2(amount * ilsPerJpy);
   }

@@ -1,4 +1,4 @@
-/* Page transitions and the scroll reveal. One-shot only; the ambient sky lives in SkyBackground. */
+/* Page transitions and the scroll reveal. One-shot only. */
 .page--in {
   animation: page-in var(--dur-page) var(--ease-out) backwards;
 }

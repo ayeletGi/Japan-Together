@@ -14,22 +14,29 @@ import { loadJson, removeJson, saveJson } from './storage';
 
 const CODE_KEY = 'liveCode';
 const WHO_KEY = 'liveWho';
+/** This phone's copy of its owner's private purchases (`privateItems.ts`), forgotten with the code. */
+export const PRIVATE_CACHE_KEY = 'privateItems';
 const TIMEOUT_MS = 15 * 1000;
 
 export const savedCode = (): string | undefined => loadJson<string>(CODE_KEY);
 export const forgetCode = (): void => {
   removeJson(CODE_KEY);
   removeJson(WHO_KEY);
+  removeJson(PRIVATE_CACHE_KEY);
 };
 
-/** Whose code this phone has ('dana', 'noa' or 'claude'), once the server said so. */
+/** Whose code this phone has ('ayelet', 'flora' or 'claude'), once the server said so. */
 export const savedWho = (): string | undefined => loadJson<string>(WHO_KEY);
 
 /** Why a request to the server failed. */
 export type LiveError = 'wrong' | 'locked' | 'offline' | 'nothing' | 'failed';
 
 export class LiveEditError extends Error {
-  constructor(readonly reason: LiveError) {
+  constructor(
+    readonly reason: LiveError,
+    /** The server looked at it and said no (400): sending it again won't help. */
+    readonly refused = false,
+  ) {
     super(reason);
   }
 }
@@ -38,7 +45,7 @@ export class LiveEditError extends Error {
 export const errorReason = (failure: unknown): LiveError =>
   failure instanceof LiveEditError ? failure.reason : 'failed';
 
-async function call(path: string, code: string, init: RequestInit = {}): Promise<unknown> {
+export async function call(path: string, code: string, init: RequestInit = {}): Promise<unknown> {
   if (!navigator.onLine) throw new LiveEditError('offline');
   let response: Response;
   try {
@@ -58,7 +65,7 @@ async function call(path: string, code: string, init: RequestInit = {}): Promise
   if (response.status === 401) throw new LiveEditError('wrong');
   if (response.status === 429) throw new LiveEditError('locked');
   if (response.status === 404 && path === '/undo') throw new LiveEditError('nothing');
-  if (!response.ok) throw new LiveEditError('failed');
+  if (!response.ok) throw new LiveEditError('failed', response.status === 400);
   try {
     return await response.json();
   } catch {
@@ -81,7 +88,7 @@ function needCode(): string {
 }
 
 /** A wrong code means the saved one was changed on the server; forget it so the phone asks again. */
-async function withCode<T>(run: (code: string) => Promise<T>): Promise<T> {
+export async function withCode<T>(run: (code: string) => Promise<T>): Promise<T> {
   try {
     return await run(needCode());
   } catch (error) {
@@ -92,7 +99,7 @@ async function withCode<T>(run: (code: string) => Promise<T>): Promise<T> {
 
 /** Saves one at a time, in the order they were asked for, so two quick taps arrive in order. */
 let queue: Promise<unknown> = Promise.resolve();
-function inOrder<T>(run: () => Promise<T>): Promise<T> {
+export function inOrder<T>(run: () => Promise<T>): Promise<T> {
   const next = queue.then(run, run);
   queue = next.catch(() => undefined);
   return next;
@@ -230,19 +237,20 @@ export function swapTimes(
   };
 }
 
-/** Whose code this phone has; asks the server once for a code saved before it said. */
-export async function whoAmI(): Promise<string | undefined> {
+/**
+ * Whose code this phone has; asks the server for a code saved before it said. Throws why it
+ * couldn't, and, through withCode, forgets a code changed on the server so it is asked for again.
+ */
+export async function fetchWho(): Promise<string> {
   const known = savedWho();
-  const code = savedCode();
-  if (known || !code) return known;
-  try {
-    const { who } = (await call('/me', code)) as { who: string };
-    saveJson(WHO_KEY, who);
-    return who;
-  } catch {
-    return undefined;
-  }
+  if (known) return known;
+  const { who } = (await withCode((code) => call('/me', code))) as { who: string };
+  saveJson(WHO_KEY, who);
+  return who;
 }
+
+/** As `fetchWho`, but undefined when it can't say. */
+export const whoAmI = (): Promise<string | undefined> => fetchWho().catch(() => undefined);
 
 /** What the edit sheet shows and changes. */
 export interface EventForm {

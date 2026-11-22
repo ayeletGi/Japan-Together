@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
 import { IconTile } from '../../components/IconTile';
 import { formatDotted } from '../../lib/dates';
+import { CURRENCY_SYMBOL, formatShekels, formatYen } from '../../lib/money';
 import { parseAmount, useYenRate } from './rate';
 import './yen.css';
 
@@ -41,7 +42,7 @@ export function YenCard() {
       <div className="yen-head">
         <h2 id="yen-title" className="card-head">
           <IconTile tone="pink" size="sm">
-            <b className="num">¥</b>
+            <b className="num">{CURRENCY_SYMBOL.JPY}</b>
           </IconTile>
           {t('yen.title')}
         </h2>
@@ -57,7 +58,7 @@ export function YenCard() {
       </div>
       <div className="yen-fields" dir="ltr">
         <label className="yen-input">
-          <b aria-hidden="true">¥</b>
+          <b aria-hidden="true">{CURRENCY_SYMBOL.JPY}</b>
           <input
             inputMode="decimal"
             autoComplete="off"
@@ -71,7 +72,7 @@ export function YenCard() {
           =
         </span>
         <label className="yen-input yen-input--ils">
-          <b aria-hidden="true">₪</b>
+          <b aria-hidden="true">{CURRENCY_SYMBOL.ILS}</b>
           <input
             inputMode="decimal"
             autoComplete="off"
@@ -91,12 +92,15 @@ export function YenCard() {
             aria-pressed={input.side === 'jpy' && typed === amount}
             onClick={() => setInput({ side: 'jpy', text: String(amount) })}
           >
-            <bdi>¥{yenFormat.format(amount)}</bdi>
+            <bdi>{formatYen(amount)}</bdi>
           </button>
         ))}
       </div>
       <p className="yen-rate muted" aria-live="polite">
-        <bdi dir="ltr">¥1,000 ≈ ₪{shekelFormat.format(1000 * rate.ilsPerJpy)}</bdi> ·{' '}
+        <bdi dir="ltr">
+          {formatYen(1000)} ≈ {formatShekels(Math.round(1000 * rate.ilsPerJpy * 100))}
+        </bdi>{' '}
+        ·{' '}
         {status === 'loading'
           ? t('yen.loading')
           : t(`yen.source.${rate.source}`, { date: formatDotted(rate.date) })}

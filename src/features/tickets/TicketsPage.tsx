@@ -21,11 +21,11 @@ import type { Tone } from '../../components/tone';
 import { cityTone } from '../../data/cities';
 import { hotelList, nights, type TripHotel } from '../../data/hotels';
 import { DRIVE_FOLDER_URL } from '../../data/privateFolder';
-import { reservationNeeds } from '../../data/reservations';
+import { unbookedReservations } from '../../data/reservations';
 import { tickets, type TicketCategory, type TicketEntry } from '../../data/tickets';
 import { getDay } from '../../data/trip';
 import { placeName, useContentProps, useLanguage } from '../../i18n';
-import { formatDayDot, formatWeekdayDayMonth } from '../../lib/dates';
+import { formatDayDot, formatDayRange, formatWeekdayDayMonth } from '../../lib/dates';
 import './tickets.css';
 
 const categoryLook: Record<TicketCategory, { icon: ReactNode; tone: Tone }> = {
@@ -64,6 +64,7 @@ export function TicketsPage() {
   const lang = useLanguage();
   const content = useContentProps();
   const { open } = useSheet();
+  const unbookedNeeds = unbookedReservations();
   return (
     <div className="wrap tickets">
       <header className="tickets-head">
@@ -124,8 +125,7 @@ export function TicketsPage() {
                           <span className="num">{booking.hotel.checkInFrom}</span> ·{' '}
                           {t('hotels.nights', { count: nights(booking.hotel) })} ·{' '}
                           <bdi dir="ltr" className="num">
-                            {formatDayDot(booking.hotel.checkIn)}–
-                            {formatDayDot(booking.hotel.checkOut)}
+                            {formatDayRange(booking.hotel.checkIn, booking.hotel.checkOut)}
                           </bdi>
                         </>
                       }
@@ -138,18 +138,18 @@ export function TicketsPage() {
         ))}
       </div>
 
-      {reservationNeeds.length > 0 && (
+      {unbookedNeeds.length > 0 && (
         <section aria-labelledby="not-booked-title">
           <SectionTitle id="not-booked-title">{t('useful.notBooked')}</SectionTitle>
           <div className="action-list">
-            {reservationNeeds.map((need) => (
+            {unbookedNeeds.map((need) => (
               <ActionRow
                 key={need.eventId}
                 external
                 href={need.book.url}
                 tone={need.level === 'required' ? 'pink' : 'sun'}
                 icon={<CalendarClock size={16} />}
-                title={<bdi>{need.title}</bdi>}
+                title={<bdi {...content}>{need.title}</bdi>}
                 sub={
                   <>
                     <span className="num">{formatDayDot(need.date)}</span> ·{' '}

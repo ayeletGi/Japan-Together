@@ -10,6 +10,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { ActionRow } from '../../components/ActionRow';
 import { photoFolderFor } from '../../data/dayFolders';
+import { useContentProps } from '../../i18n';
 import { searchUrl } from '../../lib/maps';
 import { helpAround } from './helpLinks';
 import { recommendationFor } from './recommendations';
@@ -18,6 +19,7 @@ import type { PlanStop } from './stops';
 /** "Around the stop": getting there, vegan food, shops, a konbini, the calendar and photos. */
 export function HelpAround({ stops, index }: { stops: PlanStop[]; index: number }) {
   const { t } = useTranslation();
+  const content = useContentProps();
   const help = helpAround(stops, index);
   const stop = stops[index];
   const photos = photoFolderFor(stop.date);
@@ -37,7 +39,7 @@ export function HelpAround({ stops, index }: { stops: PlanStop[]; index: number 
               help.directions.from ? (
                 <>
                   {t('common.fromPrefix')}
-                  <bdi>{help.directions.from}</bdi> · {t('help.transit')}
+                  <bdi {...content}>{help.directions.from}</bdi> · {t('help.transit')}
                 </>
               ) : (
                 t('help.fromHere')
@@ -53,7 +55,7 @@ export function HelpAround({ stops, index }: { stops: PlanStop[]; index: number 
               href={searchUrl(place.mapsQuery)}
               icon={<Utensils size={18} />}
               tone="sun"
-              title={<bdi>{place.name}</bdi>}
+              title={<bdi {...content}>{place.name}</bdi>}
               sub={t('help.veganPlace')}
             />
           ))
@@ -74,8 +76,8 @@ export function HelpAround({ stops, index }: { stops: PlanStop[]; index: number 
             href={searchUrl(shop.mapsQuery)}
             icon={<ShoppingBag size={18} />}
             tone="lav"
-            title={<bdi>{shop.name}</bdi>}
-            sub={<bdi>{shop.kind}</bdi>}
+            title={<bdi {...content}>{shop.name}</bdi>}
+            sub={<bdi {...content}>{shop.kind}</bdi>}
           />
         ))}
         {more && (

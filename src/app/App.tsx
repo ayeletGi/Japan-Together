@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SakuraPetals } from '../components/SakuraPetals';
 import { Toast } from '../components/Toast';
 import { TopBar } from '../components/TopBar';
 import { useLiveVersion } from '../data/live';
@@ -20,7 +19,6 @@ import { TabBar } from './layout/TabBar';
 import { rememberDay } from './lastDay';
 import { activeNav, pageMotion, type PageMotion } from './navigation';
 import { useHashRoute, type Route } from './router';
-import { ScreenshotContext } from './screenshotContext';
 import { SheetContext, type SheetContent } from './sheetContext';
 import { SheetHost } from './SheetHost';
 import { ToastContext } from './toastContext';
@@ -112,41 +110,25 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  const [screenshot, setScreenshot] = useState(false);
-  const screenshotApi = useMemo(() => ({ on: screenshot, set: setScreenshot }), [screenshot]);
-  useEffect(() => setScreenshot(false), [key]);
-
   return (
-    <ScreenshotContext.Provider value={screenshotApi}>
-      <ToastContext.Provider value={showToast}>
-        <SheetContext.Provider value={sheetApi}>
-          <SkipLink />
-          <SakuraPetals />
-          <div className={`app-shell${screenshot ? ' app--screenshot' : ''}`}>
-            <SideRail active={active} />
-            <div className="app-main">
-              {hasTopBar(route) && <TopBar />}
-              <main id={MAIN_ID} tabIndex={-1}>
-                <div className={`page${motion ? ` page--${motion}` : ''}`} key={key} ref={page}>
-                  <Page route={route} />
-                </div>
-              </main>
-            </div>
+    <ToastContext.Provider value={showToast}>
+      <SheetContext.Provider value={sheetApi}>
+        <SkipLink />
+        <div className="app-shell">
+          <SideRail active={active} />
+          <div className="app-main">
+            {hasTopBar(route) && <TopBar />}
+            <main id={MAIN_ID} tabIndex={-1}>
+              <div className={`page${motion ? ` page--${motion}` : ''}`} key={key} ref={page}>
+                <Page route={route} />
+              </div>
+            </main>
           </div>
-          {!screenshot && <TabBar active={active} />}
-          {screenshot && (
-            <button
-              type="button"
-              className="btn btn--small screenshot-exit"
-              onClick={() => setScreenshot(false)}
-            >
-              {t('schedule.screenshotExit')}
-            </button>
-          )}
-          <SheetHost />
-          <Toast message={toast?.message ?? null} />
-        </SheetContext.Provider>
-      </ToastContext.Provider>
-    </ScreenshotContext.Provider>
+        </div>
+        <TabBar active={active} />
+        <SheetHost />
+        <Toast message={toast?.message ?? null} />
+      </SheetContext.Provider>
+    </ToastContext.Provider>
   );
 }

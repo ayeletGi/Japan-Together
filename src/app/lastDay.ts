@@ -5,7 +5,8 @@ const KEY = `${PREFIX}lastDay`;
 
 /**
  * The day last opened in this tab, so the Today tab and "back to our day" return to it. Kept in
- * sessionStorage: a fresh visit (say, the next morning) opens on the real today again.
+ * sessionStorage: on a fresh visit (say, the next morning) the Today tab opens on the real today
+ * again.
  */
 export function rememberDay(date: string) {
   try {

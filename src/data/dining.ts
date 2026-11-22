@@ -10,22 +10,33 @@
  */
 
 import { searchUrl } from '../lib/maps';
+import { liveChanges } from './live';
 import type { MoreLink, SourceCheck } from './types';
 
 export type CityId = 'tokyo' | 'kobe' | 'osaka' | 'kyoto';
-export type FoodType = 'ramen' | 'sushi' | 'japanese' | 'chinese' | 'cafe' | 'burger' | 'other';
+export const foodTypes = [
+  'ramen',
+  'sushi',
+  'japanese',
+  'chinese',
+  'cafe',
+  'burger',
+  'other',
+] as const;
+export type FoodType = (typeof foodTypes)[number];
 
 /**
  * Where we heard about a place: our Google My Maps food map, the meal-plan files in Drive,
  * the vegan list shared in the Facebook group "יפן - טיפים ועזרה למטיילים", HappyCow, or Claude
  * (found on the place's own site). The map itself is not readable from here: a place counts as
- * "map" when the Drive meal plan did not flag it "NEW - ADD TO MAP".
+ * "map" when the Drive meal plan did not flag it "NEW - ADD TO MAP", so the label says "likely".
  */
-export type FoodSource = 'map' | 'drive' | 'facebook' | 'happycow' | 'claude';
-export const foodSources: FoodSource[] = ['map', 'drive', 'facebook', 'happycow', 'claude'];
+export const foodSources = ['map', 'drive', 'facebook', 'happycow', 'claude'] as const;
+export type FoodSource = (typeof foodSources)[number];
 
 export type ZoneId =
   | 'tokyo_station'
+  | 'shinagawa'
   | 'toranomon'
   | 'ginza'
   | 'toyosu'
@@ -48,6 +59,7 @@ export type ZoneId =
 
 export const zoneNames: Record<ZoneId, string> = {
   tokyo_station: 'תחנת Tokyo',
+  shinagawa: 'Shinagawa / Takanawa',
   toranomon: 'Toranomon',
   ginza: 'Ginza',
   toyosu: 'Toyosu',
@@ -93,26 +105,31 @@ const nearbyZones: Partial<Record<ZoneId, ZoneId[]>> = {
 
 /** NEIGHBORHOOD in the original plan: the main area of each day, used when a meal has no planned place. */
 export const dayZones: Partial<Record<string, ZoneId>> = {
-  '2037-11-03': 'tokyo_station',
-  '2037-11-04': 'toyosu',
-  '2037-11-05': 'tokyo_station',
-  '2037-11-06': 'motomachi',
-  '2037-11-07': 'kobe_center',
-  '2037-11-08': 'shinsaibashi',
-  '2037-11-09': 'gion',
-  '2037-11-10': 'umeda',
-  '2037-11-11': 'shinsaibashi',
-  '2037-11-12': 'shibuya',
-  '2037-11-13': 'shinjuku',
-  '2037-11-14': 'shinjuku',
-  '2037-11-15': 'shibuya',
-  '2037-11-16': 'maihama',
-  '2037-11-17': 'maihama',
-  '2037-11-18': 'narita',
+  '2026-11-03': 'shinagawa',
+  '2026-11-04': 'toyosu',
+  '2026-11-05': 'tokyo_station',
+  '2026-11-06': 'motomachi',
+  '2026-11-07': 'kobe_center',
+  '2026-11-08': 'shinsaibashi',
+  '2026-11-09': 'gion',
+  '2026-11-10': 'umeda',
+  '2026-11-11': 'shinsaibashi',
+  '2026-11-12': 'shibuya',
+  '2026-11-13': 'shinjuku',
+  '2026-11-14': 'shinjuku',
+  '2026-11-15': 'shibuya',
+  '2026-11-16': 'maihama',
+  '2026-11-17': 'maihama',
+  '2026-11-18': 'narita',
 };
 
-export const zoneCity: Record<ZoneId, CityId | 'disney'> = {
+/**
+ * The airport is its own area: an hour from Tokyo, so Tokyo places are not "in the city". For the
+ * city filter, a place at the airport is still listed under Tokyo (its `city`).
+ */
+export const zoneCity: Record<ZoneId, CityId | 'disney' | 'airport'> = {
   tokyo_station: 'tokyo',
+  shinagawa: 'tokyo',
   toranomon: 'tokyo',
   ginza: 'tokyo',
   toyosu: 'tokyo',
@@ -131,7 +148,7 @@ export const zoneCity: Record<ZoneId, CityId | 'disney'> = {
   motomachi: 'kobe',
   kobe_center: 'kobe',
   maihama: 'disney',
-  narita: 'tokyo',
+  narita: 'airport',
 };
 
 export interface Restaurant {
@@ -157,6 +174,8 @@ export interface Restaurant {
   check?: SourceCheck;
   /** Where we heard about the place, in the order we heard it. */
   sources: FoodSource[];
+  /** Shown in Discover but never offered as a stop for the day (out of our way, or may be closed). */
+  discoverOnly?: true;
 }
 
 export const restaurants: Restaurant[] = [
@@ -176,7 +195,7 @@ export const restaurants: Restaurant[] = [
     rating: 4.6,
     website: searchUrl('Ts Tantan Gransta Tokyo'),
     mapsQuery: "T's Tantan Gransta Tokyo",
-    eventIds: ['d3-04', 'd15-04'],
+    eventIds: [],
     sources: ['map', 'drive', 'facebook'],
   },
   {
@@ -195,7 +214,7 @@ export const restaurants: Restaurant[] = [
     rating: 4.8,
     website: searchUrl('TSUMINAKI Mapo Tofu Tokyo'),
     mapsQuery: 'TSUMINAKI Mapo Tofu Toranomon Tokyo',
-    eventIds: ['d3-05'],
+    eventIds: [],
     sources: ['map', 'drive'],
   },
   {
@@ -256,63 +275,6 @@ export const restaurants: Restaurant[] = [
     sources: ['map', 'drive'],
   },
   {
-    id: 'healthytokyo',
-    name: 'HealthyTOKYO Shinjuku',
-    city: 'tokyo',
-    zone: 'shinjuku',
-    type: 'cafe',
-    food: 'קפה, כריכים טבעוניים ואוכל קל',
-    hours: '08:00–21:00 לפי התכנון',
-    plannerHours: {
-      hours: '08:00–21:00',
-      note: 'לפי התכנון',
-      link: searchUrl('HealthyTOKYO Shinjuku Marui'),
-    },
-    rating: null,
-    website: 'https://healthytokyo.com/',
-    mapsQuery: 'HealthyTOKYO Shinjuku Marui Honkan',
-    eventIds: ['d13-01'],
-    sources: ['drive'],
-  },
-  {
-    id: 'vegan-sushi-tokyo',
-    name: 'Vegan Sushi Tokyo',
-    city: 'tokyo',
-    zone: 'shibuya',
-    type: 'sushi',
-    food: 'סושי יצירתי טבעוני; רצוי להזמין',
-    hours: 'צהריים 11:30–14:30, ערב בחלק מהימים עד 20:15',
-    plannerHours: {
-      hours: '11:30–15:30 / 17:00–21:00',
-      note: 'הזמנות אחרונות 14:45 / 20:30 לפי התכנון',
-      link: searchUrl('Vegan Sushi Tokyo Shibuya'),
-    },
-    rating: 4.8,
-    website: searchUrl('Vegan Sushi Tokyo Shoto'),
-    mapsQuery: 'Vegan Sushi Tokyo Shibuya',
-    eventIds: ['d12-03'],
-    sources: ['map', 'drive'],
-  },
-  {
-    id: 'sushi-babylon',
-    name: 'Vegan Sushi BABYLON',
-    city: 'tokyo',
-    zone: 'shinjuku',
-    type: 'sushi',
-    food: 'ניגירי טבעוני, טמפורה וארוחות טעימות; להזמין מראש',
-    hours: '12:00–23:00 ברוב הימים',
-    plannerHours: {
-      hours: '12:00–23:00',
-      note: 'לפי התכנון; מומלץ מאוד להזמין',
-      link: searchUrl('Vegan Sushi Babylon Shinjuku'),
-    },
-    rating: 4.7,
-    website: 'https://www.tablecheck.com/en/sushi-babylon',
-    mapsQuery: 'Vegan Sushi BABYLON Shinjuku Tokyo',
-    eventIds: ['d14-02'],
-    sources: ['drive'],
-  },
-  {
     id: 'hemp-cafe',
     name: 'Hemp Cafe Tokyo',
     city: 'tokyo',
@@ -356,7 +318,7 @@ export const restaurants: Restaurant[] = [
     city: 'osaka',
     zone: 'tanimachi',
     type: 'japanese',
-    food: 'אוכל יפני, בנטו, סושי, קימבאפ וקינוחים',
+    food: 'אוכל יפני, בנטו, סושי וקינוחים',
     hours: '08:00–17:00; 18:00–21:00 (סגור שבת)',
     plannerHours: {
       hours: '08:00–10:30 / 10:30–17:00 / 18:00–21:00',
@@ -366,27 +328,8 @@ export const restaurants: Restaurant[] = [
     rating: 4.8,
     website: 'https://www.mercy-vegan.jp/',
     mapsQuery: 'MERCY Vegan Factory Osaka Honten',
-    eventIds: ['d8-03', 'd9-01'],
+    eventIds: ['d8-03'],
     sources: ['map', 'drive'],
-  },
-  {
-    id: 'shojin-minamo',
-    name: 'Shojin Sushi Minamo',
-    city: 'osaka',
-    zone: 'shinsaibashi',
-    type: 'sushi',
-    food: 'סושי שוג׳ין טבעוני ויפני מסורתי',
-    hours: '17:30–21:30 (סגור ד׳–ה׳)',
-    plannerHours: {
-      hours: '17:30–21:30',
-      note: 'הזמנה אחרונה 21:00; סגור רביעי/חמישי לפי התכנון',
-      link: searchUrl('Shojin Sushi Minamo Osaka'),
-    },
-    rating: null,
-    website: searchUrl('Shojin Sushi Minamo Osaka'),
-    mapsQuery: 'Shojin Sushi Minamo Osaka Shinsaibashi',
-    eventIds: ['d8-06'],
-    sources: ['drive'],
   },
   {
     id: 'green-earth',
@@ -432,7 +375,7 @@ export const restaurants: Restaurant[] = [
     city: 'kyoto',
     zone: 'kyoto_center',
     type: 'ramen',
-    food: 'ראמן / חוויית טעימות אמנותית',
+    food: 'ראמן / חוויית טעימות אמנותית, ארוחה ארוכה בשעה קבועה; לא לתכנן משהו צמוד אחריה',
     hours: '12:00–14:45; 17:30–22:15',
     plannerHours: {
       hours: '12:00–14:45 / 17:30–22:15',
@@ -478,7 +421,7 @@ export const restaurants: Restaurant[] = [
     mapsQuery: 'AIN SOPH Journey Kyoto',
     eventIds: [],
     check: {
-      date: '2037-10-13',
+      date: '2026-10-13',
       link: 'https://www.ain-soph.jp/journey-kyoto',
       official: true,
     },
@@ -498,8 +441,29 @@ export const restaurants: Restaurant[] = [
     mapsQuery: 'AIN SOPH. GINZA 4-12-1 Ginza Tokyo',
     eventIds: [],
     check: {
-      date: '2037-10-13',
+      date: '2026-10-13',
       link: 'https://www.ain-soph.jp/ginza',
+      official: true,
+    },
+    sources: ['claude'],
+  },
+  {
+    id: 'ain-soph-shinjuku',
+    name: 'AIN SOPH. Journey SHINJUKU',
+    city: 'tokyo',
+    zone: 'shinjuku',
+    type: 'cafe',
+    food: 'קפה־מסעדה טבעונית לגמרי: פנקייק (המנה המזוהה של הרשת), בורגרים ופסטה',
+    hours:
+      'צהריים 11:30–16:00 (הזמנה אחרונה 15:30), בסופ״ש ובחגים עד 17:00 (הזמנה אחרונה 16:00); ערב 18:00–21:30 (הזמנה אחרונה 21:00)',
+    rating: null,
+    website: 'https://www.ain-soph.jp/journey-shinjuku',
+    mapsQuery: 'AIN SOPH. Journey SHINJUKU 3-8-9 Shinjuku Tokyo',
+    // Lunch on 5.11, when Vegan Sushi BABYLON didn't suit us (added in the live data).
+    eventIds: ['live-d5-babylon'],
+    check: {
+      date: '2026-11-07',
+      link: 'https://www.ain-soph.jp/journey-shinjuku',
       official: true,
     },
     sources: ['claude'],
@@ -515,9 +479,9 @@ export const restaurants: Restaurant[] = [
     rating: null,
     website: 'https://kyushujangara.co.jp/shops/veganbistro/',
     mapsQuery: 'Vegan Bistro Jangara 1-13-21 Jingumae Shibuya Tokyo',
-    eventIds: [],
+    eventIds: ['d12-03'],
     check: {
-      date: '2037-10-13',
+      date: '2026-10-13',
       link: 'https://kyushujangara.co.jp/shops/veganbistro/',
       official: true,
     },
@@ -536,7 +500,7 @@ export const restaurants: Restaurant[] = [
     mapsQuery: 'The Nuts Exchange 1-51-1 Tomigaya Shibuya Tokyo',
     eventIds: [],
     check: {
-      date: '2037-10-13',
+      date: '2026-10-13',
       source: 'Time Out (2023) · HappyCow',
       link: 'https://www.timeout.com/tokyo/restaurants/the-nuts-exchange',
       official: false,
@@ -554,9 +518,9 @@ export const restaurants: Restaurant[] = [
     rating: null,
     website: 'https://www.happycow.net/reviews/oko-takoyaki-osaka-363992',
     mapsQuery: 'OKO takoyaki vegan 1-15-24 Higashishinsaibashi Osaka',
-    eventIds: [],
+    eventIds: ['d8-06'],
     check: {
-      date: '2037-10-13',
+      date: '2026-10-13',
       source: 'HappyCow',
       link: 'https://www.happycow.net/reviews/oko-takoyaki-osaka-363992',
       official: false,
@@ -570,13 +534,14 @@ export const restaurants: Restaurant[] = [
     zone: 'tanimachi',
     type: 'other',
     food: 'פיצרייה טבעונית לגמרי ליד Matsuyamachi, בין Tanimachi ל־Shinsaibashi',
-    hours: 'ב׳–ש׳ 15:00–22:00, א׳ 17:00–21:00 (לפי אתר רשימות; לאמת באינסטגרם)',
+    hours:
+      'ב׳–ש׳ 15:00–22:00, א׳ 17:00–21:00 (לפי אתר רשימות); Spinach כותב סגור ד׳ ו־ו׳ — לאמת באינסטגרם',
     rating: null,
     website: 'https://www.happycow.net/reviews/unique-pizzeria-sukhasana-osaka-236386',
     mapsQuery: 'SUKHASANA vegan pizzeria 5-24 Matsuyamachi Sumiyoshi Chuo Osaka',
     eventIds: [],
     check: {
-      date: '2037-10-13',
+      date: '2026-10-13',
       source: 'HappyCow · Spinach',
       link: 'https://www.happycow.net/reviews/unique-pizzeria-sukhasana-osaka-236386',
       official: false,
@@ -596,7 +561,7 @@ export const restaurants: Restaurant[] = [
     mapsQuery: 'TU CASA plant based zero waste Kyoto Miyagawacho',
     eventIds: [],
     check: {
-      date: '2037-10-13',
+      date: '2026-10-13',
       source: 'HappyCow',
       link: 'https://www.happycow.net/reviews/tu-casa-kyoto-315360',
       official: false,
@@ -638,8 +603,28 @@ export const restaurants: Restaurant[] = [
     rating: null,
     website: searchUrl('Vegan Bread 4690 Kobe'),
     mapsQuery: 'Vegan Bread 4690 Kobe',
-    eventIds: ['d7-02'],
+    eventIds: [],
     sources: ['drive'],
+  },
+  {
+    id: 'equal-cafe',
+    name: 'Equal Cafe',
+    city: 'tokyo',
+    zone: 'shinagawa',
+    type: 'cafe',
+    food: 'קערות ומנות פיוז׳ן, הכל טבעוני',
+    hours: '11:00–22:00',
+    rating: null,
+    website: 'https://spinach.guide/venues/equal-cafe-240572/',
+    mapsQuery: 'Equal Cafe NEWoMan Takanawa North 5F',
+    eventIds: ['d3-05'],
+    check: {
+      date: '2026-11-01',
+      source: 'Spinach',
+      link: 'https://spinach.guide/venues/equal-cafe-240572/',
+      official: false,
+    },
+    sources: ['claude'],
   },
   {
     id: 'gion-soy-ramen',
@@ -654,7 +639,7 @@ export const restaurants: Restaurant[] = [
     mapsQuery: 'Gion Soy Milk Ramen Uno Yukiko 40 Kameicho Gion Kyoto',
     eventIds: [],
     check: {
-      date: '2037-11-02',
+      date: '2026-11-02',
       source: 'HappyCow',
       link: 'https://www.happycow.net/reviews/uno-yukiko-gion-soy-milk-ramen-kyoto-317927',
       official: false,
@@ -674,7 +659,7 @@ export const restaurants: Restaurant[] = [
     mapsQuery: 'Vegan Ramen ZEN Kyoto Nakagyo',
     eventIds: [],
     check: {
-      date: '2037-11-02',
+      date: '2026-11-02',
       source: 'TableCheck',
       link: 'https://www.tablecheck.com/veganramen-zen',
       official: false,
@@ -694,7 +679,7 @@ export const restaurants: Restaurant[] = [
     mapsQuery: 'Choice vegan gluten free cafe Higashiyama Kyoto',
     eventIds: [],
     check: {
-      date: '2037-11-02',
+      date: '2026-11-02',
       source: 'HappyCow · Inside Kyoto',
       link: 'https://insidekyoto.com/choice-northern-higashiyama',
       official: false,
@@ -714,7 +699,7 @@ export const restaurants: Restaurant[] = [
     mapsQuery: 'Veg Out vegan cafe 448 Inaricho Shimogyo Kyoto',
     eventIds: [],
     check: {
-      date: '2037-11-02',
+      date: '2026-11-02',
       source: 'HappyCow',
       link: 'https://www.happycow.net/reviews/veg-out-kyoto-63991',
       official: false,
@@ -728,13 +713,14 @@ export const restaurants: Restaurant[] = [
     zone: 'kyoto_station',
     type: 'cafe',
     food: 'המאפייה הטבעונית של MERCY: גרטן פטריות, פיצה־לחם, סופגניות קינמון. טוב לארוחת בוקר כשמגיעות לקיוטו',
-    hours: 'מ־07:00 ועד שהלחם נגמר; ימי סגירה משתנים — לבדוק באינסטגרם ‎@mercyveganbakery',
+    hours:
+      'מ־07:00 ועד שהלחם נגמר; ימי סגירה משתנים ומבקרת מצאה אותו סגור פעמיים — לבדוק באינסטגרם ‎@mercyveganbakery',
     rating: null,
     website: 'https://prtimes.jp/main/html/rd/p/000000026.000174572.html',
     mapsQuery: 'MERCY Vegan Bakery Hotel Elite Kyoto Station',
     eventIds: [],
     check: {
-      date: '2037-11-02',
+      date: '2026-11-02',
       source: 'PR Times (הודעת החברה)',
       link: 'https://prtimes.jp/main/html/rd/p/000000026.000174572.html',
       official: false,
@@ -754,7 +740,7 @@ export const restaurants: Restaurant[] = [
     mapsQuery: 'Vegan Veggie Joga 6-2-13 Minamiaoyama Minato Tokyo',
     eventIds: [],
     check: {
-      date: '2037-11-02',
+      date: '2026-11-02',
       source: 'Time Out · HappyCow',
       link: 'https://www.happycow.net/reviews/vegan-veggie-joga-tokyo-297870',
       official: false,
@@ -774,18 +760,18 @@ export const restaurants: Restaurant[] = [
     mapsQuery: "T's Tantan Narita Airport Terminal 2",
     eventIds: [],
     check: {
-      date: '2037-11-02',
+      date: '2026-11-02',
       source: 'HappyCow',
       link: 'https://www.happycow.net/reviews/ts-tantan-narita-190303',
       official: false,
     },
     sources: ['facebook'],
+    discoverOnly: true,
   },
 ];
 
-/** Our shared food map in Google My Maps, linked from the top of the Food tab. */
-export const FOOD_MAP_URL =
-  'https://www.google.com/maps/d/edit?mid=1aKqkmbivcUd8UHMRFViJltMhoRN9zhs&usp=sharing';
+/** The food map linked from the top of the Food tab. In this demo copy, a plain Maps search. */
+export const FOOD_MAP_URL = 'https://www.google.com/maps/search/vegan+restaurants+Tokyo';
 
 /** Outside lists for finding more fully vegan places. */
 export const diningLinks: MoreLink[] = [
@@ -816,8 +802,18 @@ export const diningLinks: MoreLink[] = [
   },
 ];
 
+/** The plan's meals at a restaurant, minus those the live data removed or moved to another place. */
+export function plannedEventIds(restaurant: Restaurant): string[] {
+  const changes = liveChanges().events;
+  return restaurant.eventIds.filter((id) => {
+    const change = changes[id];
+    if (change?.removed) return false;
+    return !change?.place || change.place === restaurant.mapsQuery;
+  });
+}
+
 export function restaurantForEvent(eventId: string): Restaurant | undefined {
-  return restaurants.find((restaurant) => restaurant.eventIds.includes(eventId));
+  return restaurants.find((restaurant) => plannedEventIds(restaurant).includes(eventId));
 }
 
 /** How close a restaurant is to an area, without inventing distances. */
@@ -825,8 +821,30 @@ export function proximity(restaurant: Restaurant, zone: ZoneId | undefined) {
   if (!zone) return 'other' as const;
   if (restaurant.zone === zone) return 'same' as const;
   if (nearbyZones[zone]?.includes(restaurant.zone)) return 'near' as const;
-  if (zoneCity[zone] === restaurant.city) return 'city' as const;
+  if (zoneCity[zone] === zoneCity[restaurant.zone]) return 'city' as const;
   return 'other' as const;
+}
+
+/** Places to offer around a day's area: in or next to it, leaving out Discover-only ones. */
+export function nearbyRestaurants(zone: ZoneId): Restaurant[] {
+  return restaurants.filter(
+    (restaurant) =>
+      !restaurant.discoverOnly && ['same', 'near'].includes(proximity(restaurant, zone)),
+  );
+}
+
+export interface FoodFilters {
+  city: 'all' | CityId;
+  type: 'all' | FoodType;
+  source: 'all' | FoodSource;
+}
+
+export function matchesFoodFilters(restaurant: Restaurant, filters: FoodFilters): boolean {
+  return (
+    (filters.city === 'all' || restaurant.city === filters.city) &&
+    (filters.type === 'all' || restaurant.type === filters.type) &&
+    (filters.source === 'all' || restaurant.sources.includes(filters.source))
+  );
 }
 
 const cityNames: Record<string, CityId> = {

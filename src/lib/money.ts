@@ -1,11 +1,20 @@
 import {
   JPY_RATE,
+  isPlanned,
   type Expense,
   type Owner,
   type PaidState,
   type Payment,
   type Traveller,
 } from '../data/budget';
+import { formatDotted } from './dates';
+import { japanToday } from './time';
+
+/** The day the reference yen rate was checked, as the budget shows it. */
+/** Rounded to agorot or cents, so sums never show floating-point crumbs. */
+export const round2 = (value: number) => Math.round(value * 100) / 100;
+
+export const rateDate = formatDotted(JPY_RATE.checkedOn);
 
 /** Amounts are handled in agorot (integers) so splits and totals never drift. */
 export type Agorot = number;
@@ -33,38 +42,38 @@ export function yenToAgorot(yen: number): Agorot {
 }
 
 export interface Shares {
-  dana: Agorot;
-  noa: Agorot;
+  ayelet: Agorot;
+  flora: Agorot;
   /** Not yet assigned in the source; kept apart instead of being split by guess. */
   unassigned: Agorot;
 }
 
-/** Shared costs split half-half; an odd agora goes to Dana so the parts always add up. */
+/** Shared costs split half-half; an odd agora goes to Ayelet so the parts always add up. */
 export function split(total: Agorot, owner: Owner): Shares {
   switch (owner) {
     case 'both': {
-      const noa = Math.floor(total / 2);
-      return { dana: total - noa, noa, unassigned: 0 };
+      const flora = Math.floor(total / 2);
+      return { ayelet: total - flora, flora, unassigned: 0 };
     }
-    case 'dana':
-      return { dana: total, noa: 0, unassigned: 0 };
-    case 'noa':
-      return { dana: 0, noa: total, unassigned: 0 };
+    case 'ayelet':
+      return { ayelet: total, flora: 0, unassigned: 0 };
+    case 'flora':
+      return { ayelet: 0, flora: total, unassigned: 0 };
     case 'unassigned':
-      return { dana: 0, noa: 0, unassigned: total };
+      return { ayelet: 0, flora: 0, unassigned: total };
   }
 }
 
 /**
  * Who each cost is for, in agorot: its exact parts when it has them (scaled to the shekel value,
- * the rest of an agora to Dana), otherwise by `owner`.
+ * the rest of an agora to Ayelet), otherwise by `owner`.
  */
 export function sharesOf(item: Pick<Expense, 'owner' | 'parts'>, total: Agorot): Shares {
   const parts = item.parts;
-  const sum = parts ? parts.dana + parts.noa : 0;
+  const sum = parts ? parts.ayelet + parts.flora : 0;
   if (!parts || sum <= 0) return split(total, item.owner);
-  const noa = Math.round((total * parts.noa) / sum);
-  return { dana: total - noa, noa, unassigned: 0 };
+  const flora = Math.round((total * parts.flora) / sum);
+  return { ayelet: total - flora, flora, unassigned: 0 };
 }
 
 export interface BudgetSummary {
@@ -79,7 +88,7 @@ export interface BudgetSummary {
 export function summarize(items: Expense[]): BudgetSummary {
   const summary: BudgetSummary = {
     total: 0,
-    shares: { dana: 0, noa: 0, unassigned: 0 },
+    shares: { ayelet: 0, flora: 0, unassigned: 0 },
     byState: { paid: 0, reserved: 0, onSite: 0 },
     byCategory: {},
     unknown: [],
@@ -96,8 +105,8 @@ export function summarize(items: Expense[]): BudgetSummary {
     }
     const shares = sharesOf(item, value);
     summary.total += value;
-    summary.shares.dana += shares.dana;
-    summary.shares.noa += shares.noa;
+    summary.shares.ayelet += shares.ayelet;
+    summary.shares.flora += shares.flora;
     summary.shares.unassigned += shares.unassigned;
     summary.byState[item.state] += value;
     summary.byCategory[item.category] = (summary.byCategory[item.category] ?? 0) + value;
@@ -115,7 +124,7 @@ export interface Settlement {
   paidBack: Agorot;
 }
 
-const other = (t: Traveller): Traveller => (t === 'dana' ? 'noa' : 'dana');
+const other = (t: Traveller): Traveller => (t === 'ayelet' ? 'flora' : 'ayelet');
 
 /**
  * Who still owes whom, like Splitwise: for every cost one of us paid that isn't marked settled,
@@ -123,7 +132,7 @@ const other = (t: Traveller): Traveller => (t === 'dana' ? 'noa' : 'dana');
  * payer or shekel value are left out. Null when we are even.
  */
 export function settlement(items: Expense[], paid: Payment[] = []): Settlement | null {
-  const owed = { dana: 0, noa: 0 }; // owed[x]: what the other one owes x
+  const owed = { ayelet: 0, flora: 0 }; // owed[x]: what the other one owes x
   const open: Expense[] = [];
   for (const item of items) {
     if (!item.paidBy || item.settled === true) continue;
@@ -142,11 +151,39 @@ export function settlement(items: Expense[], paid: Payment[] = []): Settlement |
     owed[payment.to] -= value;
     paidBack += value;
   }
-  const net = owed.dana - owed.noa;
+  const net = owed.ayelet - owed.flora;
   if (net === 0) return null;
   return net > 0
-    ? { from: 'noa', to: 'dana', amount: net, items: open, paidBack }
-    : { from: 'dana', to: 'noa', amount: -net, items: open, paidBack };
+    ? { from: 'flora', to: 'ayelet', amount: net, items: open, paidBack }
+    : { from: 'ayelet', to: 'flora', amount: -net, items: open, paidBack };
+}
+
+/** The day a cost belongs to: its date, or, with none, the Japan day it was added. */
+export const costDay = (expense: Pick<Expense, 'date' | 'at'>): string | null =>
+  expense.date ?? (expense.at ? japanToday(new Date(expense.at)) : null);
+
+/** One row of the "latest" list: a cost added after the sheet, or a settle-up. */
+export type ActivityItem =
+  { expense: Expense; payment?: undefined } | { payment: Payment; expense?: undefined };
+
+/**
+ * The "latest" list: every cost added after the sheet and every settle-up, by the day it was paid,
+ * newest first, then by when it was added. A cost with no date goes by the Japan day it was added.
+ * Sorting by `at` alone put backdated entries out of order. "Added after the sheet" goes by the id,
+ * not by `at`/`addedBy`: a cost entered from the command line can carry neither.
+ */
+export function latestActivity(items: Expense[], paid: Payment[]): ActivityItem[] {
+  const rows = [
+    ...items
+      .filter((expense) => !isPlanned(expense.id))
+      .map((expense) => ({
+        day: costDay(expense) ?? '',
+        at: expense.at ?? 0,
+        item: { expense },
+      })),
+    ...paid.map((payment) => ({ day: payment.date, at: payment.at, item: { payment } })),
+  ];
+  return rows.sort((a, b) => b.day.localeCompare(a.day) || b.at - a.at).map(({ item }) => item);
 }
 
 const shekel = new Intl.NumberFormat('he-IL', {
@@ -164,6 +201,24 @@ const shekelRounded = new Intl.NumberFormat('he-IL', {
 export const formatShekels = (agorot: Agorot) => shekel.format(agorot / 100);
 export const formatShekelsRounded = (agorot: Agorot) => shekelRounded.format(agorot / 100);
 
+/** The one symbol per currency, for chips and form labels. */
+export const CURRENCY_SYMBOL: Record<Expense['currency'], string> = {
+  JPY: '¥',
+  ILS: '₪',
+  USD: '$',
+};
+
+/** An amount in its own currency; shekels look the same as everywhere else in the app. */
 export function formatOriginal(amount: number, currency: Expense['currency']): string {
+  if (currency === 'ILS') return formatShekels(Math.round(amount * 100));
   return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(amount);
 }
+
+/** A cost's title as its name and the detail after the first " · " ("Head Spa · לאילת בלבד"). */
+export function titleParts(title: string): { name: string; detail?: string } {
+  const at = title.indexOf(' · ');
+  return at < 0 ? { name: title } : { name: title.slice(0, at), detail: title.slice(at + 3) };
+}
+
+/** "¥1,000" */
+export const formatYen = (yen: number) => formatOriginal(yen, 'JPY');

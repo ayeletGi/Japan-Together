@@ -23,7 +23,7 @@ function ParkSlots({ plan }: { plan: DeparturePlan }) {
       <ul>
         {plan.internalEvents?.map((event) => (
           <li key={event.id}>
-            <bdi>{event.label}</bdi>
+            <bdi {...content}>{event.label}</bdi>
             <span className="muted">
               {event.time ? (
                 <>
@@ -46,6 +46,7 @@ function ParkSlots({ plan }: { plan: DeparturePlan }) {
 /** Where the advice came from, and a walking route for days we're probably nearby already. */
 function Sources({ plan }: { plan: DeparturePlan }) {
   const { t } = useTranslation();
+  const content = useContentProps();
   const links = [
     plan.likelyNearby && {
       label: plan.likelyNearby.routeLabel,
@@ -58,7 +59,7 @@ function Sources({ plan }: { plan: DeparturePlan }) {
     <div className="departure-sources">
       {links.map((link) => (
         <ExternalLink key={link.url} className="text-link" href={link.url}>
-          <bdi>{link.label}</bdi>
+          <bdi {...content}>{link.label}</bdi>
         </ExternalLink>
       ))}
       <small className="muted">
@@ -88,7 +89,7 @@ export function DeparturesPage() {
             <header>
               <p className="departure-date">{formatWeekdayDayMonth(plan.date, lang)}</p>
               <h2>
-                <bdi>{plan.title}</bdi>
+                <bdi {...content}>{plan.title}</bdi>
               </h2>
             </header>
             {leave && <LeaveBlock date={plan.date} leave={leave} />}

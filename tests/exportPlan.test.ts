@@ -13,9 +13,9 @@ const t = i18n.t;
 
 describe('plan export', () => {
   it('writes one day as text for an AI chat, with its stops in order', () => {
-    const [day] = exportDays(['2037-11-05'], {});
+    const [day] = exportDays(['2026-11-05'], {});
     const text = planText([day], t, 'he');
-    expect(text.startsWith(t('export.aiIntro'))).toBe(true);
+    expect(text.startsWith(t('export.aiIntro', { dates: '2.11–18.11.2026' }))).toBe(true);
     expect(text).toContain('## יום 4 מתוך 17');
     expect(text).toContain(`${t('export.hotel')}: ${day.hotel}`);
     const positions = day.stops.map((stop) => text.indexOf(stop.title));
@@ -30,12 +30,12 @@ describe('plan export', () => {
 
   it('includes this phone’s plan edits', () => {
     const edits = {
-      '2037-11-05': {
+      '2026-11-05': {
         ...NO_EDITS,
         added: [{ id: 'x', time: '21:00', title: 'ראמן', note: '', kind: 'food' as const }],
       },
     };
-    expect(planText(exportDays(['2037-11-05'], edits), t, 'he')).toContain('21:00 · ראמן');
+    expect(planText(exportDays(['2026-11-05'], edits), t, 'he')).toContain('21:00 · ראמן');
   });
 
   it('exports the whole trip as a CSV with a header and one row per stop', () => {
@@ -50,16 +50,16 @@ describe('plan export', () => {
 
   it('quotes CSV cells that hold commas, quotes or line breaks', () => {
     const edits = {
-      '2037-11-05': {
+      '2026-11-05': {
         ...NO_EDITS,
         added: [{ id: 'x', time: '21:00', title: 'ראמן, "טוב"', note: '', kind: 'food' as const }],
       },
     };
-    expect(planCsv(exportDays(['2037-11-05'], edits), t, 'he')).toContain('"ראמן, ""טוב"""');
+    expect(planCsv(exportDays(['2026-11-05'], edits), t, 'he')).toContain('"ראמן, ""טוב"""');
   });
 
   it('names the file by day or for the whole trip', () => {
-    expect(exportFileName('2037-11-05', 'csv')).toBe('japan-plan-2037-11-05.csv');
+    expect(exportFileName('2026-11-05', 'csv')).toBe('japan-plan-2026-11-05.csv');
     expect(exportFileName(undefined, 'csv')).toBe('japan-plan.csv');
   });
 });

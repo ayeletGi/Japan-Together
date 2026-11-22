@@ -20,27 +20,6 @@
   pointer-events: none;
 }
 
-.hanko--fresh {
-  animation: hanko-down var(--dur-hanko) var(--ease-spring) both;
-}
-
-@keyframes hanko-down {
-  0% {
-    opacity: 0;
-    transform: scale(2.2) rotate(6deg);
-  }
-
-  55% {
-    opacity: 0.95;
-    transform: scale(0.92) rotate(-16deg);
-  }
-
-  100% {
-    opacity: 0.75;
-    transform: scale(1) rotate(-14deg);
-  }
-}
-
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .hanko {
     mix-blend-mode: normal;

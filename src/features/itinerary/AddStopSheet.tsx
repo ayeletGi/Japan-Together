@@ -9,7 +9,7 @@ import { formatDayMonth } from '../../lib/dates';
 import { errorReason, saveAddedEvent, savedCode } from '../../lib/liveEdit';
 import { formatClock } from '../../lib/time';
 import { CustomStopForm } from './CustomStopForm';
-import { UnlockForm } from './LiveEditCard';
+import { UnlockForm } from './LiveForm';
 import type { CustomStop } from './planEdits';
 import { SuggestionList } from './SuggestionList';
 import { daySuggestions } from './suggestions';

@@ -23,12 +23,6 @@ export function catStop(count: number, reached: number): number {
   return Math.min(reached + 1, count);
 }
 
-/** The same walk as a share of the route: 0 at the first stop, 1 at the last (or a done day). */
-export function catShare(count: number, reached: number): number {
-  if (reached >= count) return 1;
-  return count > 1 ? (catStop(count, reached) - 1) / (count - 1) : 0;
-}
-
 /** A smooth curve through the points (horizontal tangents at each one). */
 export function routePath(points: readonly Point[]): string {
   if (!points.length) return '';

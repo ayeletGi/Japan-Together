@@ -12,10 +12,12 @@ import {
 import {
   currentMinutes,
   dayClock,
+  isDayOver,
   nextUp,
   reachedCount,
   splitDuration,
   stopState,
+  stopStateOn,
 } from '../src/features/itinerary/progress';
 import { routePath, stopPoints } from '../src/features/itinerary/rallyGeometry';
 import { baseStops, isPinned } from '../src/features/itinerary/stops';
@@ -24,17 +26,17 @@ import { walkingTip } from '../src/features/weather/walkingTip';
 import { daysUntilTrip, isTripMode } from '../src/lib/tripMode';
 
 // The plan logic is tested on 4.11 as planned, without the optional luggage reminder added later.
-const fullDay4 = getDay('2037-11-04')!;
+const fullDay4 = getDay('2026-11-04')!;
 const day4 = { ...fullDay4, events: fullDay4.events.filter((e) => !e.id.startsWith('luggage-')) };
-const day10 = getDay('2037-11-10')!;
+const day10 = getDay('2026-11-10')!;
 const ids = (stops: { id: string }[]) => stops.map((stop) => stop.id);
 
 describe('trip mode', () => {
   it('starts at midnight Israel time on 2 November', () => {
-    expect(isTripMode(new Date('2037-11-01T23:59:00+02:00'))).toBe(false);
-    expect(isTripMode(new Date('2037-11-02T00:00:00+02:00'))).toBe(true);
-    expect(daysUntilTrip(new Date('2037-10-14T12:00:00+03:00'))).toBe(19);
-    expect(daysUntilTrip(new Date('2037-11-05T12:00:00+09:00'))).toBe(0);
+    expect(isTripMode(new Date('2026-11-01T23:59:00+02:00'))).toBe(false);
+    expect(isTripMode(new Date('2026-11-02T00:00:00+02:00'))).toBe(true);
+    expect(daysUntilTrip(new Date('2026-10-14T12:00:00+03:00'))).toBe(19);
+    expect(daysUntilTrip(new Date('2026-11-05T12:00:00+09:00'))).toBe(0);
   });
 });
 
@@ -67,14 +69,7 @@ describe('stops and pins', () => {
 
   it('builds the day in lived order with leave times and tickets attached', () => {
     const stops = baseStops(day4);
-    expect(ids(stops)).toEqual([
-      'd4-01',
-      'd4-02',
-      'd4-03',
-      'shop-itoya-ginza',
-      'd4-04',
-      'gym-2037-11-04',
-    ]);
+    expect(ids(stops)).toEqual(['d4-01', 'd4-02', 'd4-03', 'shop-itoya-ginza', 'd4-04']);
     expect(stops[0]).toMatchObject({ time: '10:00', pinned: true });
     expect(stops[0].leave?.leave).toBe('08:45');
     expect(stops[0].ticket?.id).toBe('teamlab');
@@ -84,54 +79,65 @@ describe('stops and pins', () => {
 
 describe('day progress', () => {
   const stops = baseStops(day4);
-  const before = new Date('2037-10-14T12:00:00+03:00');
+  const before = new Date('2026-10-14T12:00:00+03:00');
 
   it('walks before the trip and follows the Japan clock during it', () => {
-    expect(dayClock('2037-11-04', before, 2)).toEqual({ kind: 'walk', reached: 2 });
-    expect(dayClock('2037-11-04', new Date('2037-11-05T09:00:00+09:00'), 0)).toEqual({
+    expect(dayClock('2026-11-04', before, 2)).toEqual({ kind: 'walk', reached: 2 });
+    expect(dayClock('2026-11-04', new Date('2026-11-05T09:00:00+09:00'), 0)).toEqual({
       kind: 'past',
     });
-    expect(dayClock('2037-11-04', new Date('2037-11-03T09:00:00+09:00'), 0)).toEqual({
+    expect(dayClock('2026-11-04', new Date('2026-11-03T09:00:00+09:00'), 0)).toEqual({
       kind: 'future',
     });
-    expect(dayClock('2037-11-04', new Date('2037-11-04T12:40:00+09:00'), 0)).toEqual({
+    expect(dayClock('2026-11-04', new Date('2026-11-04T12:40:00+09:00'), 0)).toEqual({
       kind: 'clock',
       minutes: 12 * 60 + 40,
     });
   });
 
+  it('calls a day over only once its own Japan day has passed, never before the trip', () => {
+    expect(isDayOver('2026-11-04', before)).toBe(false);
+    expect(isDayOver('2026-11-04', new Date('2026-11-04T23:59:00+09:00'))).toBe(false);
+    expect(isDayOver('2026-11-04', new Date('2026-11-05T00:01:00+09:00'))).toBe(true);
+  });
+
   it('counts reached stops and knows what is happening now', () => {
     expect(reachedCount(stops, { kind: 'clock', minutes: 12 * 60 + 40 })).toBe(2);
-    expect(reachedCount(stops, { kind: 'past' })).toBe(6);
-    expect(reachedCount(stops, { kind: 'walk', reached: 9 })).toBe(6);
+    expect(reachedCount(stops, { kind: 'past' })).toBe(5);
+    expect(reachedCount(stops, { kind: 'walk', reached: 9 })).toBe(5);
     expect(currentMinutes(stops, { kind: 'walk', reached: 0 })).toBe(6 * 60);
     expect(currentMinutes(stops, { kind: 'walk', reached: 1 })).toBe(10 * 60);
     expect(currentMinutes(stops, { kind: 'future' })).toBeNull();
     expect(stopState(stops, 1, 12 * 60 + 40)).toBe('now');
     expect(stopState(stops, 0, 12 * 60 + 40)).toBe('past');
     expect(stopState(stops, 2, 12 * 60 + 40)).toBe('upcoming');
+    // Every stop of an earlier day is done; a later day marks nothing yet.
+    expect(stopStateOn(stops, 4, { kind: 'past' })).toBe('past');
+    expect(stopStateOn(stops, 0, { kind: 'future' })).toBeNull();
+    expect(stopStateOn(stops, 0, { kind: 'clock', minutes: 12 * 60 + 40 })).toBe('past');
+    expect(stopStateOn(stops, 2, { kind: 'clock', minutes: 12 * 60 + 40 })).toBe('upcoming');
   });
 
-  it('says when to leave until it is time, then counts down to the stop', () => {
-    const at = (clock: string) => new Date(`2037-11-04T${clock}:00+09:00`);
+  it('says when to leave until it is time, then which stop is next, until the day is done', () => {
+    const at = (clock: string) => new Date(`2026-11-04T${clock}:00+09:00`);
     expect(
-      nextUp(stops, { kind: 'clock', minutes: 6 * 60 }, '2037-11-04', at('06:00')),
+      nextUp(stops, { kind: 'clock', minutes: 6 * 60 }, '2026-11-04', at('06:00')),
     ).toMatchObject({
       kind: 'leave',
       inMinutes: 165,
     });
-    expect(
-      nextUp(stops, { kind: 'clock', minutes: 9 * 60 }, '2037-11-04', at('09:00')),
-    ).toMatchObject({
-      kind: 'stop',
-      inMinutes: 60,
+    expect(nextUp(stops, { kind: 'clock', minutes: 9 * 60 }, '2026-11-04', at('09:00'))).toEqual({
+      kind: 'next',
+      stop: stops[0],
     });
     // Before the trip the countdown counts the real days too (20 days 14:45 to leave).
-    expect(nextUp(stops, { kind: 'walk', reached: 0 }, '2037-11-04', before)).toMatchObject({
+    expect(nextUp(stops, { kind: 'walk', reached: 0 }, '2026-11-04', before)).toMatchObject({
       kind: 'leave',
       inMinutes: 20 * 1440 + 14 * 60 + 45,
     });
-    expect(nextUp(stops, { kind: 'past' }, '2037-11-04', at('09:00'))).toEqual({ kind: 'done' });
+    expect(nextUp(stops, { kind: 'past' }, '2026-11-04', at('09:00'))).toEqual({ kind: 'done' });
+    // A day without stops has nothing to say.
+    expect(nextUp([], { kind: 'past' }, '2026-11-04', at('09:00'))).toBeNull();
     expect(splitDuration(165)).toEqual({ days: 0, hours: 2, minutes: 45 });
     expect(splitDuration(18 * 1440 + 125)).toEqual({ days: 18, hours: 2, minutes: 5 });
   });
@@ -168,7 +174,7 @@ describe('old this-phone-only plan edits', () => {
   });
 
   it('moves leave times with their stop', () => {
-    const day6 = getDay('2037-11-06')!;
+    const day6 = getDay('2026-11-06')!;
     const nunobiki = applyPlanEdits(day6)[0];
     expect(nunobiki.leave?.leave).toBe('09:35');
     const moved = applyPlanEdits(day6, edits({ moved: { [nunobiki.id]: '10:30' } }))[0];
@@ -186,47 +192,36 @@ describe('old this-phone-only plan edits', () => {
     );
     expect(day[1]).toMatchObject({ id: 'd4-02', title: 'Afuri', edit: 'replaced', time: '12:30' });
     expect(day[1].event).toBeUndefined();
-    expect(ids(day)).toEqual([
-      'd4-01',
-      'd4-02',
-      'shop-itoya-ginza',
-      'added-1',
-      'd4-04',
-      'gym-2037-11-04',
-    ]);
+    expect(ids(day)).toEqual(['d4-01', 'd4-02', 'shop-itoya-ginza', 'added-1', 'd4-04']);
     expect(hasEdits(edits({ removed: ['d4-03'] }))).toBe(true);
   });
 });
 
 describe('the departure day, lived in Israel', () => {
   // LY91 leaves at 19:00 Israel time (02:00 the next day in Japan).
-  const day2 = getDay('2037-11-02')!;
+  const day2 = getDay('2026-11-02')!;
   const stops = baseStops(day2);
-  const israel = (clock: string, date = '2037-11-02') => new Date(`${date}T${clock}:00+02:00`);
+  const israel = (clock: string, date = '2026-11-02') => new Date(`${date}T${clock}:00+02:00`);
 
   it('stays the day the app opens on until midnight in Israel', () => {
-    expect(defaultDate(israel('18:00'))).toBe('2037-11-02');
-    expect(tripToday(israel('23:30'))).toBe('2037-11-02');
-    expect(defaultDate(israel('00:30', '2037-11-03'))).toBe('2037-11-03');
+    expect(defaultDate(israel('18:00'))).toBe('2026-11-02');
+    expect(tripToday(israel('23:30'))).toBe('2026-11-02');
+    expect(defaultDate(israel('00:30', '2026-11-03'))).toBe('2026-11-03');
   });
 
   it('follows the Israel clock, so the flight is not done hours early', () => {
-    const noon = dayClock('2037-11-02', israel('12:00'), 0);
+    const noon = dayClock('2026-11-02', israel('12:00'), 0);
     expect(noon).toEqual({ kind: 'clock', minutes: 12 * 60 });
     expect(reachedCount(stops, noon)).toBe(0);
-    expect(dayClock('2037-11-02', israel('18:00'), 0)).toMatchObject({ kind: 'clock' });
+    expect(dayClock('2026-11-02', israel('18:00'), 0)).toMatchObject({ kind: 'clock' });
   });
 
-  it('counts down to the flight in real time', () => {
-    const next = nextUp(
-      stops,
-      dayClock('2037-11-02', israel('16:00'), 0),
-      '2037-11-02',
-      israel('16:00'),
-    );
-    expect(next).toMatchObject({ kind: expect.stringMatching(/leave|stop/) });
-    if (next.kind === 'stop') expect(next.inMinutes).toBe(3 * 60);
-    if (next.kind === 'leave') expect(next.inMinutes).toBeLessThan(3 * 60);
+  it('names the flight as next before it, then the day is done', () => {
+    const at = (clock: string) =>
+      nextUp(stops, dayClock('2026-11-02', israel(clock), 0), '2026-11-02', israel(clock));
+    // The flight has no leave time, so the line names it as the next stop.
+    expect(at('16:00')).toEqual({ kind: 'next', stop: stops[0] });
+    expect(at('20:00')).toEqual({ kind: 'done' });
   });
 });
 
@@ -261,7 +256,7 @@ describe('help around a stop', () => {
 describe('suggestions', () => {
   it('offers the day’s Discover picks that are not already planned', () => {
     const stops = baseStops(day4);
-    const list = daySuggestions('2037-11-04', stops);
+    const list = daySuggestions('2026-11-04', stops);
     expect(list.length).toBeGreaterThan(0);
     expect(list.map((item) => item.title)).not.toContain('Vegan Ramen UZU Tokyo');
     expect(new Set(list.map((item) => item.id)).size).toBe(list.length);

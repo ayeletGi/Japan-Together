@@ -1,15 +1,5 @@
-import {
-  ArrowLeftRight,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Pencil,
-  Plus,
-  Search,
-  Trash2,
-  X,
-} from 'lucide-react';
-import { useState } from 'react';
+import { Plus, Search, X } from 'lucide-react';
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { paths } from '../../app/router';
 import { ProgressBar } from '../../components/ProgressBar';
@@ -18,12 +8,16 @@ import type { Save } from '../../hooks/useSave';
 import { saveListEntries } from '../../lib/liveEdit';
 import { LIST_OWNERS, type ListOwner } from '../../../shared/liveSchema';
 import { useCategoryName } from './useCategoryName';
+import { FoldToggle } from './FoldToggle';
 import { ItemRow, type Draft } from './ItemRow';
+import { ListActions } from './ListActions';
 import { GroupCats } from './ListGroups';
 import { ListForm } from './ListForm';
 import {
+  closeList,
   FLIGHT_LIST,
   isGiftList,
+  itemsInOrder,
   listProgress,
   listSections,
   removeList,
@@ -60,7 +54,8 @@ export function ListView({
   const { t } = useTranslation();
   const name = listName(list);
   const categoryName = useCategoryName(list);
-  // The title's ✏️ opens its name and whose it is, ⇄ the other groups to move it to; 🗑 asks first.
+  // The title's ⋯ menu: edit opens its name and whose it is, move the other groups to move it to;
+  // delete asks first.
   const [titleMode, setTitleMode] = useState<'view' | 'edit' | 'move' | 'confirm'>('view');
   const gifts = isGiftList(list.preset);
   const { done, total } = listProgress(list);
@@ -89,7 +84,8 @@ export function ListView({
   // A search shows every match, open or done, in one run with no category headings.
   const [query, setQuery] = useState('');
   const searching = query.trim() !== '';
-  const found = searching ? searchItems(list, query, categoryName) : [];
+  const found = searching ? searchItems(itemsInOrder(sections), query, categoryName) : [];
+  const headingId = useId();
   const rows = (items: Item[]) => (
     <ul className="todo-list list-items">
       {items.map((item) => (
@@ -159,35 +155,19 @@ export function ListView({
                     </button>
                   </>
                 ) : (
-                  <>
-                    <button
-                      type="button"
-                      className="round-button list-action list-title-action"
-                      aria-label={t('lists.moveList')}
-                      aria-expanded={titleMode === 'move'}
-                      onClick={() => setTitleMode(titleMode === 'move' ? 'view' : 'move')}
-                    >
-                      <ArrowLeftRight size={14} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      className="round-button list-action list-title-action"
-                      aria-label={t('lists.editList', { name })}
-                      onClick={() => setTitleMode('edit')}
-                    >
-                      <Pencil size={14} aria-hidden="true" />
-                    </button>
-                    {list.id !== FLIGHT_LIST && (
-                      <button
-                        type="button"
-                        className="round-button list-action list-title-action"
-                        aria-label={t('lists.deleteList')}
-                        onClick={() => setTitleMode('confirm')}
-                      >
-                        <Trash2 size={14} aria-hidden="true" />
-                      </button>
-                    )}
-                  </>
+                  <ListActions
+                    name={name}
+                    closed={!!list.closed}
+                    canDelete={list.id !== FLIGHT_LIST}
+                    onPick={(action) => {
+                      if (action === 'edit') setTitleMode('edit');
+                      else if (action === 'delete') setTitleMode('confirm');
+                      else if (action === 'move')
+                        setTitleMode(titleMode === 'move' ? 'view' : 'move');
+                      else
+                        void save(() => saveListEntries('lists', closeList(list.id, !list.closed)));
+                    }}
+                  />
                 )}
               </div>
             )
@@ -228,7 +208,8 @@ export function ListView({
         <ProgressBar value={done} max={total} label={name} thin />
       )}
 
-      {total > 0 && (
+      {/* Kept while a search is typed, so deleting the last match never leaves it uncleared. */}
+      {(total > 0 || searching) && (
         <div className="list-search" role="search">
           <Search size={16} aria-hidden="true" className="list-search-icon" />
           <input
@@ -255,33 +236,29 @@ export function ListView({
         </div>
       )}
 
-      {searching &&
-        (found.length > 0 ? (
-          <>
-            <p className="muted list-search-count" aria-live="polite">
-              {t('lists.searchCount', { count: found.length })}
-            </p>
-            {rows(found)}
-          </>
-        ) : (
-          <p className="muted list-search-count" aria-live="polite">
-            {t('lists.searchNone', { query: query.trim() })}
-          </p>
-        ))}
+      {/* Always there, so a screen reader hears each new count as the typing changes it. */}
+      <p className="muted list-search-count" aria-live="polite">
+        {searching &&
+          (found.length > 0
+            ? t('lists.searchCount', { count: found.length })
+            : t('lists.searchNone', { query: query.trim() }))}
+      </p>
+      {searching && found.length > 0 && rows(found)}
 
       {!searching &&
-        sections.map((section) => {
+        sections.map((section, index) => {
           const progress = listProgress({ ...list, items: section.items });
           // A list with no categories at all needs no "Other" heading.
           const titled = section.category || sections.length > 1;
           const doneItems = section.items.filter((item) => item.done);
           const showDone = openDone.has(section.category);
+          const heading = `${headingId}-${index}`;
           return (
             // Prefixed, so a category typed as "-" never shares a key with the uncategorised one.
             <div key={`category:${section.category}`}>
               {titled && (
                 <div className="list-category-head">
-                  <h3 className="todo-group list-category">
+                  <h3 id={heading} className="todo-group list-category">
                     {categoryName(section.category)}{' '}
                     <bdi className="num muted list-count">
                       {progress.done}/{progress.total}
@@ -300,21 +277,13 @@ export function ListView({
               {rows(section.items.filter((item) => !item.done))}
               {doneItems.length > 0 && (
                 <>
-                  <button
-                    type="button"
-                    className="list-done-toggle"
-                    aria-expanded={showDone}
-                    onClick={() => toggleDone(section.category)}
-                  >
-                    <Check size={14} aria-hidden="true" />
-                    {t('lists.doneCount', { count: doneItems.length })} ·{' '}
-                    {showDone ? t('lists.hideDone') : t('lists.showDone')}
-                    {showDone ? (
-                      <ChevronUp size={14} aria-hidden="true" />
-                    ) : (
-                      <ChevronDown size={14} aria-hidden="true" />
-                    )}
-                  </button>
+                  <FoldToggle
+                    label={t('lists.doneCount', { count: doneItems.length })}
+                    shown={showDone}
+                    // Every category has one; its heading tells them apart.
+                    describedBy={titled ? heading : undefined}
+                    onToggle={() => toggleDone(section.category)}
+                  />
                   {showDone && rows(doneItems)}
                 </>
               )}

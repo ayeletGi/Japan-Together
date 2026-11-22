@@ -1,4 +1,5 @@
 import { BedDouble, Check, CircleAlert, FolderOpen, Ticket } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSheet } from '../../app/sheetContext';
 import { ActionRow } from '../../components/ActionRow';
@@ -12,7 +13,8 @@ import { SourceCheckNote } from '../../components/SourceCheckNote';
 import { restaurantForEvent } from '../../data/dining';
 import { journeyFor } from '../../data/journeys';
 import { DRIVE_FOLDER_URL } from '../../data/privateFolder';
-import { reservationFor } from '../../data/reservations';
+import { unbookedReservationFor } from '../../data/reservations';
+import { isConfirmed } from '../../data/trip';
 import type { TripEvent } from '../../data/types';
 import { useContentProps, useLanguage } from '../../i18n';
 import { formatDayMonth } from '../../lib/dates';
@@ -20,8 +22,9 @@ import { JAPAN_TZ } from '../../lib/time';
 import { hotelOfEvent } from '../hotels/hotelStays';
 import { HelpAround } from './HelpAround';
 import { LeaveBlock } from './LeaveBlock';
+import { ShuttleTimetable } from './ShuttleTimetable';
 import { StopTime } from './PlanRow';
-import { isConfirmed, statusKey } from './eventDisplay';
+import { statusKey } from './eventDisplay';
 import { stopIcon, stopTone } from './stopLook';
 import type { PlanStop } from './stops';
 import { useDayPlan } from './useDayPlan';
@@ -29,6 +32,7 @@ import './stop-sheet.css';
 
 function JourneyLine({ event }: { event: TripEvent }) {
   const { t } = useTranslation();
+  const content = useContentProps();
   const journey = journeyFor(event.id);
   if (!journey) return null;
   const leg = (label: string, part: typeof journey.depart) => (
@@ -38,7 +42,7 @@ function JourneyLine({ event }: { event: TripEvent }) {
         {part.clock}
       </div>
       <small>
-        <bdi>{part.place}</bdi> ·{' '}
+        <bdi {...content}>{part.place}</bdi> ·{' '}
         {t(part.zone === JAPAN_TZ ? 'time.japanClock' : 'time.israelClock')}
       </small>
       <IsraelTime date={part.date} start={part.clock} zone={part.zone} variant="block" />
@@ -50,7 +54,11 @@ function JourneyLine({ event }: { event: TripEvent }) {
         {leg(t('stop.departs'), journey.depart)}
         {leg(t('stop.arrives'), journey.arrive)}
       </div>
-      {journey.seats && <p className="small-note">{journey.seats}</p>}
+      {journey.seats && (
+        <p className="small-note" {...content}>
+          {journey.seats}
+        </p>
+      )}
     </section>
   );
 }
@@ -70,13 +78,14 @@ function StopBody({
   const stop = stops[index];
   const event = stop.event;
   const restaurant = event ? restaurantForEvent(event.id) : undefined;
-  const reservation = event && !isConfirmed(event) ? reservationFor(event.id) : undefined;
+  const reservation = event && unbookedReservationFor(event);
   const hotel = hotelOfEvent(event);
 
   return (
     <div className="sheet-body">
       {stop.leave && !noLeave && <LeaveBlock date={stop.date} leave={stop.leave} />}
       {event && <JourneyLine event={event} />}
+      {event && <ShuttleTimetable eventId={event.id} />}
       {stop.ticket && (
         <section className="ticket-block">
           <IconTile tone="lav" size="lg">
@@ -84,7 +93,9 @@ function StopBody({
           </IconTile>
           <div className="ticket-text">
             <small>{t('stop.ticket')}</small>
-            <bdi className="ticket-title">{stop.ticket.title}</bdi>
+            <bdi className="ticket-title" {...content}>
+              {stop.ticket.title}
+            </bdi>
             <small {...content}>
               <RichText text={stop.ticket.quantity} />
             </small>
@@ -97,7 +108,7 @@ function StopBody({
             </ExternalLink>
             {stop.ticket.howToOpen && (
               <ExternalLink className="text-link" href={stop.ticket.howToOpen.url}>
-                <bdi>{stop.ticket.howToOpen.label}</bdi>
+                <bdi {...content}>{stop.ticket.howToOpen.label}</bdi>
               </ExternalLink>
             )}
           </div>
@@ -118,7 +129,7 @@ function StopBody({
             <RichText text={reservation.why} />
           </p>
           <ExternalLink className="text-link" href={reservation.book.url}>
-            <bdi>{reservation.book.label}</bdi>
+            <bdi {...content}>{reservation.book.label}</bdi>
           </ExternalLink>
         </section>
       )}
@@ -163,11 +174,43 @@ function StopBody({
             </p>
           )}
           <p className="small-note">
-            <bdi>{event.place}</bdi>
+            <bdi {...content}>{event.place}</bdi>
           </p>
         </details>
       )}
     </div>
+  );
+}
+
+/** A stop sheet's top row: the stop's icon, its day and time, and its title. */
+export function StopSheetHeader({
+  stop,
+  sub,
+  onClose,
+}: {
+  stop: PlanStop;
+  sub?: ReactNode;
+  onClose: () => void;
+}) {
+  const lang = useLanguage();
+  const content = useContentProps();
+  const Icon = stopIcon(stop);
+  return (
+    <SheetHeader
+      icon={
+        <IconTile tone={stopTone(stop)} size="lg">
+          <Icon size={24} strokeWidth={1.8} />
+        </IconTile>
+      }
+      kicker={
+        <>
+          <bdi>{formatDayMonth(stop.date, lang)}</bdi> · <StopTime stop={stop} />
+        </>
+      }
+      title={<bdi {...content}>{stop.title}</bdi>}
+      sub={sub}
+      onClose={onClose}
+    />
   );
 }
 
@@ -182,28 +225,16 @@ export function StopSheet({
   noLeave?: boolean;
 }) {
   const { t } = useTranslation();
-  const lang = useLanguage();
   const content = useContentProps();
   const { close } = useSheet();
   const { stops } = useDayPlan(date);
   const index = stops.findIndex((stop) => stop.id === stopId);
   if (index < 0) return null;
   const stop = stops[index];
-  const Icon = stopIcon(stop);
   return (
     <Sheet label={stop.title} onClose={close}>
-      <SheetHeader
-        icon={
-          <IconTile tone={stopTone(stop)} size="lg">
-            <Icon size={24} strokeWidth={1.8} />
-          </IconTile>
-        }
-        kicker={
-          <>
-            <bdi>{formatDayMonth(date, lang)}</bdi> · <StopTime stop={stop} />
-          </>
-        }
-        title={<bdi {...content}>{stop.title}</bdi>}
+      <StopSheetHeader
+        stop={stop}
         sub={
           stop.note && (
             <span {...content}>

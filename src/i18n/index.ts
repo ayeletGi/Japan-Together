@@ -54,13 +54,14 @@ export function useLanguage(): Language {
 const CONTENT_LANGUAGE: Language = 'he';
 
 /**
- * Props for blocks that show trip content. In another UI language they keep the content's own
- * language and direction, so mixed Hebrew/English text doesn't scramble inside an LTR page.
+ * Props for blocks that show trip content. They always keep the content's own direction, so a
+ * Hebrew title that starts with an English name ("Premier Access · … (פלורה שילמה)") isn't laid out
+ * left to right by a `<bdi>` guessing from its first letter; in another UI language they also set
+ * the content's language.
  */
-export function useContentProps(): { lang?: Language; dir?: 'rtl' | 'ltr' } {
-  const lang = useLanguage();
-  if (lang === CONTENT_LANGUAGE) return {};
-  return { lang: CONTENT_LANGUAGE, dir: i18n.dir(CONTENT_LANGUAGE) };
+export function useContentProps(): { lang?: Language; dir: 'rtl' | 'ltr' } {
+  const dir = i18n.dir(CONTENT_LANGUAGE);
+  return useLanguage() === CONTENT_LANGUAGE ? { dir } : { lang: CONTENT_LANGUAGE, dir };
 }
 
 const placeKeys = Object.fromEntries(

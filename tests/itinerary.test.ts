@@ -14,13 +14,13 @@ import {
 } from '../src/features/itinerary/eventDisplay';
 import '../src/i18n';
 
-const base = getDay('2037-11-04')!.events[0];
+const base = getDay('2026-11-04')!.events[0];
 const event = (overrides: Partial<TripEvent>): TripEvent => ({ ...base, ...overrides });
 
 describe('event display rules', () => {
   it('derives the category from kind, IDs and source', () => {
     expect(eventCategory(event({ kind: 'food' }))).toBe('food');
-    expect(eventCategory(event({ id: 'gym-2037-11-04', kind: 'activity' }))).toBe('gym');
+    expect(eventCategory(event({ id: 'gym-2026-11-04', kind: 'activity' }))).toBe('gym');
     expect(eventCategory(event({ id: 'shop-itoya-ginza', kind: 'activity' }))).toBe('shop');
     expect(eventCategory(event({ kind: 'ticket' }))).toBe('ticket');
     expect(eventCategory(event({ id: 'd4-03', kind: 'activity', source: 'plan' }))).toBe(
@@ -36,7 +36,7 @@ describe('event display rules', () => {
   });
 
   it('labels optional gyms differently from other unconfirmed plans', () => {
-    expect(pendingStatus(event({ id: 'gym-2037-11-04', kind: 'activity' }))).toBe('optional');
+    expect(pendingStatus(event({ id: 'gym-2026-11-04', kind: 'activity' }))).toBe('optional');
     expect(pendingStatus(event({ id: 'd4-02', kind: 'food' }))).toBe('planned');
   });
 
@@ -46,9 +46,8 @@ describe('event display rules', () => {
     expect(statusKey(at('d2-01'))).toBe('confirmed');
     expect(statusKey(at('d5-03'))).toBe('confirmedBoth');
     expect(statusKey(at('d12-03'))).toBe('needsCheck');
-    // Getting to the airport is a must-not-miss stop; the limousine is booked in the live changes.
-    expect(statusKey(at('d18-02'))).toBe('confirmedBoth');
-    expect(statusKey({ ...at('d18-02'), status: 'todo' })).toBe('toArrange');
+    // Getting to the airport is a must-not-miss stop that still needs arranging.
+    expect(statusKey(at('d18-02'))).toBe('toArrange');
   });
 
   it("cleans the original plan's decoration from titles", () => {
@@ -57,7 +56,7 @@ describe('event display rules', () => {
   });
 
   it('keeps display copy for every event of the sample day', () => {
-    for (const { id } of getDay('2037-11-04')!.events)
+    for (const { id } of getDay('2026-11-04')!.events)
       expect(eventPresentation[id], id).toBeDefined();
     for (const id of Object.keys(eventPresentation))
       expect(
@@ -69,15 +68,28 @@ describe('event display rules', () => {
 
 describe('Today', () => {
   it('shows all 17 days as chips with the chosen one marked', () => {
-    const html = renderToStaticMarkup(React.createElement(DayChips, { selected: '2037-11-04' }));
+    const html = renderToStaticMarkup(React.createElement(DayChips, { selected: '2026-11-04' }));
     expect(html.match(/class="day-chip"/g)).toHaveLength(17);
     expect(html.match(/aria-current="date"/g)).toHaveLength(1);
-    expect(html).toContain('href="#/day/2037-11-18"');
+    expect(html).toContain('href="#/day/2026-11-18"');
+  });
+
+  it('ticks the days that are over, and only those, without covering their number', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(DayChips, {
+        selected: '2026-11-05',
+        done: (date: string) => date < '2026-11-05',
+      }),
+    );
+    expect(html.match(/class="day-chip is-done"/g)).toHaveLength(3);
+    expect(html.match(/class="done-tick"/g)).toHaveLength(3);
+    expect(html).not.toContain('hanko');
+    expect(html).toContain('4 בנובמבר · טוקיו · הסתיים');
   });
 
   it('lists every stop of the day with Israel times, leave pills, tickets and pins', () => {
-    const html = renderToStaticMarkup(React.createElement(DayPage, { date: '2037-11-04' }));
-    expect(html.match(/class="plan-row/g)).toHaveLength(getDay('2037-11-04')!.events.length);
+    const html = renderToStaticMarkup(React.createElement(DayPage, { date: '2026-11-04' }));
+    expect(html.match(/class="plan-row/g)).toHaveLength(getDay('2026-11-04')!.events.length);
     expect(html).toContain('יום 3 מתוך 17');
     expect(html).toContain('אוסף החותמות של היום');
     expect(html).toContain('צאו ב־');
@@ -93,25 +105,23 @@ describe('recommendation links', () => {
   it('points every card except flights at the matching Discover tab', async () => {
     const { recommendationFor } = await import('../src/features/itinerary/recommendations');
     expect(recommendationFor(event({ kind: 'flight' }))).toBeNull();
-    expect(recommendationFor(event({ id: 'gym-2037-11-04', kind: 'activity' }))?.kind).toBe('gyms');
+    expect(recommendationFor(event({ id: 'gym-2026-11-04', kind: 'activity' }))?.kind).toBe('gyms');
     expect(
-      recommendationFor(event({ id: 'shop-itoya-ginza', kind: 'activity', date: '2037-11-04' })),
-    ).toEqual({ kind: 'shopping', href: '#/discover/shopping?date=2037-11-04' });
+      recommendationFor(event({ id: 'shop-itoya-ginza', kind: 'activity', date: '2026-11-04' })),
+    ).toEqual({ kind: 'shopping', href: '#/discover/shopping?date=2026-11-04' });
     expect(recommendationFor(event({ kind: 'food', status: 'planned' }))?.kind).toBe(
       'mealAlternatives',
     );
-    expect(recommendationFor(event({ kind: 'ticket', date: '2037-11-06' }))).toEqual({
+    expect(recommendationFor(event({ kind: 'ticket', date: '2026-11-06' }))).toEqual({
       kind: 'food',
-      href: '#/discover/food?date=2037-11-06',
+      href: '#/discover/food?date=2026-11-06',
     });
   });
 });
 
 describe('where the rally cat stands', () => {
   it('starts on the first stop, walks one stop per stamp and stays on the last when done', async () => {
-    const { catStop, catShare } = await import('../src/features/itinerary/rallyGeometry');
+    const { catStop } = await import('../src/features/itinerary/rallyGeometry');
     expect([0, 1, 2, 3, 4].map((reached) => catStop(4, reached))).toEqual([1, 2, 3, 4, 4]);
-    expect([0, 1, 2, 3, 4].map((reached) => catShare(4, reached))).toEqual([0, 1 / 3, 2 / 3, 1, 1]);
-    expect([catShare(1, 0), catShare(1, 1)]).toEqual([0, 1]);
   });
 });

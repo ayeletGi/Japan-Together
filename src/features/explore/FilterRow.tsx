@@ -1,5 +1,6 @@
 import { Check, ChevronDown } from 'lucide-react';
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useTapOutside } from '../../hooks/useTapOutside';
 
 /**
  * One single-choice filter as a small pill that opens a rounded menu under it. It stays plain
@@ -35,15 +36,7 @@ export function FilterRow<T extends string>({
     close(true);
   };
 
-  // Close on a tap outside.
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', onDown);
-    return () => document.removeEventListener('pointerdown', onDown);
-  }, [open]);
+  useTapOutside(rootRef, open, () => setOpen(false));
 
   // Keep the menu on screen: if it would spill past an edge, anchor it to the pill's other side.
   useLayoutEffect(() => {

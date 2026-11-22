@@ -6,6 +6,7 @@
  */
 
 import type { MoreLink, SourceCheck } from './types';
+import { trainToTokyo } from './journeys';
 
 export interface ShopPick {
   name: string;
@@ -84,7 +85,7 @@ const pick = (
   starred = false,
 ): ShopPick => ({ name, kind, hours, why, website, starred, mapsQuery });
 
-const CHECKED = '2037-10-13';
+const CHECKED = '2026-10-13';
 const official = (link: string): SourceCheck => ({
   date: CHECKED,
   link,
@@ -156,7 +157,7 @@ const yodobashiShinjuku = checked(
 
 export const shoppingDays: ShoppingDay[] = [
   {
-    date: '2037-11-04',
+    date: '2026-11-04',
     city: 'tokyo',
     area: 'Ginza',
     focus:
@@ -243,7 +244,7 @@ export const shoppingDays: ShoppingDay[] = [
     ],
   },
   {
-    date: '2037-11-05',
+    date: '2026-11-05',
     city: 'tokyo',
     area: 'Nakano',
     focus: 'נקאנו: מנגה, אנימה ואספנות לפני הרכבת של 17:19. לא לגלוש לאזורי קניות אחרים.',
@@ -277,7 +278,7 @@ export const shoppingDays: ShoppingDay[] = [
     ],
   },
   {
-    date: '2037-11-08',
+    date: '2026-11-08',
     city: 'osaka',
     area: 'Dotonbori + Shinsaibashi',
     focus: 'דוטונבורי + שינסאיבאשי: UNIQLO, אופנה מקומית ומזכרות — הכל באזור הליכתי אחד.',
@@ -381,16 +382,16 @@ export const shoppingDays: ShoppingDay[] = [
     ],
   },
   {
-    date: '2037-11-11',
+    date: '2026-11-11',
     city: 'osaka',
     area: 'Shinsaibashi + Umeda',
-    focus: 'קניות אחרונות באוסקה, עם עדיפות ל־COPIC ב־Tools Umeda רק אם מסיימות בזמן לרכבת.',
+    focus: `קניות אחרונות באוסקה רק בבוקר, לפני ארוחת הצהריים: ${trainToTokyo.number} יוצאת ב־${trainToTokyo.depart.clock}.`,
     picks: [
       pick(
         'Tools Osaka Umeda',
         'COPIC / מרקרים / מנגה',
         '10:00–21:00',
-        'הזדמנות רשמית נהדרת ל־COPIC, אבל זו סטייה קצרה ואסור להחמיץ את NOZOMI 46 ב־18:30.',
+        `הזדמנות רשמית נהדרת ל־COPIC, אבל רק בבוקר: ${trainToTokyo.number} יוצאת ב־${trainToTokyo.depart.clock}.`,
         'https://copic.jp/en/campaign/how-to-buy-copic-in-japan',
         'Tools Osaka Umeda Whity Umeda Osaka',
         true,
@@ -443,7 +444,7 @@ export const shoppingDays: ShoppingDay[] = [
       {
         name: 'Daimaru Shinsaibashi',
         hours: '10:00–20:00',
-        note: 'לסיים מוקדם עם מרווח לרכבת NOZOMI 46 שהוזמנה ל־18:30',
+        note: `רק בבוקר, עם מרווח לרכבת ${trainToTokyo.number} שיוצאת ב־${trainToTokyo.depart.clock}`,
         website: 'https://www.daimaru.co.jp/shinsaibashi-store/e/',
       },
       {
@@ -455,7 +456,7 @@ export const shoppingDays: ShoppingDay[] = [
     ],
   },
   {
-    date: '2037-11-12',
+    date: '2026-11-12',
     city: 'tokyo',
     area: 'Shibuya + Harajuku',
     focus:
@@ -547,7 +548,7 @@ export const shoppingDays: ShoppingDay[] = [
     ],
   },
   {
-    date: '2037-11-13',
+    date: '2026-11-13',
     city: 'tokyo',
     area: 'Shinjuku + Nakano',
     focus: 'לציור מקצועי: Sekaido ליד שינג׳וקו. זהו יום שישי ולכן להשאיר מרווח לחב״ד.',
@@ -602,7 +603,7 @@ export const shoppingDays: ShoppingDay[] = [
     ],
   },
   {
-    date: '2037-11-15',
+    date: '2026-11-15',
     city: 'tokyo',
     area: 'Shibuya',
     focus: 'קניות אחרונות בשיבויה — המזוודות כבר נשלחו, ומכאן ישר לתחנת Tokyo ולמלון בדיסני.',

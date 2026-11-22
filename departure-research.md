@@ -1,4 +1,4 @@
-# Departure research
+# Departure research — 2026-10-13
 
 All times below are Japan local time. Observed Google Maps itineraries are samples, not guaranteed timetables. The public app uses standard Directions URLs; these do not lock a date, departure time or selected service. Each card explains how to select the visit date and arrival target again.
 

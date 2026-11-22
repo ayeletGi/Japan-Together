@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '../../app/toastContext';
 import { Card } from '../../components/Card';
@@ -9,8 +9,9 @@ import { RallyMap } from './RallyMap';
 const POINTS_PER_STAMP = 50;
 
 /**
- * "The day's stamp rally": a short map with the cat and the day's points. The stamps themselves
- * sit on the day's plan, one per stop; a new one is announced in a toast.
+ * "The day's stamp rally": a short map with the cat, the stamps collected and the day's points,
+ * and under it `children` (the status line); `showMap` false folds the map away (a finished day).
+ * The stamps themselves sit on the day's plan, one per stop; a new one is announced in a toast.
  */
 export function StampRally({
   date,
@@ -19,6 +20,8 @@ export function StampRally({
   dayTitle,
   onStop,
   onHome,
+  showMap = true,
+  children,
 }: {
   date: string;
   /** How many stops the day has. */
@@ -28,6 +31,8 @@ export function StampRally({
   onStop: (index: number) => void;
   /** Tapping the hotel on the map; before the trip it clears the stamps (the cat back at stop 1). */
   onHome?: () => void;
+  showMap?: boolean;
+  children?: ReactNode;
 }) {
   const { t } = useTranslation();
   const lang = useLanguage();
@@ -49,17 +54,20 @@ export function StampRally({
           {t('rally.title')}
         </h2>
         <Pill tone="lav" className="num">
-          {t('rally.points', { points: reached * POINTS_PER_STAMP })}
+          {t('rally.points', { reached, count, points: reached * POINTS_PER_STAMP })}
         </Pill>
       </div>
-      <RallyMap
-        count={count}
-        reached={reached}
-        rtl={lang === 'he'}
-        title={dayTitle}
-        onStop={onStop}
-        onHome={onHome}
-      />
+      {showMap && (
+        <RallyMap
+          count={count}
+          reached={reached}
+          rtl={lang === 'he'}
+          title={dayTitle}
+          onStop={onStop}
+          onHome={onHome}
+        />
+      )}
+      {children}
     </Card>
   );
 }

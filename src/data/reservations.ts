@@ -1,8 +1,10 @@
-import type { ExternalResource } from './types';
+import { LIMOUSINE_SITE } from './tickets';
+import { getEvent, isConfirmed } from './trip';
+import type { ExternalResource, TripEvent } from './types';
 
 /**
  * Stops in the plan that need (or really should have) an online booking and weren't booked yet.
- * Checked 2037-10-13. Once a stop is booked, mark its event `confirmed` and the marker disappears.
+ * Checked 2026-10-13. Once a stop is booked, mark its event `confirmed` and the marker disappears.
  */
 
 export interface ReservationNeed {
@@ -17,39 +19,9 @@ export interface ReservationNeed {
 
 export const reservationNeeds: ReservationNeed[] = [
   {
-    eventId: 'd8-06',
-    level: 'recommended',
-    date: '2037-11-08',
-    title: 'Shojin Sushi Minamo',
-    why: 'מקומות ישיבה מעטים (דלפק). אפשר להגיע בלי הזמנה, אבל בערב כדאי לשריין. סגור ברביעי וחמישי.',
-    book: {
-      label: 'HappyCow · פרטים וקשר',
-      url: 'https://www.happycow.net/reviews/shojin-sushi-minamo-osaka-424766',
-    },
-  },
-  {
-    eventId: 'd12-03',
-    level: 'required',
-    date: '2037-11-12',
-    title: 'Vegan Sushi Tokyo',
-    why: 'בהזמנה בלבד, סט אחד לכל אחת ופיקדון מראש (בדרך כלל לא מוחזר). אין המתנה בחוץ.',
-    book: {
-      label: 'הזמנה ב־TableCheck',
-      url: 'https://www.tablecheck.com/vegan-sushi-tokyo/reserve',
-    },
-  },
-  {
-    eventId: 'd14-02',
-    level: 'required',
-    date: '2037-11-14',
-    title: 'Vegan Sushi BABYLON',
-    why: 'בהזמנה בלבד (קורס אומקאסה). מחזיקים את השולחן רק 15 דקות אחרי השעה.',
-    book: { label: 'הזמנה ב־TableCheck', url: 'https://www.tablecheck.com/sushi-babylon/reserve' },
-  },
-  {
     eventId: 'd15-02',
     level: 'required',
-    date: '2037-11-15',
+    date: '2026-11-15',
     title: 'Shibuya Sky',
     why: 'כרטיסים אונליין נפתחים כשבועיים לפני (סביב 1.11) ונגמרים מהר, בעיקר בשקיעה. בקופה ביום עצמו לרוב אין.',
     book: {
@@ -60,15 +32,23 @@ export const reservationNeeds: ReservationNeed[] = [
   {
     eventId: 'd18-02',
     level: 'recommended',
-    date: '2037-11-18',
+    date: '2026-11-18',
     title: 'Airport Limousine · Shin-Urayasu → נריטה',
     why: 'מספר המושבים מוגבל ואם מלא לא עולים. כדאי לשריין אונליין או בדלפק המלון ביום ההגעה.',
     book: {
       label: 'הזמנה ב־Airport Limousine',
-      url: 'https://webservice.limousinebus.co.jp/web/en/',
+      url: LIMOUSINE_SITE,
     },
   },
 ];
 
-export const reservationFor = (eventId: string) =>
-  reservationNeeds.find((need) => need.eventId === eventId);
+/** The booking a stop still needs, or nothing once it is confirmed (in the plan or live). */
+export const unbookedReservationFor = (event: TripEvent) =>
+  isConfirmed(event) ? undefined : reservationNeeds.find((need) => need.eventId === event.id);
+
+/** Every booking still needed now; a stop removed through the live changes drops out too. */
+export const unbookedReservations = () =>
+  reservationNeeds.filter((need) => {
+    const event = getEvent(need.eventId);
+    return event !== undefined && unbookedReservationFor(event) !== undefined;
+  });

@@ -12,14 +12,16 @@ import {
   dayZones,
   diningLinks,
   foodSources,
+  foodTypes,
+  matchesFoodFilters,
+  plannedEventIds,
   proximity,
   restaurantForEvent,
   restaurants,
   zoneCity,
   zoneNames,
   type CityId,
-  type FoodSource,
-  type FoodType,
+  type FoodFilters,
   type Restaurant,
   type ZoneId,
 } from '../../data/dining';
@@ -34,11 +36,9 @@ import { PlaceCard, PlaceFact } from './PlaceCard';
 import { rankRestaurants, type SortChoice } from './ranking';
 import { usePlanMatch } from './usePlanMatch';
 
-type CityChoice = 'all' | CityId;
+type CityChoice = FoodFilters['city'];
 
 const allCities: CityId[] = ['tokyo', 'kobe', 'osaka', 'kyoto'];
-type TypeChoice = 'all' | FoodType;
-type SourceChoice = 'all' | FoodSource;
 
 function RestaurantCard({
   restaurant,
@@ -58,6 +58,7 @@ function RestaurantCard({
   const content = useContentProps();
   const near = proximity(restaurant, zone);
   const mode = near === 'same' ? 'walking' : 'transit';
+  const planMeals = plannedEventIds(restaurant);
   return (
     <PlaceCard
       icon={<Utensils size={24} />}
@@ -69,7 +70,7 @@ function RestaurantCard({
       facts={
         <>
           <PlaceFact icon={<MapPin size={13} aria-hidden="true" />}>
-            <bdi>{zoneNames[restaurant.zone]}</bdi>
+            <bdi {...content}>{zoneNames[restaurant.zone]}</bdi>
             {zone && <> · {t(`food.proximity.${near}`)}</>}
           </PlaceFact>
           <PlaceFact icon={<Clock size={13} aria-hidden="true" />}>{restaurant.hours}</PlaceFact>
@@ -120,10 +121,10 @@ function RestaurantCard({
           <li>
             {t('food.price')} {t('food.priceUnknown')}
           </li>
-          {restaurant.eventIds.length > 0 && (
+          {planMeals.length > 0 && (
             <li>
               {t('food.inPlan')}{' '}
-              {restaurant.eventIds.map((id, index) => {
+              {planMeals.map((id, index) => {
                 const event = getEvent(id);
                 if (!event) return null;
                 return (
@@ -165,7 +166,7 @@ export function FoodTab({ date, eventId }: { date?: string; eventId?: string }) 
   const planned = meal ? restaurantForEvent(meal.id) : undefined;
   const zone: ZoneId | undefined = planned?.zone ?? (mealDate ? dayZones[mealDate] : undefined);
   const zoneCityId = zone ? zoneCity[zone] : undefined;
-  const contextCity: CityChoice = zoneCityId && zoneCityId !== 'disney' ? zoneCityId : 'all';
+  const contextCity: CityChoice = allCities.find((city) => city === zoneCityId) ?? 'all';
   const inPlan = usePlanMatch(mealDate);
   // A picked day already says the city: one city needs no filter, a travel day offers its two.
   const dayCities = mealDate ? citiesIn(getDay(mealDate)?.city ?? '') : [];
@@ -175,26 +176,29 @@ export function FoodTab({ date, eventId }: { date?: string; eventId?: string }) 
   const cityOptions: CityChoice[] = dayCities.length > 0 ? dayCities : ['all', ...allCities];
   const startCity = cityOptions.includes(contextCity) ? contextCity : cityOptions[0];
 
-  const [city, setCity] = useState<CityChoice>(startCity);
-  const [type, setType] = useState<TypeChoice>('all');
-  const [source, setSource] = useState<SourceChoice>('all');
+  const [filters, setFilters] = useState<FoodFilters>({
+    city: startCity,
+    type: 'all',
+    source: 'all',
+  });
   const [sort, setSort] = useState<SortChoice>('nearby');
+  const setFilter = (patch: Partial<FoodFilters>) => setFilters((now) => ({ ...now, ...patch }));
+  // Each option counts what tapping it would show, with the other filters kept.
+  const countWith = (patch: Partial<FoodFilters>) =>
+    restaurants.filter((restaurant) => matchesFoodFilters(restaurant, { ...filters, ...patch }))
+      .length;
 
   const origin = meal?.place ?? (mealDate ? routeFor(mealDate)?.start.query : undefined);
   const list = rankRestaurants(
-    restaurants.filter(
-      (restaurant) =>
-        (city === 'all' || restaurant.city === city) &&
-        (type === 'all' || restaurant.type === type) &&
-        (source === 'all' || restaurant.sources.includes(source)),
-    ),
+    restaurants.filter((restaurant) => matchesFoodFilters(restaurant, filters)),
     zone,
     sort,
     planned?.id,
   );
   const onRoute = (restaurant: Restaurant) =>
     !!mealDate &&
-    (restaurant.eventIds.some((id) => getEvent(id)?.date === mealDate) || inPlan(restaurant.name));
+    (plannedEventIds(restaurant).some((id) => getEvent(id)?.date === mealDate) ||
+      inPlan(restaurant.name));
   const disneyDay = zone === 'maihama';
 
   return (
@@ -218,40 +222,39 @@ export function FoodTab({ date, eventId }: { date?: string; eventId?: string }) 
         {cityOptions.length > 1 && (
           <FilterRow
             label={t('food.cityFilter')}
-            value={city}
-            onChange={setCity}
+            value={filters.city}
+            onChange={(city) => setFilter({ city })}
             options={cityOptions.map((value) => ({
               value,
               label: t(`food.cities.${value}`),
-              count:
-                value === 'all'
-                  ? restaurants.length
-                  : restaurants.filter((restaurant) => restaurant.city === value).length,
+              count: countWith({ city: value }),
             }))}
           />
         )}
         <FilterRow
           label={t('food.typeFilter')}
-          value={type}
-          onChange={setType}
-          options={(
-            ['all', 'ramen', 'sushi', 'japanese', 'chinese', 'cafe', 'burger', 'other'] as const
-          ).map((value) => ({
+          value={filters.type}
+          onChange={(type) => setFilter({ type })}
+          options={(['all', ...foodTypes] as const).map((value) => ({
             value,
             label: value === 'all' ? t('food.allTypes') : t(`food.types.${value}`),
+            count: countWith({ type: value }),
           }))}
         />
         <FilterRow
           label={t('food.sourceFilter')}
-          value={source}
-          onChange={setSource}
+          value={filters.source}
+          onChange={(source) => setFilter({ source })}
           options={(['all', ...foodSources] as const).map((value) => ({
             value,
-            label: value === 'all' ? t('food.allSources') : t(`food.sources.${value}`),
-            count:
+            // The chip stays short; the card's "where it came from" line says "likely".
+            label:
               value === 'all'
-                ? restaurants.length
-                : restaurants.filter((restaurant) => restaurant.sources.includes(value)).length,
+                ? t('food.allSources')
+                : value === 'map'
+                  ? t('food.mapFilter')
+                  : t(`food.sources.${value}`),
+            count: countWith({ source: value }),
           }))}
         />
         <FilterRow

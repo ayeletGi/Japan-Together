@@ -1,4 +1,33 @@
-/* Edit mode of the day plan, and the replace / add sheets. */
+/* Edit mode of the day plan, each stop's ✏️, and the replace / add sheets. */
+.plan-row.is-editable .plan-box {
+  padding-inline-end: 44px;
+}
+
+.plan-edit {
+  position: absolute;
+  inset-inline-end: 6px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--lav-soft);
+  color: var(--lav-ink);
+}
+
+.plan-edit:active {
+  background: var(--lav);
+}
+
+/* A stop that is over (every stop of a past day) gets a grey ✏️, to match its greyed card.
+   This rule outranks .plan-edit:active, so it stays grey when pressed too. */
+.plan-row.is-past .plan-edit {
+  background: var(--gray-soft);
+  color: var(--gray-ink);
+}
+
 .day-plan-actions {
   gap: 8px;
 }
@@ -61,11 +90,33 @@
 .plan-edit-footer {
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 6px;
 }
 
-.plan-edit-footer .btn--primary {
-  flex: 1;
+/* "Add a stop": a small dashed stamp under the path's stamps, with a quiet label beside it. */
+.plan-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 8px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* A smaller, pink take on the path's own stamp (.plan-stamp), centred on the same dotted line. */
+.plan-add .plan-stamp {
+  width: 28px;
+  height: 28px;
+  border-color: var(--pink);
+  color: var(--accent);
+}
+
+.plan-add:hover .plan-stamp,
+.plan-add:active .plan-stamp {
+  border-style: solid;
+  background: var(--pink-soft);
 }
 
 .plan-edit-note {

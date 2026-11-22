@@ -10,13 +10,15 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { paths } from '../../app/router';
 import { Hanko } from '../../components/Hanko';
 import { KimonoIcon } from '../../components/icons';
-import { cityTone } from '../../data/cities';
+import { RIPPLE_MS, usePressedLink } from '../../hooks/usePressedLink';
+import { calendarDays, type CellIcon } from '../../data/calendarDays';
+import { cityNameKey, cityTone } from '../../data/cities';
 import { useLanguage } from '../../i18n';
 import { dayOfMonth, formatDayMonth, formatWeekdayLetter } from '../../lib/dates';
-import { calendarWeeks, citySpans, homeCity, weekRibbons } from './calendar';
-import { calendarDays, type CellIcon } from './calendarDays';
+import { calendarWeeks, citySpans, homeCity, isReturn, weekRibbons } from './calendar';
 
 const cellIcons: Record<CellIcon, LucideIcon> = {
   plane: Plane,
@@ -30,36 +32,17 @@ const cellIcons: Record<CellIcon, LucideIcon> = {
   castle: Castle,
 };
 
-/** City names on the ribbons; the flight days have their own label. */
-const ribbonLabel = {
-  tokyo: 'places.tokyo',
-  kobe: 'places.kobe',
-  osaka: 'places.osaka',
-  kyoto: 'places.kyoto',
-  disney: 'places.disney',
-  flight: 'places.flight',
-} as const;
-
 /**
  * Three week rows, Sunday to Saturday. Each trip day shows its main thing and at most two extra
- * lines; under each week, city ribbons in the city colours. Tapping a day presses the red 済
- * hanko onto it (or lifts it).
+ * lines; under each week, city ribbons in the city colours. Days that have passed carry the red
+ * 済 hanko. Tapping a day ripples pink, then opens its plan.
  */
-export function CalendarGrid({
-  stamped,
-  today,
-  fresh,
-  onToggle,
-}: {
-  stamped: Set<string>;
-  today: string | null;
-  fresh: string | null;
-  onToggle: (date: string) => void;
-}) {
+export function CalendarGrid({ stamped, today }: { stamped: Set<string>; today: string | null }) {
   const { t } = useTranslation();
   const lang = useLanguage();
   const spans = citySpans();
   const weeks = calendarWeeks();
+  const { pressed, onClick } = usePressedLink();
   return (
     <div className="calendar card" role="group" aria-label={t('schedule.calendarLabel')}>
       <div className="calendar-head" aria-hidden="true">
@@ -81,28 +64,41 @@ export function CalendarGrid({
             const Icon = cellIcons[cell.icon];
             const home = homeCity(date, spans);
             const dayTrip =
-              cell.icon !== 'train' &&
+              cell.main !== 'move' &&
               cell.city !== 'flight' &&
               home !== undefined &&
               home !== 'flight' &&
               home !== cell.city;
             const done = stamped.has(date);
-            const main = cell.main[lang];
+            const main =
+              cell.main === 'move'
+                ? t(isReturn(cell.city, date) ? 'schedule.moveBack' : 'schedule.moveTo', {
+                    city: t(cityNameKey[cell.city]),
+                  })
+                : cell.main[lang];
+            const href = paths.day(date);
             return (
-              <button
+              <a
                 key={date}
-                type="button"
-                className={`calendar-cell${date === today ? ' is-today' : ''}${date === fresh ? ' is-thud' : ''}`}
+                href={href}
+                onClick={onClick}
+                className={`calendar-cell${date === today ? ' is-today' : ''}`}
                 style={column}
                 data-city={cell.city}
-                aria-pressed={done}
+                aria-current={date === today ? 'date' : undefined}
                 aria-label={t(done ? 'schedule.cellDone' : 'schedule.cell', {
                   date: formatDayMonth(date, lang),
                   main,
                 })}
-                onClick={() => onToggle(date)}
               >
-                {done && <Hanko fresh={date === fresh} />}
+                {pressed === href && (
+                  <span
+                    className="calendar-ripple"
+                    style={{ animationDuration: `${RIPPLE_MS}ms` }}
+                    aria-hidden="true"
+                  />
+                )}
+                {done && <Hanko />}
                 <b className="num">{dayOfMonth(date)}</b>
                 <Icon size={16} className="calendar-icon" aria-hidden="true" />
                 <span className="calendar-main">{main}</span>
@@ -113,10 +109,10 @@ export function CalendarGrid({
                 ))}
                 {dayTrip && (
                   <span className="calendar-trip">
-                    {t('schedule.dayTrip', { city: t(ribbonLabel[cell.city]) })}
+                    {t('schedule.dayTrip', { city: t(cityNameKey[cell.city]) })}
                   </span>
                 )}
-              </button>
+              </a>
             );
           })}
           {weekRibbons(week[0], spans).map((ribbon) => (
@@ -126,7 +122,7 @@ export function CalendarGrid({
               style={{ gridColumn: `${ribbon.columnStart} / ${ribbon.columnEnd}` }}
               aria-hidden="true"
             >
-              {ribbon.labelled && t(ribbonLabel[ribbon.city])}
+              {ribbon.labelled && t(cityNameKey[ribbon.city])}
             </span>
           ))}
         </div>

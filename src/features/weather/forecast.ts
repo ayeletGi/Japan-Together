@@ -1,29 +1,27 @@
 import { useEffect, useState } from 'react';
+import { useLiveChanges, type DayWeather } from '../../data/live';
 import type { WeatherPlace } from '../../data/weather';
 import { isAbortError } from '../../lib/net';
+import {
+  forecastUrl,
+  parseForecast,
+  type DailyForecast,
+  type OpenMeteoDaily,
+} from '../../lib/openMeteo';
 import { loadJson, saveJson } from '../../lib/storage';
-import { daysBetween, JAPAN_TZ, japanToday } from '../../lib/time';
+import { daysBetween, japanToday } from '../../lib/time';
 
 /**
  * Open-Meteo daily forecast. Short-range forecasts only reach ~16 days ahead, so dates further out
- * never show numbers; the UI explains that instead of inventing a forecast.
+ * never show numbers; the UI explains that instead of inventing a forecast. Once a day has ended,
+ * the Worker saves its final weather to the live data, and that shows without asking again.
  */
 const FORECAST_DAYS = 16;
 const CACHE_MS = 3 * 60 * 60 * 1000;
 const CACHE_PREFIX = 'forecast.';
 
-export interface DailyForecast {
-  date: string;
-  max: number;
-  min: number;
-  rainChance: number | null;
-  code: number;
-  fetchedAt: string;
-}
-
 export type ForecastState =
   | { status: 'too-early'; daysUntilWindow: number }
-  | { status: 'past' }
   | { status: 'loading' }
   | { status: 'ready'; forecast: DailyForecast }
   | { status: 'unavailable' };
@@ -31,81 +29,77 @@ export type ForecastState =
 /** Whether a forecast can exist for `date` today, without fetching. */
 export function forecastWindow(date: string, today: string) {
   const ahead = daysBetween(today, date);
-  if (ahead < 0) return { status: 'past' as const };
   if (ahead >= FORECAST_DAYS)
     return { status: 'too-early' as const, daysUntilWindow: ahead - FORECAST_DAYS + 1 };
   return { status: 'open' as const };
 }
 
-function forecastUrl(place: WeatherPlace, date: string): string {
-  const params = new URLSearchParams({
-    latitude: String(place.lat),
-    longitude: String(place.lon),
-    daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
-    timezone: JAPAN_TZ,
-    start_date: date,
-    end_date: date,
-  });
-  return `https://api.open-meteo.com/v1/forecast?${params}`;
+/** A finished day's saved weather as a forecast, when it was read for this day's place. */
+export function finalForecast(
+  date: string,
+  place: WeatherPlace,
+  saved: DayWeather | undefined,
+): DailyForecast | null {
+  if (!saved || saved.place !== place.name) return null;
+  const { max, min, rainChance, code, at } = saved;
+  return { date, max, min, rainChance, code, fetchedAt: new Date(at).toISOString() };
 }
 
-interface OpenMeteoDaily {
-  daily?: {
-    time: string[];
-    weather_code: number[];
-    temperature_2m_max: number[];
-    temperature_2m_min: number[];
-    precipitation_probability_max?: (number | null)[];
-  };
+/**
+ * A forecast fetched after its day ended in Japan is that day's final weather and never expires;
+ * anything fetched earlier is kept for a few hours.
+ */
+export function isFresh(forecast: DailyForecast, now: Date = new Date()): boolean {
+  const fetched = new Date(forecast.fetchedAt);
+  if (japanToday(fetched) > forecast.date) return true;
+  return now.getTime() - fetched.getTime() < CACHE_MS;
 }
 
-export function parseForecast(json: OpenMeteoDaily, fetchedAt: string): DailyForecast | null {
-  const daily = json.daily;
-  if (!daily?.time?.length || daily.temperature_2m_max[0] == null) return null;
-  return {
-    date: daily.time[0],
-    max: Math.round(daily.temperature_2m_max[0]),
-    min: Math.round(daily.temperature_2m_min[0]),
-    rainChance: daily.precipitation_probability_max?.[0] ?? null,
-    code: daily.weather_code[0],
-    fetchedAt,
-  };
+/** What to show for a day before its fetch answers: the saved copy, even an old one. */
+function savedState(key: string): ForecastState {
+  const stored = loadJson<DailyForecast>(key);
+  return stored ? { status: 'ready', forecast: stored } : { status: 'loading' };
 }
 
-function readCache(key: string): DailyForecast | null {
-  const cached = loadJson<DailyForecast>(key);
-  return cached && Date.now() - Date.parse(cached.fetchedAt) < CACHE_MS ? cached : null;
-}
-
-/** Loads the forecast for one day and place; `refresh()` skips the cache for that day only. */
+/**
+ * Loads the forecast for one day and place; `refresh()` skips the cache for that day only. A saved
+ * copy shows at once, on the first render, while a newer one loads behind it.
+ */
 export function useForecast(place: WeatherPlace | undefined, date: string) {
   const range = forecastWindow(date, japanToday());
-  const [state, setState] = useState<ForecastState>({ status: 'loading' });
   const key = place ? `${CACHE_PREFIX}${place.name}.${date}` : '';
-  const open = place && range.status === 'open';
+  // The answer belongs to one day, so another day never shows it while its own loads.
+  const [answer, setAnswer] = useState<{ key: string; state: ForecastState }>({
+    key: '',
+    state: { status: 'loading' },
+  });
+  const saved = useLiveChanges().weather[date];
+  const final = place ? finalForecast(date, place, saved) : null;
+  const open = place && range.status === 'open' && !final;
   // Refreshes count per day, so opening another day afterwards still uses its cache.
   const [reload, setReload] = useState({ key: '', count: 0 });
   const reloads = reload.key === key ? reload.count : 0;
 
   useEffect(() => {
     if (!open || !place) return;
-    const cached = reloads === 0 ? readCache(key) : null;
-    if (cached) {
-      setState({ status: 'ready', forecast: cached });
-      return;
-    }
+    const stored = loadJson<DailyForecast>(key);
+    if (reloads === 0 && stored && isFresh(stored)) return;
     const controller = new AbortController();
-    setState({ status: 'loading' });
     fetch(forecastUrl(place, date), { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
       .then((json: OpenMeteoDaily) => {
         const forecast = parseForecast(json, new Date().toISOString());
         if (!forecast) throw new Error('empty');
         saveJson(key, forecast); // Without storage: one more request later.
-        setState({ status: 'ready', forecast });
+        setAnswer({ key, state: { status: 'ready', forecast } });
       })
       .catch((error: unknown) => {
-        if (!isAbortError(error)) setState({ status: 'unavailable' });
+        // Offline, an older copy beats nothing (e.g. a past day last loaded on the day itself).
+        if (!isAbortError(error))
+          setAnswer({
+            key,
+            state: stored ? { status: 'ready', forecast: stored } : { status: 'unavailable' },
+          });
       });
     return () => controller.abort();
   }, [open, place, date, key, reloads]);
@@ -115,8 +109,8 @@ export function useForecast(place: WeatherPlace | undefined, date: string) {
 
   if (!place) return { state: { status: 'unavailable' } as ForecastState, refresh };
   if (range.status === 'too-early') return { state: range as ForecastState, refresh };
-  if (range.status === 'past') return { state: { status: 'past' } as ForecastState, refresh };
-  return { state, refresh };
+  if (final) return { state: { status: 'ready', forecast: final } as ForecastState, refresh };
+  return { state: answer.key === key ? answer.state : savedState(key), refresh };
 }
 
 /** WMO weather code → a small description key. */

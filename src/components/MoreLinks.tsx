@@ -15,7 +15,7 @@ export function MoreLinks({ links }: { links: MoreLink[] }) {
         {links.map((link) => (
           <li key={link.url}>
             <ExternalLink className="text-link" href={link.url}>
-              <bdi>{link.label}</bdi>
+              <bdi {...content}>{link.label}</bdi>
               <ArrowUpLeft size={14} />
             </ExternalLink>
             <small>{link.note}</small>

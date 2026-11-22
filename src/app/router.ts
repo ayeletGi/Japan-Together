@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { defaultDate, isTripDate } from '../data/trip';
+import { isTripDate } from '../data/trip';
 
 /**
  * Hash routing, so deep links and refreshes work on any static host (the artifact page, the
  * one-file offline copy) without server rewrites.
- *   #/day/2037-11-04          → Today (that day's plan and stamp rally)
- *   #/day/2037-11-04/route    → that day's route
+ *   #/day/2026-11-04          → Today (that day's plan and stamp rally)
+ *   #/day/2026-11-04/route    → that day's route
  *   #/departures              → departure advice for all confirmed attractions
- *   #/schedule                → the whole trip on one screen
+ *   #/schedule                → the whole trip on one screen (where the app opens)
  *   #/discover/food?date=…    → restaurants (also shopping, gyms, laundry), optionally for a day or meal
  *   #/tickets                 → every booking, by date
  *   #/budget                  → the budget
@@ -61,7 +61,7 @@ const legacyRoutes: Record<string, Route> = {
 const isDiscoverTab = (value: string): value is DiscoverTab =>
   (discoverTabs as readonly string[]).includes(value);
 
-export function parseRoute(hash: string, now: Date = new Date()): Route {
+export function parseRoute(hash: string): Route {
   const [path, query = ''] = hash.split('?');
   const params = new URLSearchParams(query);
 
@@ -89,7 +89,7 @@ export function parseRoute(hash: string, now: Date = new Date()): Route {
   const day = /^#\/day\/(\d{4}-\d{2}-\d{2})(\/route)?$/.exec(path);
   if (day && isTripDate(day[1])) return { name: day[2] ? 'route' : 'day', date: day[1] };
 
-  return { name: 'day', date: defaultDate(now) };
+  return { name: 'schedule' };
 }
 
 export function useHashRoute(): Route {

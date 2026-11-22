@@ -67,14 +67,6 @@
   --dango-stick: #b08a5a;
   --coin: #f9c86a;
   --coin-edge: #c48a2c;
-  --cloud: #ffffff;
-  --cloud-opacity: 0.8;
-  --leaf-1: #9fd4b0;
-  --leaf-2: #ecd06e;
-  --leaf-3: #b8dc8e;
-  --leaf-4: #f2c96a;
-  --leaf-5: #8fcca6;
-  --leaf-6: #f2a38f;
 
   /* Shadows: neutral grey, never tinted */
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 6px 18px -8px rgba(0, 0, 0, 0.1);
@@ -121,13 +113,10 @@
   --dur-tab-fade: 0.4s;
   --dur-reveal: 0.65s;
   --dur-stamp: 0.65s;
-  --dur-hanko: 0.72s;
   --dur-bar: 0.78s;
   --dur-greet-word: 0.9s;
   --dur-walk: 1.04s;
   --dur-greet-face: 1.2s;
-  --dur-thud: 0.45s;
-  --delay-thud: 0.29s;
 }
 
 /* Dark: follows the phone unless the top-bar toggle picked a theme (data-theme on <html>). */
@@ -181,8 +170,6 @@
     --tree-2: #8d5470;
     --cat: #15111a;
     --cat-face: #f4eaf0;
-    --cloud: #4a3f56;
-    --cloud-opacity: 0.25;
     --shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(244, 154, 182, 0.1);
     --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
     --shadow-nav: 0 -4px 18px rgba(0, 0, 0, 0.3);
@@ -241,8 +228,6 @@
   --tree-2: #8d5470;
   --cat: #15111a;
   --cat-face: #f4eaf0;
-  --cloud: #4a3f56;
-  --cloud-opacity: 0.25;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(244, 154, 182, 0.1);
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
   --shadow-nav: 0 -4px 18px rgba(0, 0, 0, 0.3);

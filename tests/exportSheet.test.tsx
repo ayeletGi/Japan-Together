@@ -8,7 +8,7 @@ import { ExportSheet } from '../src/features/itinerary/ExportSheet';
 import { SchedulePage } from '../src/features/schedule/SchedulePage';
 import i18n from '../src/i18n';
 
-const DAY = '2037-11-05';
+const DAY = '2026-11-05';
 
 afterEach(() => {
   cleanup();
@@ -41,7 +41,9 @@ const option = (key: 'export.ai' | 'export.pdf' | 'export.excel') =>
 
 describe('export buttons', () => {
   it('opens the export sheet for the day from the day plan', () => {
-    const { opened } = renderWithSheet(<DayPlan date={DAY} now={null} reached={0} />);
+    const { opened } = renderWithSheet(
+      <DayPlan date={DAY} clock={{ kind: 'future' }} reached={0} />,
+    );
     fireEvent.click(screen.getByRole('button', { name: i18n.t('export.button') }));
     expect(opened).toEqual([{ kind: 'export', date: DAY }]);
   });

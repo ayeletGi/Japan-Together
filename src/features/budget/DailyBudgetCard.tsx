@@ -1,25 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { BigAmount } from '../../components/BigAmount';
 import { Card } from '../../components/Card';
 import { SectionTitle } from '../../components/SectionTitle';
+import { expenses } from '../../data/budget';
 import { dailyBudget } from '../../data/dailyBudget';
 import { tripToday } from '../../data/trip';
-import { useContentProps, useLanguage } from '../../i18n';
-import { rangeTotals, yenToShekels } from '../../lib/dailyBudget';
-import { formatDayDot, formatDotted, formatWeekdayLetter } from '../../lib/dates';
+import { useLanguage } from '../../i18n';
+import { dayCosts, formatYenAsShekels, rangeCost } from '../../lib/dailyBudget';
+import { formatDayDot, formatDayRange, formatWeekdayLetter } from '../../lib/dates';
 import { formatShekelsRounded } from '../../lib/money';
 import { isTripMode } from '../../lib/tripMode';
 import { useYenRate } from '../yen/rate';
 
 const first = dailyBudget[0].date;
 const last = dailyBudget[dailyBudget.length - 1].date;
-
-const parts = [
-  { key: 'food', color: 'var(--coin)' },
-  { key: 'extra', color: 'var(--sky-strong)' },
-  { key: 'shop', color: 'var(--lav-ink)' },
-  { key: 'move', color: 'var(--mint)' },
-] as const;
 
 /** Today during the trip, otherwise the whole trip. */
 function initialRange(): { from: string; to: string } {
@@ -32,33 +27,34 @@ function initialRange(): { from: string; to: string } {
 }
 
 /**
- * The daily budget per person: tap a day for that day, or a second day to add up the range
- * between them. Shows card and cash apart, and the split into food, on-site, shopping and rides.
+ * What the days cost per person: a strip of day tickets, each with its own amount (what we really
+ * spent once a day is over, otherwise the plan). Tap a day for that day, or a second day to add up
+ * the days between them.
  */
 export function DailyBudgetCard() {
   const { t } = useTranslation();
   const lang = useLanguage();
-  const content = useContentProps();
   const [range, setRange] = useState(initialRange);
   const rowRef = useRef<HTMLDivElement>(null);
   const { rate } = useYenRate();
-  const ilsPerJpy = rate.ilsPerJpy;
-  const shekels = (yen: number) => formatShekelsRounded(yenToShekels(yen, ilsPerJpy) * 100);
-  const totals = rangeTotals(range.from, range.to, undefined, ilsPerJpy);
+  const shekels = (yen: number) => formatYenAsShekels(yen, rate.ilsPerJpy);
+  const costs = dayCosts(tripToday(new Date()), expenses, dailyBudget, rate.ilsPerJpy);
+  const totals = rangeCost(range.from, range.to, costs);
   const single = range.from === range.to;
-  const firstDay = totals.days[0];
 
-  // Keep the first chosen day in view inside the row of days (not by scrolling the page).
+  // Keep the chosen days in view inside the strip (not by scrolling the page), centred on them.
   useEffect(() => {
     const row = rowRef.current;
-    const chip = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (!row || !chip) return;
+    const ends = row?.querySelectorAll<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !ends?.length) return;
     const rowBox = row.getBoundingClientRect();
-    const chipBox = chip.getBoundingClientRect();
-    if (chipBox.left < rowBox.left || chipBox.right > rowBox.right) {
-      row.scrollBy({ left: chipBox.left + chipBox.width / 2 - (rowBox.left + rowBox.width / 2) });
+    const boxes = [...ends].map((ticket) => ticket.getBoundingClientRect());
+    const left = Math.min(...boxes.map((box) => box.left));
+    const right = Math.max(...boxes.map((box) => box.right));
+    if (left < rowBox.left || right > rowBox.right) {
+      row.scrollBy({ left: (left + right) / 2 - (rowBox.left + rowBox.width / 2) });
     }
-  }, [range.from]);
+  }, [range.from, range.to]);
 
   const pick = (date: string) =>
     setRange((current) =>
@@ -72,108 +68,54 @@ export function DailyBudgetCard() {
 
   return (
     <section className="daily" aria-labelledby="daily-title">
-      <SectionTitle
-        id="daily-title"
-        action={
-          <button
-            type="button"
-            className="daily-all"
-            aria-pressed={range.from === first && range.to === last}
-            onClick={() => setRange({ from: first, to: last })}
-          >
-            {t('daily.wholeTrip')}
-          </button>
-        }
-      >
-        {t('daily.title')}
-      </SectionTitle>
+      <SectionTitle id="daily-title">{t('daily.title')}</SectionTitle>
       <Card className="daily-card">
-        <p className="daily-hint muted">{t('daily.hint')}</p>
+        <div className="daily-head" aria-live="polite">
+          <BigAmount>{formatShekelsRounded(totals.agorot)}</BigAmount>
+          <span className="muted">
+            <b className="num">
+              {single ? formatDayDot(range.from) : formatDayRange(range.from, range.to)}
+            </b>
+            {' · '}
+            {t('daily.days', { count: totals.days })}
+            {totals.spentDays > 0 && <> · {t('daily.spentDays', { count: totals.spentDays })}</>}
+            {totals.cashYen > 0 && (
+              <> · {t('daily.cashAmount', { amount: shekels(totals.cashYen) })}</>
+            )}
+          </span>
+        </div>
         <div className="daily-days" ref={rowRef}>
-          {dailyBudget.map((day) => {
-            const ends = day.date === range.from || day.date === range.to;
+          {costs.map((day) => {
+            const edge = day.date === range.from || day.date === range.to;
             const inside = day.date > range.from && day.date < range.to;
+            const cls = [
+              'daily-day',
+              day.spent && 'is-spent',
+              inside && 'is-inside',
+              day.date === range.from && 'is-from',
+              day.date === range.to && 'is-to',
+            ];
             return (
               <button
                 key={day.date}
                 type="button"
-                className={`daily-day${inside ? ' is-inside' : ''}`}
-                aria-pressed={ends}
+                className={cls.filter(Boolean).join(' ')}
+                aria-pressed={edge}
                 onClick={() => pick(day.date)}
               >
                 <small>{formatWeekdayLetter(day.date, lang)}</small>
-                <b className="num">{formatDayDot(day.date)}</b>
+                <b className="num">{Number(day.date.slice(8))}</b>
+                <small className="num">
+                  {day.spent && <span aria-label={t('daily.spentMark')}>✓ </span>}
+                  {formatShekelsRounded(day.agorot)}
+                </small>
               </button>
             );
           })}
         </div>
-
-        <div className="daily-head">
-          <span>
-            {single ? (
-              <>
-                {t('daily.oneDay', {
-                  weekday: formatWeekdayLetter(range.from, lang),
-                  date: formatDayDot(range.from),
-                })}
-                {firstDay && (
-                  <>
-                    {' · '}
-                    <bdi {...content}>{firstDay.area}</bdi>
-                  </>
-                )}
-              </>
-            ) : (
-              t('daily.range', {
-                count: totals.days.length,
-                from: formatDayDot(range.from),
-                to: formatDayDot(range.to),
-              })
-            )}
-            {totals.move > 0 && (
-              <small className="muted">
-                {t('daily.withMove', { amount: shekels(totals.move) })}
-              </small>
-            )}
-          </span>
-          <strong className="daily-total num">{shekels(totals.total)}</strong>
-        </div>
-
-        <div className="daily-pay">
-          <div className="daily-pay-card">
-            {t('daily.card')}
-            <b className="num">{shekels(totals.card)}</b>
-          </div>
-          <div className="daily-pay-cash">
-            {t('daily.cash')}
-            <b className="num">{shekels(totals.cash)}</b>
-            <small className="muted">
-              {t('daily.cashBoth', { amount: shekels(totals.cash * 2) })}
-            </small>
-          </div>
-        </div>
-
-        <div className="budget-bar" aria-hidden="true">
-          {parts.map(({ key, color }) =>
-            totals[key] > 0 ? (
-              <span key={key} style={{ flexGrow: totals[key], background: color }} />
-            ) : null,
-          )}
-        </div>
-        <ul className="budget-rows">
-          {parts.map(({ key, color }) => (
-            <li key={key}>
-              <span>
-                <i className="budget-dot" style={{ background: color }} />
-                {t(`daily.${key}`)}
-              </span>
-              <b className="num">{shekels(totals[key])}</b>
-            </li>
-          ))}
-        </ul>
-        <p className="daily-note muted">
-          {t('daily.note', { rate: ilsPerJpy.toFixed(4), date: formatDotted(rate.date) })}
-        </p>
+        {costs.some((day) => day.spent) && (
+          <p className="daily-note muted">{t('daily.spentNote')}</p>
+        )}
       </Card>
     </section>
   );

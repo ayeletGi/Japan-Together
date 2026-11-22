@@ -74,6 +74,10 @@ export interface Journey {
   depart: { date: string; clock: string; zone: TimeZone; place: string };
   arrive: { date: string; clock: string; zone: TimeZone; place: string };
   seats?: string;
+  /** A booked Shinkansen's car and the two seats ("14D/14E"), for its ticket. */
+  seating?: { car: number; pair: string };
+  /** When to be at the platform. */
+  platformBy?: string;
 }
 
 export interface RouteStop {

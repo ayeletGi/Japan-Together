@@ -28,21 +28,21 @@
       "done": false
     },
     "item-old-mv9k7u9d-qgn5f": {
-      "list": "gifts-dana",
+      "list": "gifts-ayelet",
       "text": "פריט 1",
       "note": "הערה 1",
       "done": false,
       "at": 1792312536447
     },
     "item-old-mv9k8txm-it9w6": {
-      "list": "gifts-dana",
+      "list": "gifts-ayelet",
       "text": "פריט 2",
       "note": "הערה 2",
       "done": false,
       "at": 1792312536448
     },
     "item-old-mv9k8yh5-wm0xw": {
-      "list": "gifts-dana",
+      "list": "gifts-ayelet",
       "text": "פריט 3",
       "note": "הערה 3",
       "done": false,
@@ -808,15 +808,15 @@
       "done": false,
       "at": 1792320339899
     },
-    "item-gift-noa-reminder": {
-      "list": "gifts-noa",
+    "item-gift-flora-reminder": {
+      "list": "gifts-flora",
       "text": "פריט 98",
       "note": "",
       "done": false,
       "at": 1792320339900
     },
-    "item-gift-dana-passport": {
-      "list": "gifts-dana",
+    "item-gift-ayelet-passport": {
+      "list": "gifts-ayelet",
       "text": "פריט 99",
       "note": "הערה 99",
       "done": false,
@@ -855,7 +855,7 @@
       "done": false
     },
     "item-mvidt64o-5awov": {
-      "list": "gifts-dana",
+      "list": "gifts-ayelet",
       "text": "פריט 101",
       "note": "הערה 101",
       "category": "friends",

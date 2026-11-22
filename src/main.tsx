@@ -13,10 +13,14 @@ import { App } from './app/App';
 import { ErrorBoundary } from './app/ErrorBoundary';
 import { applySavedTheme } from './app/theme';
 import { startAppUpdates } from './lib/appUpdate';
+import { forgetRetired } from './lib/forgetRetired';
 import { startLiveSync } from './lib/liveSync';
+import { startOutbox } from './lib/outbox';
 
 applySavedTheme();
+forgetRetired();
 startLiveSync();
+startOutbox();
 
 // Only the Cloudflare build (`npm run build:web`) ships sw.js; the artifact and offline copy don't.
 if (import.meta.env.MODE === 'web' && 'serviceWorker' in navigator) {

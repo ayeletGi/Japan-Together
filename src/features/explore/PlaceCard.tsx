@@ -44,7 +44,7 @@ export function PlaceCard({
         </IconTile>
         <div className="place-body">
           <h3>
-            <bdi>{name}</bdi>
+            <bdi {...content}>{name}</bdi>
           </h3>
           {text && (
             <p className="place-text" {...content}>

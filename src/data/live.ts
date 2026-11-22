@@ -1,7 +1,13 @@
 import { useSyncExternalStore } from 'react';
-import { entryProblem, LIVE_KINDS, type ListOwner, type LiveKind } from '../../shared/liveSchema';
+import {
+  entryProblem,
+  LIVE_KINDS,
+  type JournalMood,
+  type ListOwner,
+  type LiveKind,
+} from '../../shared/liveSchema';
 import { loadJson, removeJson, saveJson } from '../lib/storage';
-import type { Expense, Payment } from './budget';
+import type { Expense, Payment, Traveller } from './budget';
 import seed from './live-seed.json';
 import type { EventStatus, TripEvent } from './types';
 
@@ -48,6 +54,8 @@ export interface ListChange {
   order?: number;
   /** Whose list it is; left out, see `buildLists`. */
   owner?: ListOwner;
+  /** Finished with: folded under its group's "closed" toggle, still there to open. */
+  closed?: boolean;
   removed?: boolean;
 }
 
@@ -71,6 +79,32 @@ export interface ListItemChange {
   removed?: boolean;
 }
 
+/** One of us on how a stop went (key `journalKey(stop, who)`). */
+export interface JournalNote {
+  stop: string;
+  /** The stop's day, so a whole day's notes are easy to find. */
+  date: string;
+  who: Traveller;
+  text: string;
+  /** One of `JOURNAL_MOODS`, or '' for none. */
+  mood?: JournalMood | '';
+  /** When it was last written (ms). */
+  at: number;
+}
+
+/** A finished day's final weather (key: its date), saved by the Worker once the day ended. */
+export interface DayWeather {
+  /** The `WeatherPlace` name it was read for. */
+  place: string;
+  max: number;
+  min: number;
+  rainChance: number | null;
+  /** WMO weather code. */
+  code: number;
+  /** When it was read (ms). */
+  at: number;
+}
+
 /** A settle-up between us, or changes to one (same id). */
 export type PaymentChange = Partial<Omit<Payment, 'id'>>;
 
@@ -86,6 +120,8 @@ export interface LiveChanges {
   lists: Record<string, ListChange>;
   listItems: Record<string, ListItemChange>;
   payments: Record<string, PaymentChange>;
+  journal: Record<string, JournalNote>;
+  weather: Record<string, DayWeather>;
 }
 
 export { LIVE_KINDS, type LiveKind };
@@ -93,7 +129,7 @@ export { LIVE_KINDS, type LiveKind };
 const STORAGE_KEY = 'liveChanges';
 
 /** Kinds added later; a copy saved before them (or an older server) simply has none yet. */
-const LATER_KINDS: readonly LiveKind[] = ['lists', 'listItems', 'payments'];
+const LATER_KINDS: readonly LiveKind[] = ['lists', 'listItems', 'payments', 'journal', 'weather'];
 
 /**
  * A set of changes with every kind present, or null when it isn't one. Entries the app could not

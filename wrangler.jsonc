@@ -14,6 +14,10 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"],
   },
+  // Hourly: the Worker saves each finished day's final weather (worker/index.ts, `scheduled`).
+  "triggers": {
+    "crons": ["17 * * * *"],
+  },
   "d1_databases": [
     {
       "binding": "DB",

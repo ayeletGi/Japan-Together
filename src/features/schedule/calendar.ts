@@ -5,7 +5,7 @@ import { addDays } from '../../lib/time';
 import { isTripMode } from '../../lib/tripMode';
 
 /** November 2026 starts on a Sunday; the trip fits in its first three weeks. */
-const FIRST_SUNDAY = '2037-11-01';
+const FIRST_SUNDAY = '2026-11-01';
 const WEEKS = 3;
 
 /** Sunday-first weeks of dates (YYYY-MM-DD) covering the trip. */
@@ -40,6 +40,18 @@ export function citySpans(): CitySpan[] {
     ...stays,
     { city: 'flight', start: stays[stays.length - 1].end, end: dayNumber(TRIP.end) + 1 },
   ];
+}
+
+/** The cities we sleep in, in order: the trip's route at a glance. */
+export function tripRoute(): CityId[] {
+  return hotelList
+    .map((hotel) => hotel.area)
+    .filter((city, index, cities) => city !== cities[index - 1]);
+}
+
+/** Whether moving to this city on this date takes us back to a city we already slept in. */
+export function isReturn(city: CityId, date: string): boolean {
+  return hotelList.some((hotel) => hotel.area === city && hotel.checkOut <= date);
 }
 
 /** A ribbon piece inside one week row of a 14-column grid (two columns per day). */
@@ -81,15 +93,9 @@ export function homeCity(date: string, spans: CitySpan[] = citySpans()): CityId 
   return spans.find((span) => morning >= span.start && morning < span.end)?.city;
 }
 
-/**
- * Days in the stamp book: the ones stamped on this phone, plus, during the trip, every day that
- * has already passed in Japan.
- */
-export function stampedDays(book: readonly string[], now: Date): Set<string> {
-  const stamped = new Set(book.filter((date) => tripDates.includes(date)));
-  if (isTripMode(now)) {
-    const today = tripToday(now);
-    for (const date of tripDates) if (date < today) stamped.add(date);
-  }
-  return stamped;
+/** Days stamped 済: during the trip, every day that has already passed in Japan. */
+export function stampedDays(now: Date): Set<string> {
+  if (!isTripMode(now)) return new Set();
+  const today = tripToday(now);
+  return new Set(tripDates.filter((date) => date < today));
 }

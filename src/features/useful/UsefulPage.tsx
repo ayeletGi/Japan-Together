@@ -16,6 +16,7 @@ import { copyText } from '../../lib/fileOut';
 import { isTripMode } from '../../lib/tripMode';
 import { TaxiCard } from '../hotels/TaxiCard';
 import { YenCard } from '../yen/YenCard';
+import { ToiletCard } from './ToiletCard';
 import './useful.css';
 
 const emergency = [
@@ -26,9 +27,9 @@ const emergency = [
 ] as const;
 
 /**
- * The Useful tab ("שימושי"): the yen converter, kosher food lists, emergency numbers, a taxi card for tonight's
- * hotel, phrases to show, and saving the app for offline use. Tickets have their own tab; the
- * checklist lives on Today.
+ * The Useful tab ("שימושי"): the yen converter, kosher food lists, emergency numbers, how to use the toilet, phrases
+ * to show, and last a taxi card for tonight's hotel (nice to have, rarely needed), then saving the app for offline
+ * use. Tickets have their own tab; the checklist lives on Today.
  */
 export function UsefulPage() {
   const { t } = useTranslation();
@@ -117,26 +118,7 @@ export function UsefulPage() {
             </div>
           </section>
 
-          <TaxiCard
-            calm
-            icon={
-              <IconTile tone="lav" size="sm">
-                <CarTaxiFront size={16} />
-              </IconTile>
-            }
-            hotelId={tonight.id}
-            label={t(trip ? 'useful.taxiTonight' : 'useful.taxiFirst')}
-            onExpand={() => open({ kind: 'taxi', hotelId: tonight.id })}
-            action={
-              <button
-                type="button"
-                className="text-link taxi-more"
-                onClick={() => open({ kind: 'hotel', hotelId: tonight.id })}
-              >
-                {t('useful.aboutHotel')}
-              </button>
-            }
-          />
+          <ToiletCard />
         </div>
 
         <section aria-labelledby="phrases-title">
@@ -160,6 +142,27 @@ export function UsefulPage() {
             ))}
           </div>
         </section>
+
+        <TaxiCard
+          calm
+          icon={
+            <IconTile tone="lav" size="sm">
+              <CarTaxiFront size={16} />
+            </IconTile>
+          }
+          hotelId={tonight.id}
+          label={t(trip ? 'useful.taxiTonight' : 'useful.taxiFirst')}
+          onExpand={() => open({ kind: 'taxi', hotelId: tonight.id })}
+          action={
+            <button
+              type="button"
+              className="text-link taxi-more"
+              onClick={() => open({ kind: 'hotel', hotelId: tonight.id })}
+            >
+              {t('useful.aboutHotel')}
+            </button>
+          }
+        />
       </div>
       <div className="action-list useful-offline">
         <OfflineSave />

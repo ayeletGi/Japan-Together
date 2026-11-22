@@ -20,6 +20,49 @@
   gap: 12px;
 }
 
+/* Shared or mine: only on a phone with one of our codes. */
+.budget-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+/* The "mine" tab: private purchases, lavender so it never passes for the shared budget. */
+.private-budget {
+  display: grid;
+  gap: 12px;
+}
+
+.private-total,
+.private-tax {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.private-total {
+  background: var(--lav-soft);
+}
+
+.private-total > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--lav-ink);
+}
+
+.private-total strong {
+  font-size: 24px;
+}
+
+.private-tax {
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+}
+
+.private-budget .activity-text .pill {
+  align-self: flex-start;
+}
+
 .jar-card {
   display: flex;
   align-items: center;
@@ -97,14 +140,6 @@
   font-weight: 400;
 }
 
-.budget-dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-inline-end: 8px;
-  border-radius: 50%;
-}
-
 .budget-note {
   display: flex;
   align-items: flex-start;
@@ -133,6 +168,12 @@
   flex-direction: column;
   gap: 4px;
   min-width: 0;
+}
+
+/* The open costs behind the balance, folded under the sentence. */
+.balance-items small {
+  display: block;
+  margin-top: 4px;
 }
 
 .balance-actions {
@@ -237,8 +278,31 @@
 
 .expense-main {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
+}
+
+/* A cost row opens its details; it reads as the row, not as a button. */
+.row-open {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.expense-open {
+  align-items: baseline;
+}
+
+.activity-open {
+  align-items: center;
 }
 
 .expense-date {
@@ -266,16 +330,16 @@
   gap: 5px;
 }
 
-.expense-billing summary {
+.balance-items > summary {
   color: var(--accent);
   font-size: 12px;
   cursor: pointer;
 }
 
-.expense-billing ul {
+.expense-billing {
   display: grid;
   gap: 3px;
-  margin: 6px 0 0;
+  margin: 0;
   padding-inline-start: 18px;
   color: var(--muted);
   font-size: 12px;
@@ -292,7 +356,7 @@
     height: 81px;
   }
 
-  .expense-main {
+  .expense-open {
     flex-wrap: wrap;
   }
 
@@ -383,6 +447,38 @@
   background: var(--lav);
 }
 
+/* A cost's details sheet: receipts, billing, split and note. */
+.expense-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.expense-details-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.expense-details-head b {
+  flex: none;
+  color: var(--berry);
+}
+
+.expense-receipts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.expense-receipts small {
+  flex-basis: 100%;
+  font-size: 12px;
+}
+
 /* The + cost and settle-up sheets. */
 .cost-form {
   display: flex;
@@ -461,38 +557,30 @@
   align-self: flex-end;
 }
 
-/* Daily budget: a row of days (one, or two for a range), card vs cash, and the split. */
-.daily-all {
-  padding: 4px 2px;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.daily-all[aria-pressed='true'] {
-  color: var(--muted);
-}
-
+/* Daily budget: one total, and a strip of day tickets (one, or two for a range). */
 .daily-card {
   display: flex;
   flex-direction: column;
+  gap: 14px;
   min-width: 0;
   overflow: hidden;
 }
 
-.daily-hint {
-  margin: 0 0 4px;
+.daily-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   font-size: 13px;
+}
+
+.daily-head b {
+  color: var(--ink);
 }
 
 .daily-days {
   display: flex;
-  gap: 5px;
-  padding: 4px 0 12px;
+  padding-bottom: 4px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -502,86 +590,54 @@
   flex: none;
   flex-direction: column;
   align-items: center;
-  min-width: 46px;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--card);
+  gap: 1px;
+  width: 54px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
   color: var(--ink);
   font: inherit;
-  font-size: 12px;
-  line-height: 1.2;
   cursor: pointer;
 }
 
+.daily-day small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
 .daily-day b {
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+/* A day that is over shows what we really spent. */
+.daily-day.is-spent:not([aria-pressed='true']) small.num {
+  color: var(--mint-ink);
+  font-weight: 600;
 }
 
 .daily-day.is-inside {
-  border-color: var(--pink-soft);
   background: var(--pink-soft);
 }
 
-.daily-day[aria-pressed='true'] {
-  border-color: var(--pink);
+.daily-day.is-from {
+  border-start-start-radius: 18px;
+  border-end-start-radius: 18px;
+}
+
+.daily-day.is-to {
+  border-start-end-radius: 18px;
+  border-end-end-radius: 18px;
+}
+
+.daily-day[aria-pressed='true'],
+.daily-day[aria-pressed='true'] small {
   background: var(--pink);
   color: var(--on-pink);
 }
 
-.daily-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.daily-head > span {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.daily-head small {
-  font-size: 13px;
-}
-
-.daily-total {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.daily-pay {
-  display: flex;
-  gap: 8px;
-  margin: 12px 0 14px;
-}
-
-.daily-pay > div {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 8px 12px;
-  border-radius: 14px;
-  font-size: 13px;
-}
-
-.daily-pay b {
-  font-size: 18px;
-}
-
-.daily-pay-card {
-  background: var(--lav-soft);
-}
-
-.daily-pay-cash {
-  background: var(--sun-soft);
-}
-
 .daily-note {
-  margin: 12px 0 0;
+  margin: 0;
   font-size: 12px;
+  text-align: center;
 }

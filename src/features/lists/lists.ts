@@ -1,7 +1,7 @@
 import { LINK_PREFIX, MAX_ENTRIES, type ListOwner } from '../../../shared/liveSchema';
 import type { ListChange, ListItemChange, LiveChanges } from '../../data/live';
 import type { Language } from '../../i18n';
-import { checklistGroups } from '../checklist/items';
+import { checklistGroups } from '../../data/checklist';
 
 /**
  * Our shared lists. The four we start with, and the before-the-flight checklist's items, are in
@@ -10,24 +10,24 @@ import { checklistGroups } from '../checklist/items';
  */
 
 /** The lists in code take their name from the translations (`lists.presets.*`). */
-export type Preset = 'flight' | 'pack' | 'giftsDana' | 'giftsNoa';
+export type Preset = 'flight' | 'pack' | 'giftsAyelet' | 'giftsFlora';
 
 const PRESET_LISTS: { id: string; preset: Preset; owner: ListOwner }[] = [
   { id: 'flight', preset: 'flight', owner: 'both' },
   { id: 'pack', preset: 'pack', owner: 'both' },
-  { id: 'gifts-dana', preset: 'giftsDana', owner: 'dana' },
-  { id: 'gifts-noa', preset: 'giftsNoa', owner: 'noa' },
+  { id: 'gifts-ayelet', preset: 'giftsAyelet', owner: 'ayelet' },
+  { id: 'gifts-flora', preset: 'giftsFlora', owner: 'flora' },
 ];
 
 /** Each person's own gift list, by the name the server gives their code. */
-export const GIFT_LIST: Record<string, string> = { dana: 'gifts-dana', noa: 'gifts-noa' };
+export const GIFT_LIST: Record<string, string> = { ayelet: 'gifts-ayelet', flora: 'gifts-flora' };
 
 export const FLIGHT_LIST = 'flight';
 /** The list last opened on this phone. */
 export const OPEN_LIST_KEY = 'lists.open';
 
 export const isGiftList = (preset: Preset | undefined) =>
-  preset === 'giftsDana' || preset === 'giftsNoa';
+  preset === 'giftsAyelet' || preset === 'giftsFlora';
 
 export interface Item {
   id: string;
@@ -60,6 +60,8 @@ export interface List {
   name?: string;
   /** Whose list it is: a built-in list's own unless changed, else both of ours. */
   owner: ListOwner;
+  /** Finished with: its chip waits folded under the group's "closed" toggle. */
+  closed?: boolean;
   items: Item[];
 }
 
@@ -84,6 +86,7 @@ export function buildLists({ lists, listItems }: ListData, lang: Language): List
       preset,
       name: change?.name,
       owner: change?.owner ?? owner,
+      closed: !!change?.closed,
       order: change?.order ?? defaultOrder(id),
       items: [],
     });
@@ -94,6 +97,7 @@ export function buildLists({ lists, listItems }: ListData, lang: Language): List
       id,
       name: change.name ?? '',
       owner: change.owner ?? 'both',
+      closed: !!change.closed,
       order: change.order ?? defaultOrder(id),
       items: [],
     });
@@ -177,7 +181,14 @@ export function buildLists({ lists, listItems }: ListData, lang: Language): List
     );
   }
 
-  return all.map(({ id, preset, name, owner, items }) => ({ id, preset, name, owner, items }));
+  return all.map(({ id, preset, name, owner, closed, items }) => ({
+    id,
+    preset,
+    name,
+    owner,
+    closed,
+    items,
+  }));
 }
 
 export interface Progress {
@@ -221,8 +232,8 @@ export type CategoryKey = (typeof PACK_CATEGORIES)[number] | (typeof GIFT_CATEGO
 const PRESET_CATEGORIES: Record<Preset, readonly string[]> = {
   flight: checklistGroups.map((group) => group.id),
   pack: PACK_CATEGORIES,
-  giftsDana: GIFT_CATEGORIES,
-  giftsNoa: GIFT_CATEGORIES,
+  giftsAyelet: GIFT_CATEGORIES,
+  giftsFlora: GIFT_CATEGORIES,
 };
 
 const presetCategories = (listId: string): readonly string[] => {
@@ -293,29 +304,29 @@ export function listSections(list: List): Section[] {
     .filter((section) => section.items.length > 0);
 }
 
-/** How words are compared in a search: case, accents and Hebrew vowel marks set aside. */
-const searchable = (text: string) =>
+/** Everything in the list as it shows: what is left, category by category, then everything done. */
+export const itemsInOrder = (sections: Section[]): Item[] => {
+  const items = sections.flatMap((section) => section.items);
+  return [...items.filter((item) => !item.done), ...items.filter((item) => item.done)];
+};
+
+/** Text as a search compares it: case, accents and Hebrew vowel marks set aside. */
+const foldForSearch = (text: string) =>
   text
     .normalize('NFKD')
     .replace(/[\u0300-\u036f\u0591-\u05c7]/g, '')
     .toLocaleLowerCase();
 
-/**
- * The list's items whose name, note or category has every word typed, in list order (open
- * ones first). An empty search finds nothing to filter, so it gives every item.
- */
+/** The items, kept in their order, whose name, note or category name has every word typed. */
 export function searchItems(
-  list: List,
+  items: Item[],
   query: string,
-  categoryName: (category: string) => string = (category) => category,
+  categoryName: (category: string) => string,
 ): Item[] {
-  const words = searchable(query).split(/\s+/).filter(Boolean);
-  const items = listSections(list).flatMap((section) => section.items);
-  const ordered = [...items.filter((item) => !item.done), ...items.filter((item) => item.done)];
-  if (words.length === 0) return ordered;
-  return ordered.filter((item) => {
-    const haystack = searchable(
-      [item.text, item.note, item.link, item.category && categoryName(item.category)].join(' '),
+  const words = foldForSearch(query).split(/\s+/).filter(Boolean);
+  return items.filter((item) => {
+    const haystack = foldForSearch(
+      [item.text, item.note, item.category && categoryName(item.category)].join(' '),
     );
     return words.every((word) => haystack.includes(word));
   });
@@ -471,6 +482,11 @@ export function reorderLists(data: ListData, ids: readonly string[]): Record<str
 export function reconcileOrder(order: readonly string[], ids: readonly string[]): string[] {
   return [...order.filter((id) => ids.includes(id)), ...ids.filter((id) => !order.includes(id))];
 }
+
+/** Closes a list we are done with, or opens it again. */
+export const closeList = (id: string, closed: boolean): Record<string, ListChange> => ({
+  [id]: { closed },
+});
 
 export const removeList = (id: string): Record<string, ListChange> => ({ [id]: { removed: true } });
 

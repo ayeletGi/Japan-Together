@@ -3,7 +3,7 @@ import { hotelForNight } from '../../data/hotels';
 import { eventTimeZone, getDay, TRIP } from '../../data/trip';
 import type { TripDay } from '../../data/types';
 import { placeName, type Language } from '../../i18n';
-import { formatWeekdayDayMonth } from '../../lib/dates';
+import { formatDatedRange, formatWeekdayDayMonth } from '../../lib/dates';
 import { daysBetween, ISRAEL_TZ } from '../../lib/time';
 import { applyPlanEdits, NO_EDITS, type PlanEdits } from './planEdits';
 import type { PlanStop } from './stops';
@@ -76,7 +76,11 @@ export function planText(days: ExportDay[], t: TFunction, lang: Language): strin
     }
     return lines.join('\n');
   });
-  return [t('export.aiIntro'), ...blocks].join('\n\n') + '\n';
+  return (
+    [t('export.aiIntro', { dates: formatDatedRange(TRIP.start, TRIP.end) }), ...blocks].join(
+      '\n\n',
+    ) + '\n'
+  );
 }
 
 /** A CSV cell, quoted when it holds a comma, quote or line break. */
@@ -105,6 +109,6 @@ export function planCsv(days: ExportDay[], t: TFunction, lang: Language): string
   return '﻿' + [header, ...rows].map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n';
 }
 
-/** "japan-plan-2037-11-05.csv" for one day, "japan-plan.csv" for the whole trip. */
+/** "japan-plan-2026-11-05.csv" for one day, "japan-plan.csv" for the whole trip. */
 export const exportFileName = (date: string | undefined, extension: string) =>
   `japan-plan${date ? `-${date}` : ''}.${extension}`;

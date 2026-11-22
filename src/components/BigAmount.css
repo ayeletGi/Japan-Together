@@ -1,0 +1,7 @@
+.big-amount {
+  color: var(--berry);
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+}

@@ -1,60 +1,45 @@
-import { Camera, Check, Plane, Share2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Check, ChevronLeft, Plane, Share2 } from 'lucide-react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useScreenshotMode } from '../../app/screenshotContext';
 import { useSheet } from '../../app/sheetContext';
-import { useToast } from '../../app/toastContext';
+import { DayGreeting } from '../../components/DayGreeting';
 import { IsraelTime } from '../../components/IsraelTime';
 import { Pill } from '../../components/Pill';
+import { cityNameKey, cityTone } from '../../data/cities';
 import { homebound, outbound } from '../../data/journeys';
-import { TRIP, tripDates, tripToday } from '../../data/trip';
+import { tripDates, tripToday } from '../../data/trip';
 import { useNow } from '../../hooks/useNow';
 import { isTripMode } from '../../lib/tripMode';
-import { stampedDays } from './calendar';
+import { stampedDays, tripRoute } from './calendar';
 import { CalendarGrid } from './CalendarGrid';
 import { HotelList } from './HotelList';
-import { useStampBook } from './useStampBook';
 import './schedule.css';
 
-/** "2037-11-02" → "2.11" */
+/** "2026-11-02" → "2.11" */
 const dotted = (date: string) => `${Number(date.slice(8, 10))}.${Number(date.slice(5, 7))}`;
 
 /**
- * The whole trip on one screen to screenshot and send: the dates and both flights, the calendar
- * with city ribbons and hanko stamps, where we sleep, and the stamp book count.
+ * The whole trip on one screen to screenshot and send: a greeting for the hour in Japan, both
+ * flights and the route, the calendar with city ribbons and hanko stamps on the days that have
+ * passed (each day opens its plan), where we sleep, and how many days are behind us. The app opens here.
  */
 export function SchedulePage({ focus }: { focus?: 'hotels' }) {
   const { t } = useTranslation();
-  const toast = useToast();
-  const screenshot = useScreenshotMode();
   const { open } = useSheet();
   const now = useNow();
-  const [book, setBook] = useStampBook();
-  const [fresh, setFresh] = useState<string | null>(null);
-  const stamped = stampedDays(book, now);
+  const stamped = stampedDays(now);
   const today = isTripMode(now) ? tripToday(now) : null;
 
   useEffect(() => {
     if (focus === 'hotels') document.getElementById('hotels')?.scrollIntoView();
   }, [focus]);
 
-  const toggle = (date: string) => {
-    const on = !book.includes(date);
-    setBook(on ? [...book, date] : book.filter((day) => day !== date));
-    setFresh(on ? date : null);
-  };
-
   return (
     <div className="wrap schedule">
       <header className="schedule-head">
         <div>
-          <p className="schedule-kicker">
-            <bdi dir="ltr">
-              {Number(TRIP.start.slice(8))}–{Number(TRIP.end.slice(8))}
-            </bdi>{' '}
-            {t('schedule.kicker', { count: tripDates.length })}
-          </p>
-          <h1>{t('schedule.title')}</h1>
+          <DayGreeting now={now} />
+          <h1>{t('schedule.title', { count: tripDates.length })}</h1>
         </div>
         <div className="schedule-flights">
           <span>
@@ -71,39 +56,33 @@ export function SchedulePage({ focus }: { focus?: 'hotels' }) {
             <IsraelTime date={homebound.depart.date} start={homebound.depart.clock} />
           </span>
         </div>
+        <ul className="schedule-route" aria-label={t('schedule.route')}>
+          {tripRoute().map((city, index) => (
+            <li key={index}>
+              {index > 0 && <ChevronLeft size={14} className="flip-ltr" aria-hidden="true" />}
+              <Pill tone={cityTone[city]}>{t(cityNameKey[city])}</Pill>
+            </li>
+          ))}
+        </ul>
       </header>
 
-      <CalendarGrid stamped={stamped} today={today} fresh={fresh} onToggle={toggle} />
+      <CalendarGrid stamped={stamped} today={today} />
       <HotelList />
 
       <div className="schedule-foot">
         <Pill tone="pink" icon={<Check size={13} aria-hidden="true" />}>
           <span className="num">
-            {t('schedule.book', { count: stamped.size, total: tripDates.length })}
+            {t('schedule.daysBehind', {
+              count: stamped.size,
+              ahead: tripDates.length - stamped.size,
+            })}
           </span>
         </Pill>
-        {!screenshot.on && (
-          <button type="button" className="btn btn--small" onClick={() => open({ kind: 'export' })}>
-            <Share2 size={15} aria-hidden="true" />
-            {t('export.button')}
-          </button>
-        )}
-        {!screenshot.on && (
-          <button
-            type="button"
-            className="btn btn--small"
-            onClick={() => {
-              screenshot.set(true);
-              window.scrollTo({ top: 0 });
-              toast(t('schedule.screenshotToast'));
-            }}
-          >
-            <Camera size={15} aria-hidden="true" />
-            {t('schedule.screenshot')}
-          </button>
-        )}
+        <button type="button" className="btn btn--small" onClick={() => open({ kind: 'export' })}>
+          <Share2 size={15} aria-hidden="true" />
+          {t('export.button')}
+        </button>
       </div>
-      <p className="small-note">{t('schedule.savedHere')}</p>
     </div>
   );
 }

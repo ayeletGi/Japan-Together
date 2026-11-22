@@ -10,8 +10,9 @@ import { useSave } from '../../hooks/useSave';
 import type { ListOwner } from '../../../shared/liveSchema';
 import { useLanguage } from '../../i18n';
 import { photoUrl, saveListEntries, savedCode, savedWho } from '../../lib/liveEdit';
-import { UnlockForm } from '../itinerary/LiveEditCard';
+import { UnlockForm } from '../itinerary/LiveForm';
 import { AddItemForm } from './AddItemForm';
+import { ClosedLists } from './ClosedLists';
 import {
   buildLists,
   FLIGHT_LIST,
@@ -71,7 +72,9 @@ export function ListsPage({ listId }: { listId?: string }) {
     setGroupOf(list.id);
     setGroup(list.owner);
   }
-  const groupLists = lists.filter((each) => each.owner === group);
+  // Closed lists leave the chips for a folded row of their own below them.
+  const groupLists = lists.filter((each) => each.owner === group && !each.closed);
+  const closedLists = lists.filter((each) => each.owner === group && each.closed);
   // The stamp a lifted chip is over, which takes its list when let go.
   const [dropTarget, setDropTarget] = useState<ListOwner>();
   const onDropTarget = useCallback((owner?: ListOwner) => setDropTarget(owner), []);
@@ -85,11 +88,13 @@ export function ListsPage({ listId }: { listId?: string }) {
     }
     return saved;
   };
-  // A group with no lists yet opens the new-list form, already set to that group.
+  // A group with no lists yet opens the new-list form, already set to that group; one with lists
+  // opens its first one still open, or a closed one if they all are.
   const pickGroup = (owner: ListOwner) => {
     setGroup(owner);
     if (list?.owner === owner) return setCreating(false);
-    const first = lists.find((each) => each.owner === owner);
+    const own = lists.filter((each) => each.owner === owner);
+    const first = own.find((each) => !each.closed) ?? own[0];
     setCreating(!first);
     if (first) location.hash = paths.lists(first.id);
   };
@@ -148,6 +153,14 @@ export function ListsPage({ listId }: { listId?: string }) {
             ),
           )
         }
+      />
+      {/* Keyed by group, so folding one group's closed lists by hand doesn't fold another's. */}
+      <ClosedLists
+        key={group}
+        lists={closedLists}
+        currentId={creating ? undefined : list?.id}
+        listName={listName}
+        onPick={() => setCreating(false)}
       />
 
       {phoneGifts.length > 0 && (

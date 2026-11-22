@@ -24,7 +24,7 @@ describe('original plan contract', () => {
     expect(days.map((d) => d.date)).toEqual(baseline.days.map((d) => d.date));
     for (const day of baseline.days)
       expect(fromSource(getDay(day.date)!).map((e) => e.id)).toEqual(kept(day).map((e) => e.id));
-    const keptCount = 89 - REMOVED_EVENTS.size;
+    const keptCount = baseline.days.reduce((count, day) => count + kept(day).length, 0);
     const added = laundryEvents.length + luggageEvents.length;
     expect(allEvents).toHaveLength(keptCount + added);
     expect(new Set(allEvents.map((e) => e.id)).size).toBe(keptCount + added);
@@ -32,36 +32,46 @@ describe('original plan contract', () => {
 
   it('puts luggage forwarding on the hotel-change days, never on Shabbat', () => {
     expect(luggageEvents.map((e) => [e.id, e.date])).toEqual([
-      ['luggage-narita-sameday', '2037-11-03'],
-      ['luggage-to-kobe', '2037-11-04'],
-      ['luggage-kobe-osaka', '2037-11-08'],
-      ['luggage-to-omori', '2037-11-10'],
-      ['luggage-to-oriental', '2037-11-15'],
+      ['luggage-to-kobe', '2026-11-04'],
+      ['luggage-kobe-osaka', '2026-11-08'],
+      ['luggage-to-omori', '2026-11-11'],
+      ['luggage-to-oriental', '2026-11-15'],
     ]);
     for (const event of luggageEvents) {
       expect(getDay(event.date)!.events.map((e) => e.id)).toContain(event.id);
-      expect(['2037-11-07', '2037-11-14']).not.toContain(event.date);
+      expect(['2026-11-07', '2026-11-14']).not.toContain(event.date);
     }
   });
 
-  it('has lunch at Tokyo Station on the way from Narita, before the check-in', () => {
-    const times = Object.fromEntries(getDay('2037-11-03')!.events.map((e) => [e.id, e.time]));
-    expect(times['d3-04']).toBe('15:30');
-    expect(times['d3-03']).toBe('17:00');
+  it('sends the Omori suitcases at the Osaka check-out, after the backup wash', () => {
+    const byId = Object.fromEntries(getDay('2026-11-11')!.events.map((e) => [e.id, e]));
+    expect(Object.keys(byId)).toEqual(
+      expect.arrayContaining(['laundry-osaka-backup', 'luggage-to-omori']),
+    );
+    expect(byId['laundry-osaka-backup'].end! <= byId['luggage-to-omori'].time!).toBe(true);
+    expect(
+      byId['luggage-to-omori'].time! < hotelList.find((h) => h.id === 'osakaNamba')!.checkOutBy,
+    ).toBe(true);
   });
 
-  it('adds weekly laundry on quiet slots, never on Shabbat or at the Omori hotel', () => {
+  it('goes from Narita straight to the hotel with the suitcases on the arrival day', () => {
+    const times = Object.fromEntries(getDay('2026-11-03')!.events.map((e) => [e.id, e.time]));
+    expect(times).not.toHaveProperty('d3-04');
+    expect(times['d3-03']).toBe('16:30');
+  });
+
+  it('adds weekly laundry on quiet slots, never on Shabbat or inside the Omori hotel', () => {
     expect(laundryEvents.map((e) => [e.id, e.date, e.time])).toEqual([
-      ['laundry-kobe', '2037-11-08', '07:00'],
-      ['laundry-osaka-backup', '2037-11-11', '07:00'],
-      ['laundry-oriental', '2037-11-15', '18:45'],
+      ['laundry-kobe', '2026-11-08', '07:00'],
+      ['laundry-osaka-backup', '2026-11-11', '07:00'],
+      ['laundry-omori', '2026-11-15', '07:00'],
     ]);
     for (const event of laundryEvents) {
       expect(getDay(event.date)!.events.map((e) => e.id)).toContain(event.id);
-      expect(['2037-11-07', '2037-11-14']).not.toContain(event.date);
+      expect(['2026-11-07', '2026-11-14']).not.toContain(event.date);
       expect(event.place).not.toMatch(/Omori/);
     }
-    expect(getDay('2037-11-08')!.tags).toContain('🧺 כביסה 1/2');
+    expect(getDay('2026-11-08')!.tags).toContain('🧺 כביסה 1/2');
   });
 
   it('never publishes document references or booking numbers', () => {
@@ -88,9 +98,9 @@ describe('original plan contract', () => {
   });
 
   it('orders untimed events sensibly without changing any stored time', () => {
-    const dayFive = orderedEvents(getDay('2037-11-05')!).map((e) => e.id);
+    const dayFive = orderedEvents(getDay('2026-11-05')!).map((e) => e.id);
     expect(dayFive.indexOf('d5-01')).toBeLessThan(dayFive.indexOf('d5-04'));
-    const nov18 = orderedEvents(getDay('2037-11-18')!).map((e) => e.id);
+    const nov18 = orderedEvents(getDay('2026-11-18')!).map((e) => e.id);
     expect(nov18).toEqual(['d18-01', 'd18-02', 'd18-03']);
     expect(allEvents.find((e) => e.id === 'd5-01')!.time).toBeNull();
   });
@@ -124,9 +134,9 @@ describe('hotels', () => {
     ]);
     for (let i = 1; i < hotelList.length; i++)
       expect(hotelList[i].checkIn).toBe(hotelList[i - 1].checkOut);
-    expect(hotelForNight('2037-11-15')?.id).toBe('orientalTokyoBay');
-    expect(hotelForNight('2037-11-02')).toBeUndefined();
-    expect(hotelForNight('2037-11-18')).toBeUndefined();
+    expect(hotelForNight('2026-11-15')?.id).toBe('orientalTokyoBay');
+    expect(hotelForNight('2026-11-02')).toBeUndefined();
+    expect(hotelForNight('2026-11-18')).toBeUndefined();
   });
 });
 
@@ -166,7 +176,7 @@ describe('real route links', () => {
   it('walks on Shabbat and follows the Kyoto day order', () => {
     for (const segment of dayRoutes.flatMap((r) => r.segments))
       if (segment.shabbat) expect(segment.mode).toBe('walking');
-    const kyoto = routeFor('2037-11-09')!;
+    const kyoto = routeFor('2026-11-09')!;
     expect(kyoto.start.label).toBe('CANDEO Osaka Namba');
     expect(kyoto.segments.map((s) => s.eventId)).toEqual([
       'd9-03',
@@ -179,12 +189,16 @@ describe('real route links', () => {
   });
 
   it('keeps the 4.11 sample route unchanged', () => {
-    expect(routeFor('2037-11-04')!.segments.map((s) => s.eventId)).toEqual(
-      getDay('2037-11-04')!
+    expect(
+      routeFor('2026-11-04')!
+        .segments.map((s) => s.eventId)
+        .filter(Boolean), // the ride back to the hotel has no stop of its own
+    ).toEqual(
+      getDay('2026-11-04')!
         .events.map((e) => e.id)
         .filter((id) => !id.startsWith('luggage-')), // a front-desk reminder, not a leg
     );
-    expect(segmentForEvent({ id: 'shuttle-to-disney-16', date: '2037-11-16' })?.eventId).toBe(
+    expect(segmentForEvent({ id: 'shuttle-to-disney-16', date: '2026-11-16' })?.eventId).toBe(
       'd16-01',
     );
   });

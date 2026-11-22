@@ -1,13 +1,14 @@
-import { Footprints, Pencil, Ticket } from 'lucide-react';
+import { Check, Footprints, Pencil, Ticket } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IsraelTime } from '../../components/IsraelTime';
 import { Pill } from '../../components/Pill';
 import { RichText } from '../../components/RichText';
 import { eventTimeZone } from '../../data/trip';
 import { useContentProps } from '../../i18n';
-import { stopPrice, yenToShekels } from '../../lib/dailyBudget';
-import { formatShekelsRounded } from '../../lib/money';
+import { formatYenAsShekels, stopPrice } from '../../lib/dailyBudget';
 import type { StopState } from './progress';
+import { DoneTick } from './DoneTick';
 import { stopIcon } from './stopLook';
 import type { PlanStop } from './stops';
 
@@ -34,7 +35,7 @@ function StopPriceLine({ stopId, ilsPerJpy }: { stopId: string; ilsPerJpy: numbe
   return (
     <span className="plan-price muted">
       {t('daily.stopPrice', {
-        amount: formatShekelsRounded(yenToShekels(price.yen, ilsPerJpy) * 100),
+        amount: formatYenAsShekels(price.yen, ilsPerJpy),
       })}
       {' · '}
       {t(price.cash ? 'daily.stopCash' : 'daily.stopCard')}
@@ -44,7 +45,7 @@ function StopPriceLine({ stopId, ilsPerJpy }: { stopId: string; ilsPerJpy: numbe
 
 /**
  * One stop on the day's timeline, with its rally stamp on the path; tapping opens its sheet, ✏️
- * opens it for editing in place.
+ * opens it for editing. `children` go under the stop's card (our journal notes).
  */
 export function PlanRow({
   stop,
@@ -54,6 +55,7 @@ export function PlanRow({
   ilsPerJpy,
   stamped,
   onStamp,
+  children,
 }: {
   stop: PlanStop;
   state: StopState | null;
@@ -65,12 +67,19 @@ export function PlanRow({
   stamped: boolean;
   /** Before the trip: tapping the stamp walks the cat to this stop. */
   onStamp?: () => void;
+  children?: ReactNode;
 }) {
   const { t } = useTranslation();
   const content = useContentProps();
   const Icon = stopIcon(stop);
   const stampClass = `plan-stamp${stamped ? ' is-done' : ''}`;
-  const stampIcon = <Icon size={22} strokeWidth={1.8} aria-hidden="true" />;
+  // A reached stop keeps its icon (plane, train…) and gets the green ✓ on its corner.
+  const stampIcon = (
+    <>
+      <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+      {stamped && <DoneTick />}
+    </>
+  );
   return (
     <li className={`plan-row${state ? ` is-${state}` : ''}${onEdit ? ' is-editable' : ''}`}>
       {onStamp ? (
@@ -92,67 +101,77 @@ export function PlanRow({
           {stampIcon}
         </span>
       )}
-      <button type="button" className="plan-box" onClick={onOpen}>
-        <span className="spread">
-          <bdi className="plan-title" {...content}>
-            {stop.title}
-          </bdi>
-          <span className="row plan-marks">
-            {state === 'now' && <Pill tone="pink">{t('plan.now')}</Pill>}
-            {stop.pinned && (
-              <span
-                className="plan-pin"
-                title={t('plan.pinnedTitle')}
-                role="img"
-                aria-label={t('plan.pinnedTitle')}
-              >
-                📌
-              </span>
-            )}
-          </span>
-        </span>
-        <span className="plan-meta muted">
-          <StopTime stop={stop} />
-          {stop.note && (
-            <>
-              {' · '}
-              <span {...content}>
-                <RichText text={stop.note} />
-              </span>
-            </>
-          )}
-        </span>
-        {(stop.leave || stop.ticket) && (
-          <span className="plan-tags">
-            {stop.leave && (
-              <Pill tone="sun" icon={<Footprints size={13} aria-hidden="true" />}>
-                {t('plan.leaveAt')}
-                <span className="num">{stop.leave.leave}</span>
-                <IsraelTime date={stop.date} start={stop.leave.leave} />
-                {stop.leave.estimate && (
-                  <span className="plan-estimate">{t('leave.estimate')}</span>
+      <div className="plan-body">
+        <div className="plan-card">
+          <button type="button" className="plan-box" onClick={onOpen}>
+            <span className="spread">
+              <bdi className="plan-title" {...content}>
+                {stop.title}
+              </bdi>
+              <span className="row plan-marks">
+                {state === 'now' && <Pill tone="pink">{t('plan.now')}</Pill>}
+                {state === 'past' && (
+                  <Pill tone="gray" icon={<Check size={13} aria-hidden="true" />}>
+                    {t('plan.done')}
+                  </Pill>
                 )}
-              </Pill>
+                {stop.pinned && (
+                  <span
+                    className="plan-pin"
+                    title={t('plan.pinnedTitle')}
+                    role="img"
+                    aria-label={t('plan.pinnedTitle')}
+                  >
+                    📌
+                  </span>
+                )}
+              </span>
+            </span>
+            <span className="plan-meta muted">
+              <StopTime stop={stop} />
+              {stop.note && (
+                <>
+                  {' · '}
+                  <span {...content}>
+                    <RichText text={stop.note} />
+                  </span>
+                </>
+              )}
+            </span>
+            {(stop.leave || stop.ticket) && (
+              <span className="plan-tags">
+                {stop.leave && (
+                  <Pill tone="sun" icon={<Footprints size={13} aria-hidden="true" />}>
+                    {t('plan.leaveAt')}
+                    <span className="num">{stop.leave.leave}</span>
+                    <IsraelTime date={stop.date} start={stop.leave.leave} />
+                    {stop.leave.estimate && (
+                      <span className="plan-estimate">{t('leave.estimate')}</span>
+                    )}
+                  </Pill>
+                )}
+                {stop.ticket && (
+                  <Pill tone="lav" icon={<Ticket size={13} aria-hidden="true" />}>
+                    {t('plan.ticket')}
+                  </Pill>
+                )}
+              </span>
             )}
-            {stop.ticket && (
-              <Pill tone="lav" icon={<Ticket size={13} aria-hidden="true" />}>
-                {t('plan.ticket')}
-              </Pill>
-            )}
-          </span>
-        )}
-        <StopPriceLine stopId={stop.id} ilsPerJpy={ilsPerJpy} />
-      </button>
-      {onEdit && (
-        <button
-          type="button"
-          className="plan-edit"
-          onClick={onEdit}
-          aria-label={t('live.editStop', { title: stop.title })}
-        >
-          <Pencil size={15} aria-hidden="true" />
-        </button>
-      )}
+            <StopPriceLine stopId={stop.id} ilsPerJpy={ilsPerJpy} />
+          </button>
+          {onEdit && (
+            <button
+              type="button"
+              className="plan-edit"
+              onClick={onEdit}
+              aria-label={t('live.editStop', { title: stop.title })}
+            >
+              <Pencil size={15} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+        {children}
+      </div>
     </li>
   );
 }

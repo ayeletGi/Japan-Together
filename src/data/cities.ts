@@ -12,3 +12,13 @@ export const cityTone: Record<CityId, Tone> = {
   disney: 'sky',
   flight: 'gray',
 };
+
+/** i18n keys for the city names, on the calendar ribbons and the route; flights have their own. */
+export const cityNameKey = {
+  tokyo: 'places.tokyo',
+  kobe: 'places.kobe',
+  osaka: 'places.osaka',
+  kyoto: 'places.kyoto',
+  disney: 'places.disney',
+  flight: 'places.flight',
+} as const satisfies Record<CityId, string>;

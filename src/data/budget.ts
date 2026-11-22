@@ -5,13 +5,17 @@
  * from the booking receipts instead. Receipts and booking references stay private.
  */
 
-import { COST_CATEGORIES, NEW_EXPENSE_FIELDS } from '../../shared/liveSchema';
+import { COST_CATEGORIES, NEW_EXPENSE_FIELDS, TRAVELLERS } from '../../shared/liveSchema';
 import { liveChanges, onLiveChange, type ExpenseChange } from './live';
+import { hotels, nights, type HotelId } from './hotels';
+import { TRIP } from './trip';
+import { formatDayRange } from '../lib/dates';
+import { trainToTokyo } from './journeys';
 
 export type Currency = 'ILS' | 'JPY' | 'USD';
 /** Who the cost is for: shared half-half, one traveller, or not yet decided. */
-export type Owner = 'both' | 'dana' | 'noa' | 'unassigned';
-export type Traveller = 'dana' | 'noa';
+export type Owner = 'both' | 'ayelet' | 'flora' | 'unassigned';
+export type Traveller = (typeof TRAVELLERS)[number];
 /** `onSite`: booked, paid on the day in Japan. */
 export type PaidState = 'paid' | 'reserved' | 'onSite';
 export type CostCategory = (typeof COST_CATEGORIES)[number];
@@ -50,7 +54,9 @@ export interface Expense {
    */
   shekels?: number | null;
   /** Exact parts, in the cost's own currency, instead of half-half. */
-  parts?: { dana: number; noa: number } | null;
+  parts?: { ayelet: number; flora: number } | null;
+  /** Drive file ids of the receipt photos, in the shared receipts folder (see `src/lib/drive.ts`). */
+  receipts?: string[];
   /** When it was added in the app (ms), and with whose code. */
   at?: number;
   addedBy?: Who;
@@ -75,87 +81,101 @@ export interface Payment {
  * Reference yen → shekel rate checked on 12.10.2026 (original plan), used only for rows paid in yen. Real card
  * charges can differ because of the charge date and fees.
  */
-export const JPY_RATE = { ilsPerJpy: 0.0193621, checkedOn: '2037-10-12' } as const;
+export const JPY_RATE = { ilsPerJpy: 0.0193621, checkedOn: '2026-10-12' } as const;
+
+/** How many nights, in words, for the hotel rows. */
+const NIGHTS_HE: Record<number, string> = {
+  1: 'לילה אחד',
+  2: 'שני לילות',
+  3: 'שלושה לילות',
+  4: 'ארבעה לילות',
+  5: 'חמישה לילות',
+};
+
+/** A hotel row's dates and title, from the hotel's own check-in and check-out. */
+function hotelStay(id: HotelId): Pick<Expense, 'dateLabel' | 'title'> {
+  const hotel = hotels[id];
+  const count = nights(hotel);
+  return {
+    dateLabel: formatDayRange(hotel.checkIn, hotel.checkOut),
+    title: `${hotel.shortName} · ${NIGHTS_HE[count] ?? `${count} לילות`}`,
+  };
+}
 
 /** The costs from the Drive sheet and the receipts, before any change made in the app. */
 export const plannedExpenses: Expense[] = [
   {
     id: 'flight',
-    dateLabel: '2 + 18.11',
+    dateLabel: formatDayRange(TRIP.start, TRIP.end, ' + '),
     title: 'EL AL LY91 / LY92 · שני כרטיסים',
     category: 'flight',
     currency: 'ILS',
-    amount: 12000,
-    discount: 115,
+    amount: 13738.03,
+    discount: 105.66,
     owner: 'both',
     state: 'paid',
-    paidBy: 'noa',
+    paidBy: 'flora',
     settled: true,
-    note: 'סכום לדוגמה.',
+    note: 'נתוני דמו: הסכום בדוי.',
   },
   {
     id: 'shinagawa',
-    dateLabel: '3–5.11',
-    title: 'Shinagawa Prince Hotel · שני לילות',
+    ...hotelStay('shinagawa'),
     category: 'hotel',
     currency: 'ILS',
-    amount: 1200,
-    discount: 54.06,
+    amount: 941.66,
+    discount: 42.86,
     owner: 'both',
     state: 'paid',
-    paidBy: 'noa',
+    paidBy: 'flora',
     settled: true,
   },
   {
     id: 'kobe_hotel',
-    dateLabel: '5–8.11',
-    title: 'CANDEO Kobe Tor Road · שלושה לילות',
+    ...hotelStay('kobe'),
     category: 'hotel',
     currency: 'ILS',
-    amount: 1700,
-    discount: 54.07,
+    amount: 1586.58,
+    discount: 50.89,
     owner: 'both',
     state: 'paid',
-    paidBy: 'noa',
+    paidBy: 'flora',
     settled: true,
   },
   {
     id: 'osaka_hotel',
-    dateLabel: '8–11.11',
-    title: 'CANDEO Osaka Namba · שלושה לילות',
+    ...hotelStay('osakaNamba'),
     category: 'hotel',
     currency: 'ILS',
-    amount: 1800,
-    discount: 54.06,
+    amount: 1831.07,
+    discount: 55.9,
     owner: 'both',
     state: 'paid',
-    paidBy: 'noa',
+    paidBy: 'flora',
     settled: true,
   },
   {
     id: 'omori_hotel',
-    dateLabel: '11–15.11',
-    title: 'MYSTAYS PREMIER Omori · ארבעה לילות',
+    ...hotelStay('omori'),
     category: 'hotel',
     currency: 'ILS',
-    amount: 2600,
-    discount: 53.29,
+    amount: 2845.62,
+    discount: 57.55,
     owner: 'both',
     state: 'paid',
-    paidBy: 'noa',
+    paidBy: 'flora',
     settled: true,
   },
   {
     id: 'oriental_hotel',
-    dateLabel: '15–18.11',
-    title: 'Oriental Hotel Tokyo Bay · שלושה לילות',
+    ...hotelStay('orientalTokyoBay'),
     category: 'hotel',
     currency: 'ILS',
-    amount: 2100,
-    discount: 53.27,
+    amount: 1722.98,
+    discount: 43,
     owner: 'both',
     state: 'paid',
-    paidBy: 'noa',
+    paidBy: 'flora',
     settled: true,
   },
   {
@@ -163,11 +183,11 @@ export const plannedExpenses: Expense[] = [
     title: 'מפת המלצות אוכל צמחוני / טבעוני',
     category: 'guide',
     currency: 'ILS',
-    amount: 98,
-    discount: 42,
+    amount: 81.1,
+    discount: 34.76,
     owner: 'both',
     state: 'paid',
-    paidBy: 'dana',
+    paidBy: 'ayelet',
     settled: true,
   },
   {
@@ -176,21 +196,21 @@ export const plannedExpenses: Expense[] = [
     title: 'teamLab Planets · שני כרטיסים',
     category: 'attraction',
     currency: 'ILS',
-    amount: 215.34,
-    original: { amount: 11200, currency: 'JPY' },
-    discount: 6.24,
+    amount: 175.11,
+    original: { amount: 9110, currency: 'JPY' },
+    discount: 5.07,
     owner: 'both',
     state: 'paid',
-    paidBy: 'dana',
+    paidBy: 'ayelet',
     settled: false,
   },
   {
     id: 'shinkansen_out',
     dateLabel: '5.11',
-    title: 'Shinkansen לקובה · NOZOMI 53 לשתיכן',
+    title: 'Shinkansen לקובה · NOZOMI 53 · שני כרטיסים',
     category: 'train',
     currency: 'JPY',
-    amount: 30580,
+    amount: 25540,
     owner: 'both',
     state: 'reserved',
   },
@@ -200,10 +220,10 @@ export const plannedExpenses: Expense[] = [
     title: 'שבת בבית חב״ד קובה · שתי מבוגרות',
     category: 'food',
     currency: 'ILS',
-    amount: 529.72,
+    amount: 544.98,
     owner: 'both',
     state: 'paid',
-    paidBy: 'noa',
+    paidBy: 'flora',
     settled: true,
   },
   {
@@ -212,20 +232,20 @@ export const plannedExpenses: Expense[] = [
     title: 'UZU Kyoto · שתי ארוחות',
     category: 'food',
     currency: 'JPY',
-    amount: 17600,
+    amount: 19160,
     owner: 'both',
     state: 'paid',
-    paidBy: 'dana',
+    paidBy: 'ayelet',
     settled: false,
     note: 'שולם מראש ב־TableCheck. לא מופיע בגיליון ב־Drive.',
   },
   {
     id: 'kimono',
     dateLabel: '9.11',
-    title: 'KIMONO RENTAL MOMO · גיון, לשתיכן',
+    title: 'KIMONO RENTAL MOMO · גיון · השכרת קימונו',
     category: 'attraction',
     currency: 'ILS',
-    amount: 870,
+    amount: 917.33,
     owner: 'both',
     state: 'onSite',
     estimate: true,
@@ -234,50 +254,39 @@ export const plannedExpenses: Expense[] = [
   {
     id: 'usj',
     dateLabel: '10.11',
-    title: 'USJ · Studio Pass + Express Pass לשתיכן',
+    title: 'USJ · Studio Pass + Express Pass · שני כרטיסים',
     category: 'attraction',
     currency: 'ILS',
-    amount: 1563.98,
-    original: { amount: 60600, currency: 'JPY' },
-    discount: 45.36,
+    amount: 1445.74,
+    original: { amount: 56020, currency: 'JPY' },
+    discount: 41.93,
     owner: 'both',
     state: 'paid',
-    paidBy: 'dana',
+    paidBy: 'ayelet',
     settled: false,
-    note: '2 × ¥9,400 כניסה + 2 × ¥20,900 Express 5.',
+    note: 'נתוני דמו: הסכום בדוי.',
   },
   {
     id: 'shinkansen_back',
     dateLabel: '11.11',
-    title: 'Shinkansen חזור · NOZOMI 46 לשתיכן',
+    title: `Shinkansen חזור · ${trainToTokyo.number} · שני כרטיסים`,
     category: 'train',
     currency: 'JPY',
-    amount: 29040,
+    amount: 24570,
     owner: 'both',
     state: 'reserved',
   },
   {
-    id: 'headspa',
-    dateLabel: '12.11',
-    title: 'Shibuya ANNEX Head Spa · לדנה בלבד',
-    category: 'treatment',
-    currency: 'JPY',
-    amount: 19250,
-    owner: 'dana',
-    state: 'onSite',
-    note: 'תשלום בכרטיס בלבד, במקום.',
-  },
-  {
     id: 'tokyo_chabad',
     dateLabel: '13–14.11',
-    title: 'סעודות שבת בחב״ד טוקיו · שתיכן',
+    title: 'סעודות שבת בחב״ד טוקיו · שתי מבוגרות',
     category: 'food',
     currency: 'ILS',
-    amount: 523.41,
-    original: { amount: 170.5, currency: 'USD' },
+    amount: 462.49,
+    original: { amount: 150.65, currency: 'USD' },
     owner: 'both',
     state: 'paid',
-    paidBy: 'noa',
+    paidBy: 'flora',
     settled: true,
   },
   {
@@ -286,7 +295,7 @@ export const plannedExpenses: Expense[] = [
     title: 'Tokyo Disneyland · שני כרטיסים',
     category: 'attraction',
     currency: 'JPY',
-    amount: 21800,
+    amount: 24470,
     owner: 'both',
     state: 'paid',
   },
@@ -296,31 +305,46 @@ export const plannedExpenses: Expense[] = [
     title: 'Tokyo DisneySea · שני כרטיסים',
     category: 'attraction',
     currency: 'JPY',
-    amount: 21800,
+    amount: 20280,
     owner: 'both',
     state: 'paid',
   },
+  {
+    id: 'limousine_narita',
+    dateLabel: '18.11',
+    title: 'Airport Limousine · Shin-Urayasu → נריטה T1 · בוטל, נשארו דמי ביטול',
+    category: 'train',
+    currency: 'JPY',
+    amount: 5610,
+    owner: 'both',
+    state: 'paid',
+    note: 'נתוני דמו: הסכום בדוי.',
+  },
 ];
+
+const PLANNED_IDS = new Set(plannedExpenses.map((expense) => expense.id));
+/** Whether a cost is from the sheet (edited or not), not one added during the trip. */
+export const isPlanned = (id: string) => PLANNED_IDS.has(id);
 
 /** The planned costs with the changes from the live database: new costs from the trip, and edits. */
 export const expenses: Expense[] = [];
-/** Settle-ups between us, newest first. */
+/** Settle-ups between us. */
 export const payments: Payment[] = [];
 
 function rebuild() {
   const changes = liveChanges().expenses;
   const merged = plannedExpenses.map((expense) => ({ ...expense, ...changes[expense.id] }));
   for (const [id, change] of Object.entries(changes)) {
-    if (plannedExpenses.some((expense) => expense.id === id)) continue;
+    if (isPlanned(id)) continue;
     // A new cost needs every field the totals use; an incomplete one is left out, not counted as 0.
     if (NEW_EXPENSE_FIELDS.every((field) => field in change))
       merged.push({ ...change, id } as Expense);
   }
   const kept = merged.filter((expense) => !(expense as ExpenseChange).removed);
   expenses.splice(0, expenses.length, ...kept);
-  const paid = Object.entries(liveChanges().payments)
-    .map(([id, change]) => ({ ...change, id }) as Payment)
-    .sort((a, b) => b.at - a.at);
+  const paid = Object.entries(liveChanges().payments).map(
+    ([id, change]) => ({ ...change, id }) as Payment,
+  );
   payments.splice(0, payments.length, ...paid);
 }
 rebuild();

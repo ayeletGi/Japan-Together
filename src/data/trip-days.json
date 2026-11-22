@@ -1,7 +1,7 @@
 {
   "days": [
     {
-      "date": "2037-11-02",
+      "date": "2026-11-02",
       "city": "טיסה",
       "title": "מתחילות את ההרפתקה",
       "subtitle": "ישראל → טוקיו",
@@ -22,14 +22,14 @@
           "source": "ticket",
           "special": "flight_out",
           "priority": true,
-          "date": "2037-11-02",
+          "date": "2026-11-02",
           "timeGcal": "20261102T170000Z",
           "endGcal": "20261103T042500Z"
         }
       ]
     },
     {
-      "date": "2037-11-03",
+      "date": "2026-11-03",
       "city": "טוקיו",
       "title": "נחיתה והתאקלמות",
       "subtitle": "Tokyo / Shinagawa",
@@ -50,7 +50,7 @@
           "source": "ticket",
           "special": "flight_arr",
           "priority": true,
-          "date": "2037-11-03",
+          "date": "2026-11-03",
           "timeGcal": null,
           "endGcal": null,
           "calendarDisabled": true
@@ -68,7 +68,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-03",
+          "date": "2026-11-03",
           "hotelSchedule": {
             "checkin": "15:00",
             "checkout": "11:00",
@@ -89,7 +89,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-03"
+          "date": "2026-11-03"
         },
         {
           "id": "d3-05",
@@ -104,7 +104,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-03"
+          "date": "2026-11-03"
         },
         {
           "id": "d3-02",
@@ -119,12 +119,12 @@
           "source": "plan",
           "special": null,
           "priority": true,
-          "date": "2037-11-03"
+          "date": "2026-11-03"
         }
       ]
     },
     {
-      "date": "2037-11-04",
+      "date": "2026-11-04",
       "city": "טוקיו",
       "title": "teamLab + קניות בגינזה",
       "subtitle": "teamLab Planets + קניות",
@@ -145,7 +145,7 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-04"
+          "date": "2026-11-04"
         },
         {
           "id": "d4-02",
@@ -160,7 +160,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-04"
+          "date": "2026-11-04"
         },
         {
           "id": "d4-03",
@@ -175,14 +175,14 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-04"
+          "date": "2026-11-04"
         },
         {
           "id": "shop-itoya-ginza",
           "title": "⭐ המלצה שלי: Ginza Itoya — מחברות, נייר וציוד ציור",
           "time": "16:15",
           "end": "17:00",
-          "date": "2037-11-04",
+          "date": "2026-11-04",
           "city": "טוקיו",
           "status": "planned",
           "kind": "activity",
@@ -205,14 +205,14 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-04"
+          "date": "2026-11-04"
         },
         {
-          "id": "gym-2037-11-04",
+          "id": "gym-2026-11-04",
           "title": "אימון 1/2 לשבוע ראשון — חדר הכושר במלון",
           "time": "21:00",
           "end": "22:00",
-          "date": "2037-11-04",
+          "date": "2026-11-04",
           "city": "טוקיו",
           "status": "planned",
           "kind": "activity",
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "date": "2037-11-05",
+      "date": "2026-11-05",
       "city": "טוקיו → קובה",
       "title": "Nakano Broadway + מעבר המלון לקובה",
       "subtitle": "Tokyo → Kobe",
@@ -246,14 +246,14 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-05"
+          "date": "2026-11-05"
         },
         {
           "id": "bags-shinagawa",
           "title": "איסוף מזוודות מהמלון ויציאה לתחנת Shinagawa",
           "time": "15:25",
           "end": "16:35",
-          "date": "2037-11-05",
+          "date": "2026-11-05",
           "city": "טוקיו → קובה",
           "status": "planned",
           "kind": "transport",
@@ -276,7 +276,7 @@
           "source": "ticket",
           "special": "shinkansen_out",
           "priority": true,
-          "date": "2037-11-05"
+          "date": "2026-11-05"
         },
         {
           "id": "d5-04",
@@ -291,7 +291,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-05",
+          "date": "2026-11-05",
           "hotelSchedule": {
             "checkin": "15:00",
             "checkout": "11:00",
@@ -312,7 +312,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-05",
+          "date": "2026-11-05",
           "hotelSchedule": {
             "checkin": "15:00",
             "checkout": "11:00",
@@ -323,7 +323,7 @@
       ]
     },
     {
-      "date": "2037-11-06",
+      "date": "2026-11-06",
       "city": "קובה",
       "title": "טבע, העיר והכנות לשבת",
       "subtitle": "Kobe / Nunobiki",
@@ -344,7 +344,7 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-06"
+          "date": "2026-11-06"
         },
         {
           "id": "d6-02",
@@ -359,7 +359,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-06"
+          "date": "2026-11-06"
         },
         {
           "id": "d6-03",
@@ -374,7 +374,7 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-06"
+          "date": "2026-11-06"
         },
         {
           "id": "d6-04",
@@ -389,12 +389,12 @@
           "source": "plan",
           "special": null,
           "priority": true,
-          "date": "2037-11-06"
+          "date": "2026-11-06"
         }
       ]
     },
     {
-      "date": "2037-11-07",
+      "date": "2026-11-07",
       "city": "קובה",
       "title": "שבת בקובה",
       "subtitle": "Kobe / Chabad",
@@ -415,14 +415,14 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-07"
+          "date": "2026-11-07"
         },
         {
           "id": "gym-kobe-motzash",
           "title": "🏋️ אימון בעדיפות מוצ״ש — Gold’s Gym Kobe Motomachi",
           "time": "19:30",
           "end": "20:45",
-          "date": "2037-11-07",
+          "date": "2026-11-07",
           "city": "קובה",
           "status": "planned",
           "kind": "activity",
@@ -445,12 +445,12 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-07"
+          "date": "2026-11-07"
         }
       ]
     },
     {
-      "date": "2037-11-08",
+      "date": "2026-11-08",
       "city": "קובה → אוסקה",
       "title": "מקובה לאוסקה · דוטונבורי ושינסאיבאשי",
       "subtitle": "Kobe → Osaka",
@@ -471,7 +471,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-08"
+          "date": "2026-11-08"
         },
         {
           "id": "d8-04",
@@ -486,7 +486,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-08",
+          "date": "2026-11-08",
           "hotelSchedule": {
             "checkin": "15:00",
             "checkout": "11:00",
@@ -507,14 +507,14 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-08"
+          "date": "2026-11-08"
         },
         {
           "id": "osaka-shinsaibashi-shopping",
           "title": "⭐ המלצה שלי: Shinsaibashi-suji · UNIQLO ו־Daimaru",
           "time": "17:15",
           "end": "18:00",
-          "date": "2037-11-08",
+          "date": "2026-11-08",
           "city": "קובה → אוסקה",
           "status": "planned",
           "kind": "activity",
@@ -537,7 +537,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-08"
+          "date": "2026-11-08"
         },
         {
           "id": "d8-01",
@@ -552,7 +552,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-08",
+          "date": "2026-11-08",
           "hotelSchedule": {
             "checkin": "15:00",
             "checkout": "11:00",
@@ -573,12 +573,12 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-08"
+          "date": "2026-11-08"
         }
       ]
     },
     {
-      "date": "2037-11-09",
+      "date": "2026-11-09",
       "city": "אוסקה → קיוטו",
       "title": "קימונו בגיון ו־UZU Kyoto",
       "subtitle": "Kyoto / Gion",
@@ -599,7 +599,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-09"
+          "date": "2026-11-09"
         },
         {
           "id": "d9-02",
@@ -614,7 +614,7 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-09"
+          "date": "2026-11-09"
         },
         {
           "id": "d9-03",
@@ -629,14 +629,14 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-09"
+          "date": "2026-11-09"
         },
         {
           "id": "gion-walk",
           "title": "סיבוב בגיון עם הקימונו — Hanamikoji וסמטאות מסורתיות",
           "time": "12:15",
           "end": "13:00",
-          "date": "2037-11-09",
+          "date": "2026-11-09",
           "city": "קיוטו",
           "status": "planned",
           "kind": "activity",
@@ -659,7 +659,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-09"
+          "date": "2026-11-09"
         },
         {
           "id": "d9-05",
@@ -674,7 +674,7 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-09"
+          "date": "2026-11-09"
         },
         {
           "id": "d9-06",
@@ -689,12 +689,12 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-09"
+          "date": "2026-11-09"
         }
       ]
     },
     {
-      "date": "2037-11-10",
+      "date": "2026-11-10",
       "city": "אוסקה",
       "title": "Universal Studios Japan",
       "subtitle": "USJ / Osaka",
@@ -715,7 +715,7 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-10"
+          "date": "2026-11-10"
         },
         {
           "id": "d10-05",
@@ -730,7 +730,7 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-10"
+          "date": "2026-11-10"
         },
         {
           "id": "d10-06",
@@ -745,7 +745,7 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-10"
+          "date": "2026-11-10"
         },
         {
           "id": "d10-07",
@@ -760,7 +760,7 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-10"
+          "date": "2026-11-10"
         },
         {
           "id": "d10-08",
@@ -775,7 +775,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-10"
+          "date": "2026-11-10"
         },
         {
           "id": "d10-01",
@@ -790,7 +790,7 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-10"
+          "date": "2026-11-10"
         },
         {
           "id": "d10-02",
@@ -805,7 +805,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-10"
+          "date": "2026-11-10"
         },
         {
           "id": "d10-03",
@@ -820,12 +820,12 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-10"
+          "date": "2026-11-10"
         }
       ]
     },
     {
-      "date": "2037-11-11",
+      "date": "2026-11-11",
       "city": "אוסקה → טוקיו",
       "title": "אוסקה — קניות אחרונות → רכבת לטוקיו",
       "subtitle": "Osaka → Tokyo",
@@ -846,7 +846,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-11"
+          "date": "2026-11-11"
         },
         {
           "id": "d11-03",
@@ -861,14 +861,14 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-11"
+          "date": "2026-11-11"
         },
         {
           "id": "tools-osaka-option",
           "title": "⭐ המלצה שלי: Tools Osaka Umeda — COPIC (אופציה)",
           "time": "15:45",
           "end": "16:15",
-          "date": "2037-11-11",
+          "date": "2026-11-11",
           "city": "אוסקה → טוקיו",
           "status": "planned",
           "kind": "activity",
@@ -883,7 +883,7 @@
           "title": "לצאת לקראת תחנת Shin-Osaka — מרווח ביטחון",
           "time": "17:00",
           "end": "18:00",
-          "date": "2037-11-11",
+          "date": "2026-11-11",
           "city": "אוסקה",
           "status": "planned",
           "kind": "transport",
@@ -906,7 +906,7 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-11"
+          "date": "2026-11-11"
         },
         {
           "id": "d11-05",
@@ -921,7 +921,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-11",
+          "date": "2026-11-11",
           "hotelSchedule": {
             "checkin": "15:00",
             "checkout": "11:00",
@@ -942,7 +942,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-11",
+          "date": "2026-11-11",
           "hotelSchedule": {
             "checkin": "15:00",
             "checkout": "11:00",
@@ -953,20 +953,20 @@
       ]
     },
     {
-      "date": "2037-11-12",
+      "date": "2026-11-12",
       "city": "טוקיו",
       "title": "שיבויה · הראג׳וקו · אומוטסנדו + ספא",
       "subtitle": "Shibuya / Harajuku",
-      "route": "MYSTAYS Omori → שיבויה (SHIBUYA109 לאופנה צעירה, PARCO לפופ־קאלצ׳ר ומותגי יפן) → Omotesando/Harajuku ו־Takeshita Street (Kiddy Land) → אוכל טבעוני → Head Spa Shibuya ANNEX ב־19:00 לדנה בלבד → חזרה למלון. אפשר להתמקד בחצי מהחנויות ולא להספיק הכול.",
+      "route": "MYSTAYS Omori → שיבויה (SHIBUYA109 לאופנה צעירה, PARCO לפופ־קאלצ׳ר ומותגי יפן) → Omotesando/Harajuku ו־Takeshita Street (Kiddy Land) → אוכל טבעוני → Head Spa Shibuya ANNEX ב־19:00 לאיילת בלבד → חזרה למלון. אפשר להתמקד בחצי מהחנויות ולא להספיק הכול.",
       "headline": "",
       "tags": ["🛍️ שיבויה", "👗 הראג׳וקו / אומוטסנדו", "💆 ספא 19:00"],
       "events": [
         {
-          "id": "gym-2037-11-12",
+          "id": "gym-2026-11-12",
           "title": "אימון 1/2 לשבוע שני — Gold’s Gym Omori",
           "time": "07:30",
           "end": "08:45",
-          "date": "2037-11-12",
+          "date": "2026-11-12",
           "city": "טוקיו",
           "status": "planned",
           "kind": "activity",
@@ -989,14 +989,14 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-12"
+          "date": "2026-11-12"
         },
         {
           "id": "shibuya-109",
           "title": "⭐ המלצה שלי: SHIBUYA109 — אופנת רחוב צעירה",
           "time": "11:15",
           "end": "11:50",
-          "date": "2037-11-12",
+          "date": "2026-11-12",
           "city": "טוקיו",
           "status": "planned",
           "kind": "activity",
@@ -1019,14 +1019,14 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-12"
+          "date": "2026-11-12"
         },
         {
           "id": "harajuku-shopping",
           "title": "רובע Harajuku + Omotesando — Takeshita ו־Kiddy Land",
           "time": "14:15",
           "end": "15:45",
-          "date": "2037-11-12",
+          "date": "2026-11-12",
           "city": "טוקיו",
           "status": "planned",
           "kind": "activity",
@@ -1041,7 +1041,7 @@
           "title": "⭐ המלצה שלי: Shibuya PARCO — אופנה יפנית + מנגה",
           "time": "16:00",
           "end": "16:40",
-          "date": "2037-11-12",
+          "date": "2026-11-12",
           "city": "טוקיו",
           "status": "planned",
           "kind": "activity",
@@ -1064,7 +1064,7 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-12"
+          "date": "2026-11-12"
         },
         {
           "id": "d12-04",
@@ -1079,12 +1079,12 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-12"
+          "date": "2026-11-12"
         }
       ]
     },
     {
-      "date": "2037-11-13",
+      "date": "2026-11-13",
       "city": "טוקיו",
       "title": "Shinjuku Gyoen + ציוד מנגה + Nakano + שבת",
       "subtitle": "Shinjuku / Nakano",
@@ -1105,7 +1105,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-13"
+          "date": "2026-11-13"
         },
         {
           "id": "d13-02",
@@ -1120,14 +1120,14 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-13"
+          "date": "2026-11-13"
         },
         {
           "id": "sekaido-shinjuku",
           "title": "⭐ המלצה שלי: Sekaido Shinjuku — ציוד ציור ומנגה",
           "time": "11:40",
           "end": "12:15",
-          "date": "2037-11-13",
+          "date": "2026-11-13",
           "city": "טוקיו",
           "status": "planned",
           "kind": "activity",
@@ -1150,7 +1150,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-13"
+          "date": "2026-11-13"
         },
         {
           "id": "d13-04",
@@ -1165,7 +1165,7 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-13"
+          "date": "2026-11-13"
         },
         {
           "id": "d13-05",
@@ -1180,12 +1180,12 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-13"
+          "date": "2026-11-13"
         }
       ]
     },
     {
-      "date": "2037-11-14",
+      "date": "2026-11-14",
       "city": "טוקיו",
       "title": "שבת בטוקיו",
       "subtitle": "Tokyo / Omori",
@@ -1194,16 +1194,16 @@
       "tags": ["🕯️ שבת", "🏋️ מוצ״ש בעדיפות"],
       "events": [
         {
-          "id": "gym-2037-11-14",
+          "id": "gym-2026-11-14",
           "title": "🏋️ אימון 2/2 לשבוע השני — מוצ״ש Gold’s Gym Omori",
           "time": "19:30",
           "end": "20:45",
-          "date": "2037-11-14",
+          "date": "2026-11-14",
           "city": "טוקיו",
           "status": "planned",
           "kind": "activity",
           "place": "Golds Gym South Tokyo ANNEX Omori",
-          "note": "עדיפות לאחר צאת שבת והבדלה; לפי האתר הסניף פתוח בשבת עד 23:30. מחיר כניסה חד־פעמית משוער לדנה בלבד, לפי השער המפורט בארנק. לא הוזמן.",
+          "note": "עדיפות לאחר צאת שבת והבדלה; לפי האתר הסניף פתוח בשבת עד 23:30. מחיר כניסה חד־פעמית משוער לאיילת בלבד, לפי השער המפורט בארנק. לא הוזמן.",
           "source": "gym-research",
           "special": null,
           "priority": false
@@ -1221,7 +1221,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-14"
+          "date": "2026-11-14"
         },
         {
           "id": "d14-02",
@@ -1236,12 +1236,12 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-14"
+          "date": "2026-11-14"
         }
       ]
     },
     {
-      "date": "2037-11-15",
+      "date": "2026-11-15",
       "city": "טוקיו → מפרץ טוקיו",
       "title": "שווקי שיבויה · Ebisu → מעבר למלון דיסני",
       "subtitle": "Shibuya → Shin-Urayasu",
@@ -1262,7 +1262,7 @@
           "source": "plan",
           "special": null,
           "priority": false,
-          "date": "2037-11-15"
+          "date": "2026-11-15"
         },
         {
           "id": "d15-03",
@@ -1277,14 +1277,14 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-15"
+          "date": "2026-11-15"
         },
         {
           "id": "shibuya-markets",
           "title": "⭐ המלצה שלי: סיבוב חנויות / שווקים באזור שיבויה",
           "time": "14:00",
           "end": "15:00",
-          "date": "2037-11-15",
+          "date": "2026-11-15",
           "city": "טוקיו → מפרץ טוקיו",
           "status": "planned",
           "kind": "activity",
@@ -1299,7 +1299,7 @@
           "title": "לאסוף מזוודות ממלון MYSTAYS Omori",
           "time": "15:30",
           "end": "16:20",
-          "date": "2037-11-15",
+          "date": "2026-11-15",
           "city": "טוקיו → מפרץ טוקיו",
           "status": "planned",
           "kind": "hotel",
@@ -1314,7 +1314,7 @@
           "title": "🧳 מעבר מלון: Omori → Shin-Urayasu / Oriental Hotel",
           "time": "16:30",
           "end": "18:25",
-          "date": "2037-11-15",
+          "date": "2026-11-15",
           "city": "טוקיו → מפרץ טוקיו",
           "status": "planned",
           "kind": "transport",
@@ -1337,7 +1337,7 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-15"
+          "date": "2026-11-15"
         },
         {
           "id": "d15-05",
@@ -1352,7 +1352,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-15",
+          "date": "2026-11-15",
           "hotelSchedule": {
             "checkin": "15:00",
             "checkout": "12:00",
@@ -1373,7 +1373,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-15",
+          "date": "2026-11-15",
           "hotelSchedule": {
             "checkin": "15:00",
             "checkout": "11:00",
@@ -1384,7 +1384,7 @@
       ]
     },
     {
-      "date": "2037-11-16",
+      "date": "2026-11-16",
       "city": "טוקיו / דיסני",
       "title": "Tokyo Disneyland + שאטל מהמלון וחזרה",
       "subtitle": "Tokyo Disneyland",
@@ -1397,7 +1397,7 @@
           "title": "🚌 שאטל מלון → Disneyland — לבדוק יציאה בבוקר",
           "time": "07:15",
           "end": "08:00",
-          "date": "2037-11-16",
+          "date": "2026-11-16",
           "city": "טוקיו / דיסני",
           "status": "planned",
           "kind": "transport",
@@ -1420,7 +1420,7 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-16"
+          "date": "2026-11-16"
         },
         {
           "id": "d16-02",
@@ -1435,14 +1435,14 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-16"
+          "date": "2026-11-16"
         },
         {
           "id": "shuttle-back-16",
           "title": "🚌 חזרה מהפארק אל Oriental Hotel Tokyo Bay",
           "time": null,
           "end": null,
-          "date": "2037-11-16",
+          "date": "2026-11-16",
           "city": "טוקיו / דיסני",
           "status": "planned",
           "kind": "transport",
@@ -1455,7 +1455,7 @@
       ]
     },
     {
-      "date": "2037-11-17",
+      "date": "2026-11-17",
       "city": "טוקיו / דיסני",
       "title": "Tokyo DisneySea + שאטל מהמלון וחזרה",
       "subtitle": "Tokyo DisneySea",
@@ -1468,7 +1468,7 @@
           "title": "🚌 שאטל מלון → DisneySea — לבדוק יציאה בבוקר",
           "time": "07:15",
           "end": "08:00",
-          "date": "2037-11-17",
+          "date": "2026-11-17",
           "city": "טוקיו / דיסני",
           "status": "planned",
           "kind": "transport",
@@ -1491,7 +1491,7 @@
           "source": "ticket",
           "special": null,
           "priority": true,
-          "date": "2037-11-17"
+          "date": "2026-11-17"
         },
         {
           "id": "d17-02",
@@ -1506,14 +1506,14 @@
           "source": "mealplan",
           "special": null,
           "priority": false,
-          "date": "2037-11-17"
+          "date": "2026-11-17"
         },
         {
           "id": "shuttle-back-17",
           "title": "🚌 חזרה מהפארק אל Oriental Hotel Tokyo Bay",
           "time": null,
           "end": null,
-          "date": "2037-11-17",
+          "date": "2026-11-17",
           "city": "טוקיו / דיסני",
           "status": "planned",
           "kind": "transport",
@@ -1526,7 +1526,7 @@
       ]
     },
     {
-      "date": "2037-11-18",
+      "date": "2026-11-18",
       "city": "טוקיו → ישראל",
       "title": "יום חזרה הביתה",
       "subtitle": "Narita Airport → Tel Aviv",
@@ -1547,7 +1547,7 @@
           "source": "ticket",
           "special": "flight_return",
           "priority": true,
-          "date": "2037-11-18",
+          "date": "2026-11-18",
           "timeGcal": "20261118T064500Z",
           "endGcal": "20261118T200500Z"
         },
@@ -1564,7 +1564,7 @@
           "source": "ticket",
           "special": null,
           "priority": false,
-          "date": "2037-11-18",
+          "date": "2026-11-18",
           "hotelSchedule": {
             "checkin": "15:00",
             "checkout": "12:00",
@@ -1585,7 +1585,7 @@
           "source": "plan",
           "special": null,
           "priority": true,
-          "date": "2037-11-18"
+          "date": "2026-11-18"
         }
       ]
     }

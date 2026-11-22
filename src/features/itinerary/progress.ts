@@ -23,6 +23,11 @@ export function dayClock(date: string, now: Date, walked: number): DayClock {
   return { kind: 'clock', minutes: toMinutes(local.clock) };
 }
 
+/** Whether a day is over by its own clock (only ever during the trip; before it nothing is). */
+export function isDayOver(date: string, now: Date): boolean {
+  return dayClock(date, now, 0).kind === 'past';
+}
+
 /** How many stops the cat has reached (and stamped). */
 export function reachedCount(stops: PlanStop[], clock: DayClock): number {
   switch (clock.kind) {
@@ -54,8 +59,7 @@ export function currentMinutes(stops: PlanStop[], clock: DayClock): number | nul
 export type StopState = 'past' | 'now' | 'upcoming';
 
 /** Whether a stop is behind us, happening, or still ahead (a stop lasts until the next one). */
-export function stopState(stops: PlanStop[], index: number, now: number | null): StopState {
-  if (now === null) return 'upcoming';
+export function stopState(stops: PlanStop[], index: number, now: number): StopState {
   const start = stops[index].minutes;
   const end = stops[index + 1]?.minutes ?? start + 90;
   if (now >= end) return 'past';
@@ -63,29 +67,39 @@ export function stopState(stops: PlanStop[], index: number, now: number | null):
   return 'upcoming';
 }
 
+/**
+ * A stop's state on its day's clock: every stop of an earlier day is done, and a later day has
+ * nothing to mark yet.
+ */
+export function stopStateOn(stops: PlanStop[], index: number, clock: DayClock): StopState | null {
+  if (clock.kind === 'past') return 'past';
+  const now = currentMinutes(stops, clock);
+  return now === null ? null : stopState(stops, index, now);
+}
+
 export type NextUp =
-  | { kind: 'leave'; stop: PlanStop; index: number; inMinutes: number }
-  | { kind: 'stop'; stop: PlanStop; index: number; inMinutes: number | null }
+  | { kind: 'leave'; stop: PlanStop; leave: NonNullable<PlanStop['leave']>; inMinutes: number }
+  | { kind: 'next'; stop: PlanStop }
   | { kind: 'done' };
 
 /**
- * What the next-up card shows: time to leave for the next stop while it is not yet time to go,
- * otherwise the next stop and how long until it, or "day complete".
+ * What the status line under the stamp map says, on every day with stops: when to leave for the
+ * next stop while it is not yet time to go, else which stop is next, or "day complete".
  */
-export function nextUp(stops: PlanStop[], clock: DayClock, date: string, now: Date): NextUp {
-  const index = reachedCount(stops, clock);
-  const stop = stops[index];
+export function nextUp(stops: PlanStop[], clock: DayClock, date: string, now: Date): NextUp | null {
+  if (!stops.length) return null;
+  const stop = stops[reachedCount(stops, clock)];
   if (!stop) return { kind: 'done' };
+  const { leave } = stop;
+  if (!leave) return { kind: 'next', stop };
   // Countdowns use the real date and time, so a stop weeks away says so.
   const midnight = zonedInstant(date, '00:00', dayTimeZone(date)).getTime();
-  const minutesUntil = (minutes: number) =>
-    Math.ceil((midnight + minutes * 60_000 - now.getTime()) / 60_000);
-  if (stop.leave) {
-    const untilLeave = minutesUntil(toMinutes(stop.leave.leave));
-    if (untilLeave > 0) return { kind: 'leave', stop, index, inMinutes: untilLeave };
-  }
-  const until = minutesUntil(stop.minutes);
-  return { kind: 'stop', stop, index, inMinutes: until > 0 ? until : null };
+  const untilLeave = Math.ceil(
+    (midnight + toMinutes(leave.leave) * 60_000 - now.getTime()) / 60_000,
+  );
+  return untilLeave > 0
+    ? { kind: 'leave', stop, leave, inMinutes: untilLeave }
+    : { kind: 'next', stop };
 }
 
 /** 165 → { days: 0, hours: 2, minutes: 45 }, for "בעוד 2 ש׳ ו־45 דק׳". */

@@ -194,3 +194,58 @@
   display: block;
   margin-top: 8px;
 }
+
+.shuttle-timetable {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-box);
+  background: var(--sky-2);
+}
+
+.shuttle-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sky-ink);
+}
+
+.shuttle-timetable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.shuttle-timetable th,
+.shuttle-timetable td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: start;
+  vertical-align: top;
+}
+
+.shuttle-timetable thead th {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.shuttle-minutes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+.shuttle-only {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.shuttle-only--land {
+  color: var(--accent);
+}
+
+.shuttle-only--sea {
+  color: var(--sky-ink);
+}

@@ -6,14 +6,24 @@ import { ExternalLink } from '../../components/ExternalLink';
 import { MoreLinks } from '../../components/MoreLinks';
 import { Pill } from '../../components/Pill';
 import { SourceCheckNote } from '../../components/SourceCheckNote';
-import { gymLinks, gyms, type Gym, type GymAccess, type GymCity } from '../../data/gyms';
+import {
+  gymLinks,
+  gyms,
+  saturdayNightDates,
+  type Gym,
+  type GymAccess,
+  type GymCity,
+} from '../../data/gyms';
 import { hotelForMorning, hotelForNight } from '../../data/hotels';
 import { useContentProps } from '../../i18n';
+import { formatDayDot } from '../../lib/dates';
 import { directionsUrl } from '../../lib/maps';
 import { formatShekelsRounded, yenToAgorot } from '../../lib/money';
 import { FilterRow } from './FilterRow';
 import { PlaceCard, PlaceFact } from './PlaceCard';
 import { usePlanMatch } from './usePlanMatch';
+
+const [firstNight, secondNight] = saturdayNightDates;
 
 type AccessChoice = 'all' | GymAccess;
 
@@ -25,7 +35,7 @@ const hotelCities: Record<string, GymCity> = {
   אוסקה: 'osaka',
 };
 
-const weekOf = (gym: Gym) => gym.week ?? (!gym.date || gym.date >= '2037-11-09' ? 2 : 1);
+const weekOf = (gym: Gym) => gym.week ?? (!gym.date || gym.date >= '2026-11-09' ? 2 : 1);
 
 function GymCard({ gym, date, onRoute }: { gym: Gym; date?: string; onRoute: boolean }) {
   const { t } = useTranslation();
@@ -55,13 +65,11 @@ function GymCard({ gym, date, onRoute }: { gym: Gym; date?: string; onRoute: boo
       }
       pills={
         <>
-          <Pill tone="gray">
-            {gym.date ? (
-              <a href={paths.day(gym.date)}>{gym.dateLabel}</a>
-            ) : (
-              <bdi {...content}>{gym.dateLabel}</bdi>
-            )}
-          </Pill>
+          {gym.date && (
+            <Pill tone="gray">
+              <a href={paths.day(gym.date)}>{formatDayDot(gym.date)}</a>
+            </Pill>
+          )}
           {gym.saturdayNight && (
             <Pill tone="lav" icon={<Moon size={12} aria-hidden="true" />}>
               {t('gyms.saturdayNight')}
@@ -128,7 +136,9 @@ export function GymsTab({ date }: { date?: string }) {
           }))}
         />
       </div>
-      <p className="discover-note">{t('gyms.intro')}</p>
+      <p className="discover-note">
+        {t('gyms.intro', { first: formatDayDot(firstNight), second: formatDayDot(secondNight) })}
+      </p>
       {date && planned.length === 0 && (
         <p className="discover-note">
           {t(nearby.length ? 'gyms.noneThatDayNearby' : 'gyms.noneThatDay')}

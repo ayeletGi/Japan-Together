@@ -12,7 +12,7 @@ describe('hotel sheet', () => {
     const html = renderToStaticMarkup(React.createElement(HotelSheet, { hotelId: 'kobe' }));
     expect(html).toContain(hotels.kobe.jpName);
     expect(html).toContain('lang="ja"');
-    expect(nightDates(hotels.kobe)).toEqual(['2037-11-05', '2037-11-06', '2037-11-07']);
+    expect(nightDates(hotels.kobe)).toEqual(['2026-11-05', '2026-11-06', '2026-11-07']);
     for (const night of ['5.11', '6.11', '7.11']) expect(html).toContain(`>${night}</bdi>`);
     expect(html).not.toContain('>8.11</bdi></button>');
     expect(html).toContain('3 לילות');

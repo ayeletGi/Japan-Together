@@ -1,6 +1,7 @@
 /* The app frame: one column with a bottom tab bar on phones; desktop swaps the bar for a side rail. */
 .app-shell {
   position: relative;
+  /* Keeps the page's own layers (+ button, menus, a dragged chip) under the tab bar and sheets. */
   z-index: 1;
   display: flex;
   min-height: 100vh;
@@ -194,23 +195,4 @@ main:focus {
   .side-rail .nav-tab[aria-current='page'] .nav-pip {
     transform: none;
   }
-}
-
-/* Screenshot mode: nothing but the page. */
-.app--screenshot .tab-bar,
-.app--screenshot .side-rail,
-.app--screenshot .top-bar-actions {
-  display: none;
-}
-
-.app--screenshot .app-main {
-  padding-bottom: 16px;
-}
-
-.screenshot-exit {
-  position: fixed;
-  top: calc(10px + env(safe-area-inset-top, 0px));
-  inset-inline-end: 10px;
-  z-index: 50;
-  opacity: 0.6;
 }

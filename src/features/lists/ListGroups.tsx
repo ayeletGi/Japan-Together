@@ -4,7 +4,7 @@ import { LIST_OWNERS, type ListOwner } from '../../../shared/liveSchema';
 import { groupPoints, listProgress, type List } from './lists';
 
 /**
- * Three stamps above the list chips, like the stamp rally's: Dana's lists, Noa's and the ones
+ * Three stamps above the list chips, like the stamp rally's: Ayelet's lists, Flora's and the ones
  * we share. The picked group is stamped (solid ring, tilted); its lists are the chips below.
  * A chip dragged over a stamp moves its list there (`dropTarget` is the stamp it is over).
  * Each stamp wears its group's points; a tick makes that sticker bump and float "+10".
@@ -90,14 +90,14 @@ const pointsByGroup = (lists: List[]) =>
 const tickedCount = (lists: List[]) =>
   lists.reduce((sum, list) => sum + listProgress(list).done, 0);
 
-/** The rally map's cat (34×34), Dana's with pink ears, Noa's with lavender ones. */
+/** The rally map's cat (34×34), Ayelet's with pink ears, Flora's with lavender ones. */
 function Cat({
   who,
   x = 0,
   y = 0,
   scale = 1,
 }: {
-  who: 'dana' | 'noa';
+  who: 'ayelet' | 'flora';
   x?: number;
   y?: number;
   scale?: number;
@@ -127,14 +127,14 @@ const PETALS = [
 ];
 const DANGO = ['group-dango--pink', 'group-dango--white', 'group-dango--green'];
 
-/** Each group's stamp: one cat (Noa's with a flower), or the two of us sharing dango. */
+/** Each group's stamp: one cat (Flora's with a flower), or the two of us sharing dango. */
 export function GroupCats({ owner }: { owner: ListOwner }) {
   return (
     <svg className="list-group-cats" viewBox="0 0 34 34" aria-hidden="true">
       {owner === 'both' ? (
         <>
-          <Cat who="dana" x={-1.5} y={15} scale={0.44} />
-          <Cat who="noa" x={20.5} y={15} scale={0.44} />
+          <Cat who="ayelet" x={-1.5} y={15} scale={0.44} />
+          <Cat who="flora" x={20.5} y={15} scale={0.44} />
           <path className="group-dango-stick" d="M17 31 L17 3" />
           {DANGO.map((ball, index) => (
             <circle
@@ -149,7 +149,7 @@ export function GroupCats({ owner }: { owner: ListOwner }) {
       ) : (
         <>
           <Cat who={owner} />
-          {owner === 'noa' && (
+          {owner === 'flora' && (
             <g className="group-flower">
               {PETALS.map(([cx, cy]) => (
                 <circle key={`${cx} ${cy}`} cx={cx} cy={cy} r="2.3" />

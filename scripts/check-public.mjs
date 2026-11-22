@@ -6,7 +6,7 @@ const rules = [
   [/docs\/[\w-]+\.(pdf|jpe?g|png|docx)/i, 'private document reference'],
   [/previews\//i, 'ticket preview reference'],
   // Only the shared confirmations folder (src/data/privateFolder.ts); Drive sharing protects it.
-  [/drive\.google\.com\/drive\/folders\/(?!DEMO_FOLDER_ID)/i, 'unexpected Drive folder'],
+  [/drive\.google\.com\/drive\/folders\/(?!demo-folder)/i, 'unexpected Drive folder'],
   [/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i, 'email address'],
   [/מספר הזמנה\s*[:#]?\s*[A-Za-z0-9-]{4,}/, 'booking number'],
   [/[?&](?:token|access_token|auth|signature)=[^&\s"']+/i, 'tokenized link'],

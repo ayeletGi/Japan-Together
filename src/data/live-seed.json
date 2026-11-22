@@ -1,47 +1,55 @@
 {
-  "version": 249,
+  "version": 1211,
   "events": {
-    "gym-2037-11-14": {
-      "title": "🏋️ אימון השבוע השני — מוצ״ש Gold’s Gym Omori",
-      "why": "Now the only workout of the second week."
+    "gym-2026-11-14": {
+      "title": "🏋️ אימון מוצ״ש — Gold’s Gym Omori",
+      "why": "Now the only workout of the second week.",
+      "note": "אחרי צאת שבת והבדלה. הסניף פתוח בשבת עד 23:30, דקה הליכה מהיציאה המערבית של תחנת Omori. כניסה חד־פעמית עם דרכון, כ־¥3,000. לפי אתר הזמנות אחד יש חדר כושר גם ב־MYSTAYS Omori — לשאול בצ׳ק־אין; אם יש, אפשר להתאמן במלון."
     },
     "d3-02": {
-      "title": "Narita Express → Tokyo",
+      "title": "Airport Limousine → Shinagawa Prince (עם המזוודות)",
       "why": "Since the lunch moved to Tokyo Station (see 'd3-04'). The Narita Express stops at Tokyo Station before Shinagawa, and T's Tantan is inside the JR gates there (GRANSTA, Keiyo Street, 10:00–22:00), so lunch moves before the check-in instead of a trip back after it.",
-      "note": "לקנות כרטיס לאחר הנחיתה, לאחר ביקורת דרכונים ומזוודות. אין עדיין כרטיס רכבת לשדה. אין לקבוע יציאה מדויקת מראש. הכי פשוט: כרטיס N’EX עד Tokyo (הרכבת עוצרת שם לפני Shinagawa), ארוחה ב־T’s Tantan בתוך התחנה, ומשם JR (Yamanote או Keihin-Tohoku) ל־Shinagawa עם Suica, כ־10 דקות.",
-      "time": "14:00"
+      "note": "מה שקרה בפועל: נסענו ב־Limousine Bus של 15:00 מטרמינל 1 עד המלון, במקום ה־N’EX.",
+      "time": "15:00",
+      "place": "Narita Airport Terminal 1 Limousine Bus stop",
+      "placeLabel": "Limousine Bus"
     },
     "to-disney-hotel": {
       "title": "🧳 מעבר מלון: Shibuya → תחנת Tokyo → Shin-Urayasu",
-      "time": "16:30",
+      "time": "16:15",
       "why": "15.11: Omori → Tokyo Station → dinner → Keiyo Line → check-in, then laundry and an early night before Disney. 15.11 in the order it is lived: Tokyo Station dinner is on the way, before the Keiyo Line to Shin-Urayasu.",
-      "end": "17:00",
-      "note": "משיבויה לתחנת Tokyo ב־JR Yamanote, כ־25 דקות — המזוודות כבר בדרך ל־Oriental. אוכלות ב־T’s Tantan, ומאותה שדרה (Keiyo Street) קו Keiyo ל־Shin-Urayasu, כ־20 דקות. המלון ליד התחנה. שעות משוערות, לבדוק Google Maps בזמן אמת."
+      "end": "18:15",
+      "note": "משיבויה ב־JR Yamanote לתחנת Tokyo, ארוחת ערב ב־T’s Tantan (מחוץ לשערים), ואז קו Keiyo ל־Shin-Urayasu. ההחלפה ל־Keiyo ארוכה (כ־10 דקות הליכה בתוך התחנה). כל השעות משוערות, לבדוק ב־Google Maps בזמן אמת. המלון ליד התחנה."
     },
     "d3-04": {
       "time": "15:30",
       "why": "Lunch at Tokyo Station on the way from Narita, then check-in (see 'd3-04').",
-      "note": "בדרך מהשדה, בלי המזוודות (נשלחו מנריטה עם SAGAWA): יורדות מה־N’EX בתחנת Tokyo. המסעדה בתוך שערי JR, ב־GRANSTA בשדרת Keiyo Street (בכיוון קו Keiyo), פתוחה בערך 10:00–22:00. 100% טבעוני לפי התכנון. אם בכל זאת המזוודות איתכן — המקום קטן, ויש בתוך השערים שמירת חפצים של GRANSTA ולוקרים. 3.11 הוא חג (יום התרבות), אז התחנה עמוסה. השעה תלויה בזמן היציאה מהשדה."
+      "note": "בדרך מהשדה, בלי המזוודות (נשלחו מנריטה עם SAGAWA): יורדות מה־N’EX בתחנת Tokyo. המסעדה בתוך שערי JR, ב־GRANSTA בשדרת Keiyo Street (בכיוון קו Keiyo), פתוחה בערך 10:00–22:00. 100% טבעוני לפי התכנון. אם בכל זאת המזוודות איתכן — המקום קטן, ויש בתוך השערים שמירת חפצים של GRANSTA ולוקרים. 3.11 הוא חג (יום התרבות), אז התחנה עמוסה. השעה תלויה בזמן היציאה מהשדה.",
+      "removed": true
     },
     "d3-03": {
-      "time": "17:00",
-      "note": "לינה 3–5 בנובמבר, שתי אורחות, חדר Twin. 17:00 כאן היא שעת הגעה משוערת בלבד, אחרי הארוחה בתחנת Tokyo. | שעות המלון: קבלת חדרים מ־15:00; פינוי חדר עד 11:00."
+      "time": "16:30",
+      "note": "לינה 3–5 בנובמבר, שתי אורחות, חדר Twin. הגענו עם ה־Limousine Bus ישר למלון, צ׳ק־אין בערך ב־16:30. | שעות המלון: קבלת חדרים מ־15:00; פינוי חדר עד 11:00."
     },
     "d15-04": {
-      "time": "17:00",
-      "note": "בתחנת Tokyo, בדרך לקו Keiyo — בתכנון בלבד. ביום ראשון סוגרים מוקדם יותר (בערך 21:00), אז ארוחה מוקדמת."
+      "title": "🍜 T’s Tantan — ארוחת ערב בדרך",
+      "time": "16:45",
+      "end": "17:30",
+      "place": "T's Tantan Gransta Tokyo B1",
+      "placeLabel": "T’s Tantan, תחנת Tokyo",
+      "note": "ראמן טבעוני בתחנת Tokyo, בדרך למלון. מ־1.8.2026 המסעדה בקומה B1, **מחוץ לשערים** (אזור Square Zero): יוצאות בשער Gransta Underground North (グランスタ地下北口改札) ופונות ימינה. שעות לפי ההודעה הרשמית: 10:00–22:00. טלפון 03-3218-8040. ליד: דייסו Standard Products ב־Yaechika (‏10:00–20:00). אחרי האוכל נכנסות שוב בשערים לקו Keiyo. ה־IC יחייב שתי נסיעות."
     },
     "d15-05": {
-      "time": "18:30",
-      "note": "לינה 15–18 בנובמבר. צ׳ק־אין מ־15:00; 18:30 כאן שעת הגעה משוערת. | שעות המלון: קבלת חדרים מ־15:00; פינוי חדר עד 12:00. | המלון נמצא ב־Shin-Urayasu; אל תבלבלו עם מלון Disney רשמי במאיהמה. יש לו שאטל Partner Hotel לפארקים."
+      "time": "18:15",
+      "note": "לינה 15–18 בנובמבר. צ׳ק־אין מ־15:00; 18:15 כאן שעת הגעה משוערת, אחרי T’s Tantan. | שעות המלון: קבלת חדרים מ־15:00; פינוי חדר עד 12:00. | המלון נמצא ב־Shin-Urayasu; אל תבלבלו עם מלון Disney רשמי במאיהמה. יש לו שאטל Partner Hotel לפארקים."
     },
     "shibuya-markets": {
       "end": "16:15",
       "why": "Without the trip back to Omori, the Shibuya shopping runs until the train to Tokyo Station."
     },
     "d12-04": {
-      "note": "אושר לשתיכן — כל אחת הזמינה בנפרד, באותו חדר ובאותה שעה. טיפול 110 דקות כולל אבחון; כ־₪372.72 לכל אחת (שער 12.10). איחור של מעל 10 דקות עלול לקצר טיפול. תשלום בכרטיס בלבד.",
-      "why": "Each of us booked separately (the confirmation in Drive is Dana's); same room, same time."
+      "note": "אושר לשתיכן — כל אחת הזמינה בנפרד, באותו חדר ובאותה שעה. טיפול 110 דקות כולל אבחון; כ־₪372.72 לכל אחת (שער 12.10). להגיע ב־18:45: איחור של מעל 10 דקות עלול לקצר טיפול. ‏3-6-19 Shibuya, קומה B1; מ־Uematsu 5 דק׳ הליכה לפי Google Maps. תשלום בכרטיס בלבד.",
+      "why": "Each of us booked separately (the confirmation in Drive is Ayelet's); same room, same time."
     },
     "d6-03": {
       "note": "שעה משוערת בלבד; יש לתאם עם זמני הדלקת נרות. הכביסה עברה לבוקר יום ראשון 8.11 — כביסה וייבוש לוקחים שעה וחצי עד שלוש שעות, וזה צפוף מדי לפני שבת.",
@@ -52,15 +60,16 @@
       "why": "The suitcases go ahead by Yamato on 4.11 (see luggage.ts), so 5.11 has no trip back to the hotel."
     },
     "d5-02": {
-      "note": "להציץ בכמה חנויות Mandarake בתוך Nakano Broadway. שעות משתנות לפי חנות; הגעה סביב 12:00 הגיונית. בלי מזוודות — מכאן ישר לשינקנסן: לצאת עד 16:10."
+      "note": "להציץ בכמה חנויות Mandarake בתוך Nakano Broadway. שעות משתנות לפי חנות; הגעה סביב 12:00 הגיונית. בלי מזוודות — מכאן ישר לשינקנסן: לצאת עד 16:10.",
+      "status": "confirmed"
     },
     "d11-01": {
-      "note": "צ׳ק־אאוט עד 11:00, רק עם התיק הקטן — המזוודות נשלחו לאומורי ב־10.11."
+      "note": "צ׳ק־אאוט עד 11:00. לפני כן, עד 10:30, משאירות בדלפק את המזוודות לשליחה לאומורי (מגיעות ב־12.11), ויוצאות רק עם התיק הקטן."
     },
     "d15-02": {
       "note": "Shibuya Sky לא הוזמן לפי האישורים שנמסרו. אפשר במקום זה קניות / שווקים באזור, בלי להתחייב לכרטיס נוסף. המזוודות כבר נשלחו ל־Oriental, אז אין צורך לחזור לאומורי."
     },
-    "gym-2037-11-12": {
+    "gym-2026-11-12": {
       "removed": true,
       "why": "Morning workout before the long Shibuya + spa day; the late arrival the night before makes it too tight."
     },
@@ -73,36 +82,550 @@
       "why": "We always send the suitcases ahead (decided 15.10.2026; see luggage.ts), so nobody goes back for them."
     },
     "luggage-narita-sameday": {
-      "time": "14:30"
+      "time": "14:30",
+      "removed": true
+    },
+    "d3-05": {
+      "title": "Uber Eats — ארוחה בחדר במלון",
+      "time": "17:20",
+      "place": "Shinagawa Prince Hotel, Tokyo",
+      "placeLabel": "Shinagawa Prince",
+      "note": "מה שקרה בפועל: הזמנו אוכל למלון ב־Uber Eats במקום ארוחת הערב ב־Equal Cafe. ההזמנה יצאה ב־16:10 לפי חיוב הכרטיס והגיעה בערך ב־17:20."
+    },
+    "d7-02": {
+      "removed": true
+    },
+    "gym-kobe-motzash": {
+      "title": "🏋️ אימון מוצ״ש — Gold’s Gym Kobe Motomachi",
+      "time": "18:30",
+      "end": "20:00",
+      "note": "מקבלים מבקרות בלי מנוי: כ־¥2,700 לכניסה (עד 5 שעות), חובה להביא דרכון. יש אזור לנשים בלבד. פתוח בשבת 07:00–23:00. לפי fitmap.jp (נבדק 1.11) — המחיר יכול להשתנות מעט. במלון CANDEO Kobe אין חדר כושר (רק ספא וסאונה על הגג). כ־10 דקות הליכה מהמלון.",
+      "removed": true
+    },
+    "d9-01": {
+      "title": "ארוחת בוקר בחדר — לקנות ערב קודם",
+      "time": "07:15",
+      "place": "CANDEO HOTELS Osaka Namba",
+      "placeLabel": "המלון",
+      "note": "MERCY נפתחת רק ב־08:00 ולא בדרך. לקנות ערב קודם בקונביני או בסופר (אוניגירי, פירות, לחם) ולאכול בחדר, ואז לצאת ב־07:55 בלי לחץ."
+    },
+    "d13-04": {
+      "removed": true
+    },
+    "d14-02": {
+      "removed": true
+    },
+    "gym-2026-11-04": {
+      "removed": true
+    },
+    "d4-03": {
+      "title": "Bic Camera גינזה — קניות",
+      "place": "Bic Camera Ginza",
+      "placeLabel": "Bic Camera Ginza",
+      "note": "מה שקרה בפועל: אחרי teamLab והראמן חזרנו למלון, ואז יצאנו לגינזה — רק ל־Bic Camera."
+    },
+    "shop-itoya-ginza": {
+      "removed": true
+    },
+    "d4-04": {
+      "title": "ארוחת ערב במלון — 7-Eleven",
+      "place": "Shinagawa Prince Hotel",
+      "placeLabel": "7-Eleven במלון",
+      "note": "מה שקרה בפועל: במקום KOMEDA is, קנינו יוגורט, פירות וביצים ב־7-Eleven במלון."
+    },
+    "d6-01": {
+      "removed": true
+    },
+    "d5-04": {
+      "note": "מה שקרה בפועל: אחרי השינקנסן החלפנו לעוד רכבת עד המלון. | לינה 5–8 בנובמבר. | שעות המלון: קבלת חדרים מ־15:00; פינוי חדר עד 11:00."
+    },
+    "tools-osaka-option": {
+      "title": "🎨 Tools Osaka Umeda — COPIC",
+      "time": "12:15",
+      "end": "12:50",
+      "note": "חנות COPIC הרשמית ב־Umeda (Whity Umeda), פתוחה 10:00–21:00. עצירה קבועה בלוז: מ־Honmachi ב־Midosuji ל־Umeda (כמה תחנות). ב־12:50 לסיים ולצאת ל־Shin-Osaka, שתי תחנות ב־Midosuji — הרכבת ב־13:39 ולא מחכה.",
+      "removed": true
+    },
+    "d11-04": {
+      "time": "13:39",
+      "end": "15:58",
+      "title": "🚄 NOZOMI 406 — Shin-Osaka → Shinagawa · אושר לשתיכן",
+      "note": "הוזז ב־7.11 ב־SmartEX, בלי תוספת תשלום: קודם מ־NOZOMI 46 (18:30) ל־NOZOMI 26 כדי לנסוע באור יום, ואז ל־NOZOMI 406 שמתחילה ב־Shin-Osaka. ב־9.11 הוחלפו המושבים, בלי תוספת תשלום: קרון 6, מושבים 1A (חלון) ו־1C (מעבר) — לא צמודים, 1B ביניהם. אלה מושבים עם אזור למזוודה גדולה: המזוודה נשמרת מאחורי המושבים. צריך QR-Ticket חדש מ־SmartEX — הקודמים לא תקפים. שקיעה בטוקיו ב־16:37 (NAOJ)."
+    },
+    "d11-02": {
+      "time": "11:30",
+      "note": "📞 הזמנה: ביום חול בדרך כלל לא צריך (ביקורת ממליצה להזמין רק בסופ״ש). טלפון: 06-6251-1245.\n100% טבעוני לפי מסמך האוכל, ב־Honmachi — קרוב ל־BOOKOFF. נפתח ב־11:30. ב־12:40 לצאת: Midosuji ישר מ־Honmachi ל־Shin-Osaka. COPIC עבר לטוקיו, אז אין צורך למהר."
+    },
+    "d11-03": {
+      "removed": true
+    },
+    "shin-osaka-buffer": {
+      "time": "12:40",
+      "end": "13:30",
+      "note": "Midosuji ישר מ־Honmachi ל־Shin-Osaka. להיות ברציף עד 13:20. NOZOMI 406 יוצאת ב־13:39. צריך QR-Ticket חדש מ־SmartEX — הקודמים לא תקפים."
+    },
+    "d11-05": {
+      "time": "16:30",
+      "note": "שעה משוערת: NOZOMI 406 מגיעה ל־Shinagawa ב־15:58, משם Keihin-Tohoku שתי תחנות לאומורי. צ׳ק־אין מ־15:00. משאירות את התיקים ויוצאות ל־COPIC. המזוודות מאוסקה מגיעות רק ב־12.11."
+    },
+    "d8-06": {
+      "note": "✅ הוזמן ב־Hot Pepper ל־8.11 ב־18:00, 2 אנשים, מקום בלבד (מזמינות מהתפריט במקום). מספר ההזמנה במייל האישור. ציינו שתיכן טבעוניות. מספר הטלפון בהזמנה הוא של CANDEO Osaka Namba — לספר בדלפק בצ׳ק־אין שהמסעדה אולי תתקשר. מועד אחרון לשינוי/ביטול חינם היה 8.11 ב־00:00 — מעכשיו ביטול עלול לעלות כסף. 6 מקומות ליד הדלפק, בקומת מרתף (מדרגות מהרחוב), 1-10-4 Nishishinsaibashi. ההזמנה מהסמארטפון — לבוא עם טלפון טעון. אחרונה להזמנה 21:00.",
+      "status": "confirmed",
+      "title": "Shojin Sushi Minamo — ארוחת ערב · הוזמן"
+    },
+    "d8-03": {
+      "note": "📍 2-4-15 Kawaramachi, Chuo-ku. מהמלון 12 דקות הליכה, 800 מ׳ (Google Maps). משאירות את התיק הקטן בדלפק המלון והולכות ברגל.\n📞 להזמין מקום: 06-6718-5846 (לפי Tabelog אפשר). רק 16 מקומות ומרפסת, 4.8 בגוגל ויום ראשון בצהריים — עדיף לבקש מהדלפק בקובה בבוקר שיזמינו ל־12:30, 2 אנשים, טבעוני.\n🕐 ביום ראשון 8:00–17:00 לפי HappyCow ו־Spinach (מקור מ־2024: הזמנה אחרונה 16:00). סגור בשבת. לבדוק באינסטגרם mercy_veganfactoryosaka.\n100% טבעוני לפי מסמך התכנון.",
+      "time": "12:30",
+      "end": "13:30"
+    },
+    "d9-04": {
+      "note": "נבחר במקום ZIRAEL. לא הזמנה (אפשר להזמין ב־TableCheck; בצהריים ובעונה עמוס). מסעדה טבעונית לגמרי לפי ה־FAQ באתר שלהם. ליד Teramachi/Kawaramachi, מעבר לנהר מגיון; זמן ההליכה לא נבדק. שעות הפעילות לא נבדקו, והאתרים לא מסכימים עליהן. לבדוק לפני. קישור: https://share.google/77jP2rLqnJzoBEOgN",
+      "title": "mumokuteki cafe&foods — ארוחת צהריים",
+      "place": "mumokuteki cafe&foods Kyoto",
+      "placeLabel": "mumokuteki"
+    },
+    "d10-08": {
+      "note": "📞 הזמנה: לא מצאתי מדיניות הזמנות. לבדוק באינסטגרם או ב־Google Maps לפני, ובטח שעה אחרונה להזמנה, כי מגיעות מאוחר.\nרק אם יוצאות מהפארק מספיק מוקדם. לא הוזמן. תביאו מזון מראש שמתאים להעדפות שלכן. | שעות הפעילות המדויקות וקישור לבדיקת עדכונים מופיעים באזור ״פתוח עד מתי?״ ביום זה."
+    },
+    "d12-02": {
+      "note": "📞 הזמנה: לפי Tabelog אפשר להזמין רק לשעה 11:30 (טלפון 03-5778-5416). ב־12:00 = בלי הזמנה, כנראה עם המתנה בשעת צהריים. אם רוצות בטוח — להזמין ל־11:30.\n100% טבעוני לפי המסמך. לא הוזמן. | שעות הפעילות המדויקות וקישור לבדיקת עדכונים מופיעים באזור ״פתוח עד מתי?״ ביום זה.",
+      "removed": true
+    },
+    "d12-03": {
+      "note": "📞 הזמנה: מומלצת מאוד, במיוחד לערב — מקום קטן. הזמנה אונליין: https://www.tablecheck.com/vegan-sushi-tokyo/reserve\nהתכנון הישן קבע 18:30, אך זה מתנגש עם ספא 19:00; שעה 17:00 היא **הצעה מתוקנת בלבד** ותלויה בזמינות. אין אישור מסעדה.",
+      "removed": true
+    },
+    "d13-01": {
+      "note": "אותו בית קפה מהצומח שאכלתן בו ב־11.11: קומה 1 ב־Ginza Shochiku Square, ליד יציאה 5 של תחנת Higashi-Ginza. פתוח 07:00–22:00 לפי האתר הרשמי. 🚆 מהמלון: כ־40 דק׳ לפי Google Maps (בדיקה ב־12.11 אחה״צ, למשל JR Keihin-Tōhoku + קו Asakusa) — לצאת בערך ב־08:15 ולבדוק שוב בבוקר. אחר כך ל־Itoya: ‏11 דק׳ הליכה (750 מ׳).",
+      "title": "☕ KOMEDA is □ — ארוחת בוקר",
+      "time": "09:00",
+      "end": "09:45",
+      "place": "KOMEDA is Higashi Ginza Tokyo",
+      "placeLabel": "KOMEDA is, היגאשי־גינזה",
+      "removed": true
+    },
+    "d13-03": {
+      "note": "✅ הוזמן ב־TableCheck: 13.11 ב־12:00, לשתיכן, מקומות ישיבה בלבד (מזמינות במקום). אישור ההזמנה בטלפון. צהריים מוגבלים ל־90 דקות מזמן ההזמנה או ההגעה. טל׳ 050-3134-4241. ‏4-12-1 Ginza, דקה מיציאה 3 של Higashi-Ginza או 5 דק׳ מיציאה A7 של Ginza. בקומה 1 פטיסרי טבעונית (11:30–20:30) — לקנות קינוחים לשבת ביציאה. 🚆 חזרה למלון: כ־33 דק׳ לפי Google Maps (קו Asakusa מ־Higashi-Ginza + JR Keihin-Tōhoku), כלומר באומורי בסביבות 14:05.",
+      "title": "AIN SOPH. GINZA — צהריים + פטיסרי לשבת",
+      "time": "12:00",
+      "end": "13:30",
+      "place": "AIN SOPH. GINZA 4-12-1 Ginza Tokyo",
+      "placeLabel": "AIN SOPH. GINZA",
+      "status": "confirmed"
+    },
+    "d15-03": {
+      "note": "📞 הזמנה: מומלצת, בטלפון 03-6427-1984 (לפי דף ה־TableCheck שלהם: https://www.tablecheck.com/hempcafetokyo/reserve). דמי אי־הגעה ¥5,000; אם מאחרות ביותר מ־15 דקות זה עלול להיחשב ביטול.\n100% טבעוני לפי תוכנית האוכל. | שעות הפעילות המדויקות וקישור לבדיקת עדכונים מופיעים באזור ״פתוח עד מתי?״ ביום זה."
+    },
+    "d7-01": {
+      "time": "10:00",
+      "end": "14:30",
+      "note": "מה שקרה בפועל: בחב״ד מ־10:00 עד בערך 14:30. משם לקחנו גם את ארוחת הערב. שעות משוערות."
+    },
+    "luggage-kobe-osaka": {
+      "title": "🧳 לשלוח את המזוודות לאוסקה (Yamato)",
+      "time": "10:30",
+      "place": "CANDEO HOTELS Kobe Tor Road",
+      "note": "שינוי מ־7.11: המזוודה הגדולה כבדה מדי לסחוב, אז שולחות אותה במקום לקחת איתנו. בצ׳ק־אאוט בקובה, לפני 11:00, להשאיר בדלפק לשליחה אל CANDEO HOTELS Osaka Namba. לשאול אם הדלפק עובד עם Yamato ועד איזו שעה אוספים היום. אומרים ״takkyubin״ (宅急便), ממלאים טופס עם השם כמו בהזמנה ותאריכי הלינה 8–11.11, ומשלמות במקום. את המחיר אומר הדלפק. משלוח רגיל מגיע למחרת, 9.11, ולא היום. לא לשים אוכל במזוודה. בצ׳ק־אין באוסקה לספר בדלפק שמזוודה מגיעה ב־9.11. לשמור את הקבלה, יש עליה מספר מעקב."
+    },
+    "d8-01": {
+      "time": "10:30"
+    },
+    "d8-02": {
+      "time": "11:00",
+      "note": "Hanshin Rapid Express מסאנומיה ישר ל־Kintetsu-Nippombashi, בלי החלפות (הרכבת ממשיכה לנארה ועוצרת גם ב־Osaka-Namba). כ־44 דקות ו־¥410–420 לפי אתר מדריכים. המלון כ־5–6 דקות הליכה מהתחנה. אין כרטיס מוזמן."
+    },
+    "osaka-shinsaibashi-shopping": {
+      "title": "👕 UNIQLO ו־Daimaru · Shinsaibashi-suji",
+      "time": "16:45",
+      "end": "17:45",
+      "note": "חוזרות מהמלון למדרחוב, ליד Daimaru. UNIQLO פתוח בדרך כלל עד 21:00, Daimaru עד 20:00 — אם לא מספיקות, UNIQLO גם אחרי הארוחה. ב־17:45 לצאת ל־Minamo (ליד תחנת Shinsaibashi). ברשימה: צעיף וכפפות."
+    },
+    "d8-04": {
+      "time": "16:15",
+      "note": "לינה 8–11 בנובמבר, 2 אורחות. קבלת חדרים מ־15:00; פינוי חדר עד 11:00. לפי השאלות הנפוצות הרשמיות, הדלפק שומר תיקים לפני הצ׳ק־אין ביום הצ׳ק־אין עצמו (לא אוכל, לא דברים יקרי ערך או שבירים). ב־12:00 משאירות את התיק הקטן. ב־16:15, אחרי פוקימון סנטר (13 דקות הליכה, Google Maps), צ׳ק־אין ולהשאיר את השקיות בחדר.\nלספר בדלפק: (1) מספר הטלפון בהזמנה של Minamo הוא של המלון, אז אולי המסעדה תתקשר; (2) מזוודה נשלחה מקובה ב־Yamato ומגיעה ב־9.11."
+    },
+    "d8-05": {
+      "title": "🧴 טיפוח: Tsuruha ו־Matsumoto Kiyoshi",
+      "time": "19:30",
+      "place": "Matsumoto Kiyoshi Shinsaibashi South 2-5-5 Shinsaibashisuji Osaka",
+      "note": "אחרי הארוחה, בדרך חזרה למלון על מדרחוב Shinsaibashi-suji. Matsumoto Kiyoshi (2-5-5 Shinsaibashisuji): איפור וטיפוח יפני, 10:00–22:00. Tsuruha Drug: טיפוח קוריאני ויפני, עד 23:00. השעות לפי אתר רשימות, לא אומתו."
+    },
+    "laundry-kobe": {
+      "removed": true
+    },
+    "d6-02": {
+      "removed": true
+    },
+    "shibuya-109": {
+      "removed": true
+    },
+    "harajuku-shopping": {
+      "removed": true
+    },
+    "shibuya-parco": {
+      "removed": true
+    },
+    "d12-01": {
+      "title": "רובע Shibuya — קניות (COPIC, Don Quijote, Daiso, מעיל)",
+      "time": "13:00",
+      "note": "מה שהשתנה ביום עצמו: בלי חנויות אופנה ובלי הראג׳וקו. כל החנויות ב־Udagawacho, 2–3 דקות הליכה ביניהן לפי Google Maps. מתחנת Shibuya (יציאת Hachiko) ל־PARCO: 9 דק׳ הליכה."
+    },
+    "d13-02": {
+      "removed": true
+    },
+    "sekaido-shinjuku": {
+      "removed": true
+    },
+    "live-d13-itoya": {
+      "time": "13:00",
+      "end": "15:00"
     },
     "d18-02": {
-      "title": "🚌 Airport Limousine · Shin-Urayasu → נריטה T1",
-      "time": "11:03",
-      "end": "12:05",
-      "place": "Shin-Urayasu Station",
-      "placeLabel": "Shin-Urayasu → נריטה T1",
+      "time": "10:30",
       "status": "confirmed",
-      "note": "הוזמן ושולם לשתיכן (2 × ¥2,900). יציאה 11:03 מתחנת Shin-Urayasu, הגעה משוערת 12:05 לנריטה טרמינל 1 — כ־3.5 שעות לפני LY92. קוד ה־QR לעלייה (להראות לנהג) בתיקייה הפרטית. שינוי או ביטול עד 5 דקות לפני היציאה באתר limousinebus.co.jp. מוקד: 03-3665-7220 (9:00–18:00).",
-      "why": "Booked on 1.11 (confirmation email from limousinebus.co.jp): 11:03 from Shin-Urayasu, paid by card. Before this the event said no booking was made."
+      "displayTitle": "🚐 ואן פרטי מהמלון לנריטה T1",
+      "displayDescription": "הוזמן ושולם ב־Klook לשתיכן. איסוף ב־10:30 מ־Oriental Hotel Tokyo Bay.",
+      "note": "ואן פרטי (Toyota Hiace או דומה, עד 9 מזוודות של 24 אינץ׳ / 7 של 26 / 5 של 28) דרך Klook, ספק Ansu Travel. 30 דקות המתנה בחינם. ביטול חינם עד 17.11 ב־10:30. זמן הנסיעה הוא הערכה. אוטובוס ה־Airport Limousine בוטל."
     }
   },
-  "added": {},
+  "added": {
+    "live-d10-usj": {
+      "status": "needs-check",
+      "kind": "food",
+      "source": "mealplan",
+      "priority": false,
+      "special": null,
+      "end": null,
+      "id": "live-d10-usj",
+      "date": "2026-11-10",
+      "city": "אוסקה",
+      "time": null,
+      "title": "צהריים בפארק — תפריט Plant-Based (סמל ירוק)",
+      "place": "Three Broomsticks Universal Studios Japan",
+      "note": "אין בפארק מסעדה טבעונית כולה. לחפש את הסמל הירוק בתפריט: לפי USJ בלי בשר, דגים, ביצים, חלב ודבש. Three Broomsticks (אזור הארי פוטר) — צלחת ירקות; Lost World Restaurant — מנות Plant-Based, לפעמים נגמרות. לבדוק לפני שיוצאות: שעות ומצב טבעוני ב־Google Maps / באינסטגרם — המידע מאתרי רשימות ולא אומת."
+    },
+    "live-d14-chimaki": {
+      "status": "needs-check",
+      "kind": "food",
+      "source": "mealplan",
+      "priority": false,
+      "special": null,
+      "end": null,
+      "id": "live-d14-chimaki",
+      "date": "2026-11-14",
+      "city": "טוקיו",
+      "time": "18:00",
+      "title": "Kassaiya Chimaki — ארוחת מוצ״ש",
+      "place": "Kassaiya Chimaki Omori",
+      "note": "📞 כדאי להזמין מקום מראש: לפי Tabelog המקום מקבל הזמנות — דרך Tabelog / AutoReserve (באנגלית), בטלפון 050-5570-2987, או לבקש מדלפק הקבלה במלון שיתקשרו. אחרי הבדלה ולפני האימון ב־19:30, 3–5 דקות מהיציאה המזרחית של תחנת Omori. בשבת פתוח לפי הרשימה 17:00–22:30. Spinach ו־VegJapan מסמנים אותה כטבעונית כולה (VegJapan ‏4.6); ביקורת אחת ב־HappyCow מ־2024 אומרת שלא הכול טבעוני — לשאול בצוות. לבדוק לפני שיוצאות: שעות ומצב טבעוני ב־Google Maps / באינסטגרם — המידע מאתרי רשימות ולא אומת."
+    },
+    "live-d5-babylon": {
+      "status": "confirmed",
+      "kind": "food",
+      "source": "mealplan",
+      "priority": false,
+      "special": null,
+      "end": null,
+      "id": "live-d5-babylon",
+      "date": "2026-11-05",
+      "city": "טוקיו",
+      "time": "14:30",
+      "title": "Ain Soph Journey — ארוחת צהריים",
+      "place": "Ain Soph Journey Shinjuku",
+      "note": "מה שקרה בפועל: הגענו ל־Vegan Sushi BABYLON וזה לא התאים לנו, אז אכלנו ב־Ain Soph Journey בשינג׳וקו (רשת טבעונית)."
+    },
+    "live-d5-castle": {
+      "status": "confirmed",
+      "kind": "food",
+      "source": "mealplan",
+      "priority": false,
+      "special": null,
+      "end": null,
+      "id": "live-d5-castle",
+      "date": "2026-11-05",
+      "city": "קובה",
+      "time": "21:00",
+      "title": "ארוחת ערב במלון — 7-Eleven ומנה חמה מהארץ",
+      "place": "CANDEO HOTELS Kobe Tor Road",
+      "note": "מה שקרה בפועל: במקום THE CASTLE אכלנו בחדר — טופו וביצים מ־7-Eleven ומנה חמה שהבאנו מהארץ."
+    },
+    "live-d6-errands": {
+      "id": "live-d6-errands",
+      "date": "2026-11-06",
+      "city": "קובה",
+      "time": "09:00",
+      "end": null,
+      "status": "confirmed",
+      "kind": "activity",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "title": "🛍️ קניות וסידורים",
+      "place": "Sannomiya Kobe",
+      "note": "מה שקרה בפועל: בבוקר בית מרקחת, קפה ב־7-Eleven ו־Don Quijote. אחר כך פלורה הלכה לדואר, ואילת הסתובבה בהרבה חנויות ולא מצאה מזוודה. השעה משוערת."
+    },
+    "live-d11-bookoff": {
+      "id": "live-d11-bookoff",
+      "date": "2026-11-11",
+      "city": "אוסקה",
+      "time": "10:45",
+      "end": "11:20",
+      "status": "planned",
+      "kind": "activity",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "title": "BOOKOFF Osaka Shinsaibashi — קיי־פופ יד שנייה",
+      "place": "BOOKOFF Osaka Shinsaibashi 3-6-21 Minamisenba Chuo-ku Osaka",
+      "note": "לפי מדריכי טיולים זה סניף BOOKOFF עם הכי הרבה מרצ׳נדייז של להקות קוריאניות ביפן, כולל פוטוקארדס. ישר מהצ׳ק־אאוט: תחנה אחת ב־Midosuji מ־Namba ל־Shinsaibashi, או כ־15 דקות הליכה. ב־11:20 לצאת לצהריים — הרכבת ב־13:39. שעות לפי אתר חיצוני: 10:00–22:00 — לא אומת, לבדוק ב־Google Maps."
+    },
+    "live-d15-axes": {
+      "id": "live-d15-axes",
+      "date": "2026-11-15",
+      "city": "מפרץ טוקיו",
+      "time": "19:15",
+      "end": "20:45",
+      "status": "planned",
+      "kind": "activity",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "title": "👗 axes femme POETIQUE ב־IKSPIARI",
+      "place": "axes femme POETIQUE IKSPIARI Maihama",
+      "note": "אחרי ארוחת הערב: מ־Shin-Urayasu תחנה אחת בקו JR Keiyō ל־Maihama, ו־IKSPIARI צמוד לתחנה. החנות בקומה 2, אזור Theater Front. פתוחה 10:00–21:00 כל יום, לפי רשימת השעות הרשמית של IKSPIARI (עודכנה ב־4.11.2026), אז להגיע עד 20:30 לכל המאוחר. השעה כאן משוערת; זמני רכבת לבדוק ב־Google Maps. השאטל לדיסני יוצא מחר ב־07:15."
+    },
+    "live-d11-copic": {
+      "id": "live-d11-copic",
+      "date": "2026-11-11",
+      "city": "טוקיו",
+      "time": "17:15",
+      "end": "18:45",
+      "status": "planned",
+      "kind": "activity",
+      "source": "live",
+      "priority": true,
+      "special": null,
+      "title": "🎨 Tools Ochanomizu — COPIC",
+      "place": "Tools Ochanomizu 2-1-30 Kanda Surugadai Chiyoda Tokyo",
+      "note": "חנות COPIC הרשמית בטוקיו: מרקרים, אינקים וניבים. דקה הליכה מיציאת Ochanomizubashi בתחנת JR Ochanomizu. אחרי הצ׳ק־אין: מ־Omori ב־Keihin-Tohoku ל־Akihabara ומשם JR Sobu תחנה אחת (הערכה: כ־30–35 דקות, לא אומת). שעות לפי האתר הרשמי של COPIC: ימי חול 9:30–19:00 — לסיים עד הסגירה. חזרה לאומורי באותה דרך."
+    },
+    "live-d7-nap": {
+      "id": "live-d7-nap",
+      "date": "2026-11-07",
+      "city": "קובה",
+      "time": "14:30",
+      "end": "17:30",
+      "status": "confirmed",
+      "kind": "activity",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "title": "😴 מנוחה במלון",
+      "place": "CANDEO HOTELS Kobe Tor Road",
+      "note": "מה שקרה בפועל: שנ״צ עד 17:30."
+    },
+    "live-d7-laundry": {
+      "id": "live-d7-laundry",
+      "date": "2026-11-07",
+      "city": "קובה",
+      "time": null,
+      "end": null,
+      "status": "confirmed",
+      "kind": "activity",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "title": "🧺 כביסה במלון",
+      "place": "CANDEO HOTELS Kobe Tor Road",
+      "note": "מה שקרה בפועל: כביסה 1/2 נעשתה במוצ״ש (תוכננה ל־8.11 בבוקר)."
+    },
+    "live-d7-donki": {
+      "id": "live-d7-donki",
+      "date": "2026-11-07",
+      "city": "קובה",
+      "time": "20:00",
+      "end": "20:30",
+      "status": "confirmed",
+      "kind": "activity",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "title": "🧳 Don Quijote — מזוודה",
+      "place": "Don Quijote Sannomiya Kobe",
+      "note": "מה שקרה בפועל: במקום גולד׳ס ג׳ים הלכנו לדון קיחוטה. פלורה קנתה מזוודה. הקבלה מ־20:29, הפירוט בהוצאות."
+    },
+    "live-d8-pokemon": {
+      "id": "live-d8-pokemon",
+      "date": "2026-11-08",
+      "city": "אוסקה",
+      "time": "14:00",
+      "end": "16:00",
+      "status": "planned",
+      "kind": "activity",
+      "source": "live",
+      "priority": true,
+      "special": null,
+      "title": "⚡ Pokémon Center Osaka DX",
+      "place": "Pokemon Center Osaka DX Daimaru Shinsaibashi",
+      "note": "⚠️ במפות לחפש Pokémon Center Osaka DX. ״Pokémon Center Osaka״ בלי DX הוא סניף אחר, ב־Umeda. קומה 9 ב־Daimaru Shinsaibashi, הבניין הראשי (本館), מחובר ליציאה 4 של תחנת Shinsaibashi. לא כל מעלית עוצרת בקומה 9. פתוח 10:00–20:00. מהמלון 13 דקות הליכה, 800 מ׳ (Google Maps). MERCY בצד השני של המלון, אז ממנו כ־25 דקות הליכה (שני המסלולים של Google Maps ביחד), עוברות ליד המלון. שעתיים כי ביום ראשון אחה״צ צפוף מאוד: מבקרת כתבה על כ־20 דקות תור לקופה. סטים חדשים של קלפים נמכרים בהגרלה בלבד; קלפים בודדים בחנויות קלפים."
+    },
+    "live-d11-komeda": {
+      "id": "live-d11-komeda",
+      "date": "2026-11-11",
+      "city": "טוקיו",
+      "time": "19:30",
+      "end": "20:45",
+      "status": "planned",
+      "kind": "food",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "title": "☕ KOMEDA is □ — ארוחת ערב",
+      "place": "KOMEDA is Higashi Ginza 1-13-1 Tsukiji Chuo Tokyo",
+      "note": "בית קפה של Komeda שכל התפריט בו מהצומח (בהסמכת האגודה הטבעונית היפנית): המבורגרים, פנקייק מקמח אורז, סנדוויצ׳ים וקינוחים. קומה 1 ב־Ginza Shochiku Square, ליד יציאה 5 של תחנת Higashi-Ginza. שעות לפי האתר הרשמי: 07:00–22:00, הזמנה אחרונה 21:30. בשעות מאוחרות המנות הפופולריות נגמרות, אז כדאי להגיע מוקדם. טלפון 03-6260-6369. הדרך מ־Ochanomizu ומשך הנסיעה לא אומתו: לבדוק ב־Google Maps. ליד: דייסו Marronnier Gate Ginza 2 בקומה 6, עד 21:00."
+    },
+    "live-d12-masaka-lunch": {
+      "id": "live-d12-masaka-lunch",
+      "date": "2026-11-12",
+      "city": "טוקיו",
+      "status": "planned",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "time": "13:00",
+      "end": "14:00",
+      "kind": "food",
+      "title": "Vegan Izakaya Masaka — ארוחת צהריים",
+      "place": "Vegan Izakaya Masaka Shibuya PARCO B1 15-1 Udagawacho Tokyo",
+      "note": "טבעוני לגמרי (HappyCow, ‏PARCO, ‏Time Out). ‏PARCO קומה B1, אזור Chaos Kitchen. היום 12:00–22:00 לפי Google Maps; סט צהריים 12:00–15:00 לפי Tabelog. אין הזמנות, ולפעמים מחכים לשולחן. הזמנה ב־QR בטלפון. אם יש תור ארוך: Shojin Ramen Sai, ראמן טבעוני לגמרי, ‏11-2 Udagawacho, 3 דק׳ הליכה, היום 11:30–14:45 ו־17:00–22:45."
+    },
+    "live-d12-copic": {
+      "id": "live-d12-copic",
+      "date": "2026-11-12",
+      "city": "טוקיו",
+      "status": "planned",
+      "source": "live",
+      "priority": true,
+      "special": null,
+      "time": "14:00",
+      "end": "15:00",
+      "kind": "activity",
+      "title": "🎨 COPIC — Hands Shibuya ו־Shibuya LOFT",
+      "place": "Hands Shibuya 12-18 Udagawacho Tokyo",
+      "note": "לפי רשימת החנויות הרשמית של COPIC בשתיהן יש את כל הסדרות (Sketch, ‏Ciao, ‏Classic, דיו, Various Ink, Multiliner); מספר הצבעים במלאי משתנה. Hands: ‏12-18 Udagawacho, מחלקה 5C, היום 10:00–21:00, טל׳ 03-3464-4784. LOFT: ‏18-2 Udagawacho, היום 11:00–21:00, טל׳ 03-3462-3807. הליכה לפי Google Maps: Masaka → Hands 2 דק׳, Hands → LOFT 3 דק׳. לא ה־Hands שבתחנה (Scramble Square): שם רק Ciao."
+    },
+    "live-d12-errands": {
+      "id": "live-d12-errands",
+      "date": "2026-11-12",
+      "city": "טוקיו",
+      "status": "planned",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "time": "15:00",
+      "end": "16:45",
+      "kind": "activity",
+      "title": "🛍️ GU, ‏Don Quijote, ‏UNIQLO (מעיל) ו־Daiso",
+      "place": "MEGA Don Quijote Shibuya Honten 28-6 Udagawacho Tokyo",
+      "note": "לפי הסדר, עם זמני הליכה ושעות להיום מ־Google Maps: LOFT → GU (‏32-13 Udagawacho, עד 22:00) 3 דק׳ → MEGA Don Quijote (‏28-6 Udagawacho, 24 שעות) 2 דק׳ → UNIQLO Dogenzaka (‏2-29-5 Dogenzaka, ‏Shibuya Prime, עד 21:00) 3 דק׳ → Daiso Mark City (‏1-12-1 Dogenzaka, קומה 1, עד 21:00) 2 דק׳."
+    },
+    "live-d12-masaka-dinner": {
+      "id": "live-d12-masaka-dinner",
+      "date": "2026-11-12",
+      "city": "טוקיו",
+      "status": "planned",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "time": "17:00",
+      "end": "18:05",
+      "kind": "food",
+      "title": "Vegan Izakaya Masaka — ארוחת ערב",
+      "place": "Vegan Izakaya Masaka Shibuya PARCO B1 15-1 Udagawacho Tokyo",
+      "note": "חוזרות ל־Masaka (טבעוני לגמרי, עד 22:00). להגיע קצת לפני 17:00, כי לפעמים מחכים. לצאת ב־18:05 ל־Uematsu: 10 דק׳ הליכה לפי Google Maps. חלופה טבעונית באותו אזור: Shojin Ramen Sai, ערב מ־17:00."
+    },
+    "live-d12-uematsu": {
+      "id": "live-d12-uematsu",
+      "date": "2026-11-12",
+      "city": "טוקיו",
+      "status": "planned",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "time": "18:15",
+      "end": "18:35",
+      "kind": "activity",
+      "title": "🎨 Uematsu — חנות אחרונה ליד הספא (COPIC)",
+      "place": "Uematsu 2-20-8 Shibuya Tokyo",
+      "note": "חנות ציוד אמנות ותיקה מול Hikarie, בצד המזרחי של התחנה כמו הספא. ברשימה הרשמית של COPIC: ‏Sketch, ‏Classic ודיו. היום 10:30–19:00 לפי Google Maps, טל׳ 03-3400-5556. לצאת ב־18:35–18:40: לספא 5 דק׳ הליכה (350 מ׳)."
+    },
+    "live-d13-itoya": {
+      "id": "live-d13-itoya",
+      "date": "2026-11-13",
+      "city": "טוקיו",
+      "status": "planned",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "kind": "activity",
+      "time": "10:00",
+      "end": "11:00",
+      "title": "✏️🎨 G.Itoya — כתיבה, נייר ו־COPIC (קומה 7)",
+      "place": "Ginza Itoya 2-7-15 Ginza Tokyo",
+      "note": "חנות כלי כתיבה ונייר ענקית, 2-7-15 Ginza. ביום חול 10:00–20:00 לפי האתר הרשמי, טל׳ 03-3561-8311. 🎨 COPIC בקומה 7 — לפי רשימת החנויות הרשמית של COPIC יש בה את כל הסדרות: Sketch, ‏Ciao, ‏Classic, דיו, Acrea ו־Multiliner Plus (מספר הצבעים במלאי משתנה). אם חסר צבע, לפי אותה רשימה (זמני הליכה מ־Itoya לפי Google Maps): Ginza LOFT, ‏2-4-6 Ginza, קומה 5 — 4 דק׳ (240 מ׳), ב׳–ש׳ 11:00–21:00 לפי אתר הבניין; ‏Hands Ginza, ‏Marronnier Gate Ginza 1, קומה 6 — 6 דק׳ (270 מ׳), ‏11:00–21:00 לפי אתרי רשימות. שתיהן נפתחות רק ב־11:00."
+    },
+    "live-d13-muji": {
+      "id": "live-d13-muji",
+      "date": "2026-11-13",
+      "city": "טוקיו",
+      "status": "planned",
+      "source": "live",
+      "priority": false,
+      "special": null,
+      "kind": "activity",
+      "time": "11:10",
+      "end": "11:50",
+      "title": "🛍️ MUJI GINZA — חנות הדגל (או חלופה)",
+      "place": "MUJI GINZA Tokyo",
+      "note": "חנות הדגל של MUJI, ‏11:00–21:00 לפי האתר הרשמי. מ־Itoya ‏3 דק׳ הליכה (220 מ׳) לפי Google Maps. לצאת ב־11:50: ל־AIN SOPH ‏8 דק׳ הליכה (500 מ׳). חלופות באזור: SHISEIDO THE STORE — טיפוח יפני (לפי אתרי רשימות 11:00–20:00, לא אומת ל־2026); Hakuhinkan Toy Park ‏(8-8-11 Ginza, ‏11:00–20:00 לפי האינסטגרם שלהם) — צעצועים ודמויות, בקומה 3 מרצ׳ של KPop Demon Hunters."
+    }
+  },
   "days": {
-    "2037-11-05": {
+    "2026-11-05": {
       "route": "בוקר: צ׳ק־אאוט מ־Shinagawa Prince עם תיק קטן (המזוודות נשלחו לקובה ב־4.11) → Nakano Broadway ומנגה/אספנות → מ־Nakano ישר לתחנת Shinagawa, NOZOMI 53 ב־17:19 → Shin-Kobe 19:53 → CANDEO Kobe, שם מחכות המזוודות. להשאיר 30–45 דקות בתחנה לפני הרכבת."
     },
-    "2037-11-11": {
-      "route": "צ׳ק־אאוט ממלון אוסקה עם תיק קטן (המזוודות נשלחו לאומורי ב־10.11) → ארוחה / סיבוב בשינסאיבאשי → אם COPIC בעדיפות גבוהה: Tools Osaka Umeda בדרך צפונה, רק אם יש די זמן → לצאת לכיוון Shin-Osaka לכל המאוחר ב־17:00 → NOZOMI 46 ב־18:30 → Shinagawa ב־20:49 → נסיעה מקומית אל MYSTAYS PREMIER Omori."
+    "2026-11-11": {
+      "route": "עד 10:30 משאירות בדלפק את המזוודות לשליחה לאומורי, צ׳ק־אאוט ויוצאות עם תיק קטן → BOOKOFF Shinsaibashi לקיי־פופ יד שנייה → צהריים רגועים ב־Green Earth (Honmachi) → Midosuji ל־Shin-Osaka → NOZOMI 406 ב־13:39 → Shinagawa ב־15:58 → צ׳ק־אין ב־MYSTAYS PREMIER Omori → 🎨 COPIC ב־Tools Ochanomizu ‏17:15–18:45 (נסגר ב־19:00) → ☕ ארוחת ערב ב־KOMEDA is בהיגאשי־גינזה (הזמנה אחרונה 21:30) → חזרה לאומורי."
     },
-    "2037-11-15": {
-      "route": "בוקר: צ׳ק־אאוט ב־MYSTAYS Omori ושליחת המזוודות ב־Yamato ל־Oriental Hotel → Shibuya Sky (אם תזמינו) + שווקים וקניות בשיבויה / Ebisu → JR לתחנת Tokyo וארוחה ב־T’s Tantan → קו Keiyo ל־Shin-Urayasu → צ׳ק־אין ב־Oriental Hotel Tokyo Bay וכביסה. זה יום מעבר מלון נפרד, לפני דיסנילנד ב־16.11."
+    "2026-11-15": {
+      "route": "07:00 כביסה במכבסה ליד המלון → צ׳ק־אאוט ב־MYSTAYS Omori ושליחת המזוודות (עם הבגדים הנקיים) ב־Yamato ל־Oriental Hotel → Shibuya Sky (אם תזמינו) + שווקים וקניות בשיבויה / Ebisu עם תיק קטן → תחנת Tokyo: ארוחת ערב ב־T’s Tantan → קו Keiyo ל־Shin-Urayasu → צ׳ק־אין ב־Oriental Hotel Tokyo Bay → axes femme ב־IKSPIARI. זה יום מעבר מלון נפרד, לפני דיסנילנד ב־16.11."
     },
-    "2037-11-03": {
-      "route": "נריטה T1 → Narita Express עד תחנת Tokyo (לקנות במקום) → ארוחה ב־T’s Tantan בתוך התחנה, עם המזוודות → JR ל־Shinagawa → צ׳ק־אין במלון → ארוחת ערב וקניות קלות. המסעדות הן הצעות גמישות ולא הזמנות."
+    "2026-11-03": {
+      "route": "נריטה T1 → Limousine Bus של 15:00 ישר ל־Shinagawa Prince עם המזוודות → צ׳ק־אין → אוכל מ־Uber Eats בחדר ומנוחה."
     },
-    "2037-11-18": {
-      "route": "צ׳ק־אאוט מ־Oriental Hotel Tokyo Bay (עד 12:00, אבל יוצאות קודם) → הליכה לתחנת Shin-Urayasu → Airport Limousine ב־11:03 → נריטה T1 בסביבות 12:05 → LY92 ב־15:45.",
-      "why": "The airport bus is booked for 11:03; the route said to find a bus on the day."
+    "2026-11-07": {
+      "route": "בוקר בחב״ד 10:00–14:30 → שנ״צ במלון עד 17:30 → מוצ״ש: כביסה במלון ו־Don Quijote לקנות מזוודה → ארוחת ערב שהבאנו מחב״ד. בלי גולד׳ס ג׳ים."
+    },
+    "2026-11-13": {
+      "route": "MYSTAYS Omori → גינזה: ארוחת בוקר ב־KOMEDA is (היגאשי־גינזה) → G.Itoya מ־10:00 → MUJI GINZA (או Shiseido / Hakuhinkan) → ✅ AIN SOPH. GINZA ב־12:00, הוזמן (90 דקות; קינוחים לשבת מהפטיסרי ביציאה) → חזרה לאומורי מיד אחרי, להתארגן לשבת. הדלקת נרות בטוקיו בסביבות 16:15 — לוודא את השעה המדויקת מול חב״ד.",
+      "headline": "גינזה: Itoya, ‏AIN SOPH, ‏MUJI + שבת טוקיו",
+      "why": "We did nothing in Ginza but Bic Camera on 4.11, so 13.11 is a Ginza day instead of Shinjuku."
+    },
+    "2026-11-14": {
+      "route": "שבת בבית חב״ד טוקיו. אחרי צאת שבת והבדלה → אימון ב־Gold’s Gym South Tokyo ANNEX, דקה הליכה מתחנת Omori."
+    },
+    "2026-11-08": {
+      "route": "10:30 מזוודה במשלוח Yamato לאוסקה (מגיעה ב־9.11) וצ׳ק־אאוט → Hanshin ישר ל־Kintetsu-Nippombashi → תיק קטן לדלפק המלון → 🍜 MERCY ברגל → ⚡ פוקימון סנטר ב־Daimaru → צ׳ק־אין → 👕 UNIQLO → 🍣 Minamo ב־18:00 → 🧴 טיפוח בדרך חזרה."
+    },
+    "2026-11-04": {
+      "route": "Shinagawa Prince → teamLab Planets → Vegan Ramen UZU במתחם → חזרה למלון → גינזה: Bic Camera → ארוחת ערב מ־7-Eleven במלון (יוגורט, פירות וביצים)."
+    },
+    "2026-11-12": {
+      "route": "MYSTAYS Omori → שיבויה: צהריים ב־Masaka (‏PARCO ‏B1) → COPIC ב־Hands ו־LOFT → GU, ‏Don Quijote, ‏UNIQLO, ‏Daiso → ערב ב־Masaka → Uematsu (COPIC, ליד הספא) → Head Spa Shibuya ANNEX ב־19:00 לשתיכן → חזרה למלון. בלי אופנה ובלי הראג׳וקו."
+    },
+    "2026-11-06": {
+      "headline": "🛍️ קניות וסידורים",
+      "route": "בוקר: בית מרקחת, קפה ב־7-Eleven ו־Don Quijote → פלורה לדואר, אילת מחפשת מזוודה בהרבה חנויות (לא מצאה) → חזרה למלון והכנות לפני ארוחת שבת בחב״ד. בלי הפארק."
     }
   },
   "expenses": {
@@ -114,100 +637,1063 @@
     },
     "uzukyoto": {
       "currency": "ILS",
-      "amount": 341.56,
+      "amount": 371.75,
       "original": {
-        "amount": 17600,
+        "amount": 19160,
         "currency": "JPY"
       },
       "settled": false
     },
     "shinkansen_out": {
       "currency": "ILS",
-      "amount": 589.95,
+      "amount": 492.73,
       "original": {
-        "amount": 30580,
+        "amount": 25540,
         "currency": "JPY"
       },
       "state": "paid",
-      "paidBy": "dana",
+      "paidBy": "ayelet",
       "settled": false,
       "parts": {
-        "dana": 294.97,
-        "noa": 294.98
+        "ayelet": 246.36,
+        "flora": 246.37
       }
     },
     "shinkansen_back": {
       "currency": "ILS",
-      "amount": 571.07,
+      "amount": 483.13,
       "original": {
-        "amount": 29040,
+        "amount": 24570,
         "currency": "JPY"
       },
       "state": "paid",
-      "paidBy": "dana",
+      "paidBy": "ayelet",
       "settled": false
     },
     "disneyland": {
       "currency": "ILS",
-      "amount": 420.3,
+      "amount": 471.74,
       "original": {
-        "amount": 21800,
+        "amount": 24470,
         "currency": "JPY"
       },
-      "paidBy": "dana",
+      "paidBy": "ayelet",
       "settled": false
     },
     "disneysea": {
       "currency": "ILS",
-      "amount": 420.3,
+      "amount": 391.05,
       "original": {
-        "amount": 21800,
+        "amount": 20280,
         "currency": "JPY"
       },
-      "paidBy": "dana",
+      "paidBy": "ayelet",
       "settled": false
     },
     "shared_750": {
-      "title": "מוצ'י · לא חלק מתקציב הטיול",
+      "title": "החזר משותף (לא קשור לטיול)",
       "category": "other",
       "currency": "ILS",
-      "amount": 750,
+      "amount": 745.5,
       "owner": "both",
       "state": "paid",
-      "paidBy": "noa",
+      "paidBy": "flora",
       "settled": false,
       "outsideTrip": true,
       "date": "2026-09-11",
       "at": 1789117200000,
       "addedBy": "claude"
     },
-    "limousine": {
-      "title": "Airport Limousine · Shin-Urayasu → נריטה, שתיכן",
-      "category": "train",
-      "currency": "JPY",
-      "amount": 5800,
+    "amazon-jp-2026-11-01": {
+      "title": "Amazon Japan – הזמנה למלון",
+      "category": "shopping",
+      "currency": "ILS",
+      "amount": 443.78,
+      "original": {
+        "amount": 22280,
+        "currency": "JPY"
+      },
       "owner": "both",
+      "parts": {
+        "ayelet": 364.64,
+        "flora": 79.13
+      },
       "state": "paid",
-      "paidBy": "dana",
+      "paidBy": "ayelet",
       "settled": false,
-      "note": "2 × ¥2,900, שולם בכרטיס אשראי בהזמנה.",
-      "dateLabel": "18.11",
       "date": "2026-11-01",
-      "at": 1793563200000,
-      "addedBy": "claude"
+      "addedBy": "ayelet"
     },
-    "esim_dana": {
-      "title": "eSIM יפן · Voye Global, 30 יום 25GB (לדנה)",
+    "yen-cash-2026-10-25": {
+      "title": "מזומן ביין לפני הטיסה",
       "category": "other",
       "currency": "ILS",
-      "amount": 58,
-      "owner": "dana",
+      "amount": 1422.22,
+      "original": {
+        "amount": 68640,
+        "currency": "JPY"
+      },
+      "owner": "ayelet",
       "state": "paid",
-      "paidBy": "dana",
-      "note": "₪87 פחות הנחה של ₪29. eSIM אחד בלבד בהזמנה.",
-      "date": "2026-10-22",
-      "at": 1792655429000,
-      "addedBy": "claude"
+      "paidBy": "flora",
+      "settled": false,
+      "outsideTrip": true,
+      "date": "2026-10-25",
+      "addedBy": "ayelet"
+    },
+    "limousine_narita": {
+      "paidBy": "ayelet",
+      "shekels": 4.23,
+      "amount": 212.96,
+      "note": "נתוני דמו: הסכום והחלוקה בדויים."
+    },
+    "c-hotel-tax-shinagawa-2026-11-03": {
+      "title": "מס לינה · Shinagawa Prince",
+      "category": "hotel",
+      "currency": "JPY",
+      "owner": "both",
+      "state": "paid",
+      "date": "2026-11-03",
+      "dateLabel": "3.11",
+      "addedBy": "claude",
+      "note": "",
+      "amount": 330,
+      "shekels": 6.57,
+      "paidBy": "flora",
+      "at": 1793743761655
+    },
+    "c-uber-eats-2026-11-03": {
+      "title": "Uber Eats",
+      "category": "food",
+      "currency": "JPY",
+      "owner": "both",
+      "state": "paid",
+      "date": "2026-11-03",
+      "dateLabel": "3.11",
+      "addedBy": "claude",
+      "note": "",
+      "amount": 6070,
+      "shekels": 120.97,
+      "paidBy": "ayelet",
+      "at": 1793743761656
+    },
+    "c-limousine-arrival-2026-11-03": {
+      "title": "Airport Limousine · נריטה → Shinagawa Prince",
+      "category": "train",
+      "currency": "JPY",
+      "owner": "both",
+      "state": "paid",
+      "date": "2026-11-03",
+      "dateLabel": "3.11",
+      "addedBy": "claude",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "amount": 8150,
+      "shekels": 162.33,
+      "paidBy": "ayelet",
+      "at": 1793743761657
+    },
+    "c-heinemann-shared-2026-11-02": {
+      "title": "Heinemann דיוטי פרי · נתב״ג (קנייה משותפת)",
+      "category": "shopping",
+      "currency": "ILS",
+      "amount": 809.18,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "state": "paid",
+      "date": "2026-11-02",
+      "dateLabel": "2.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1793744157487,
+      "parts": {
+        "ayelet": 396.92,
+        "flora": 412.26
+      },
+      "original": {
+        "amount": 258.03,
+        "currency": "USD"
+      }
+    },
+    "c-uzu-tokyo-2026-11-04": {
+      "title": "Vegan Ramen UZU Tokyo",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 13670,
+      "shekels": 273.26,
+      "owner": "both",
+      "parts": {
+        "ayelet": 9650,
+        "flora": 4020
+      },
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-04",
+      "dateLabel": "4.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1793837251637
+    },
+    "c-7eleven-shinagawa-2026-11-04": {
+      "title": "7-Eleven · שינגאווה פרינס",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 2750,
+      "shekels": 55.02,
+      "owner": "both",
+      "parts": {
+        "ayelet": 1450,
+        "flora": 1300
+      },
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-04",
+      "dateLabel": "4.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1793837251638
+    },
+    "c-luggage-2026-11-04": {
+      "title": "שילוח מזוודות · משינגאווה לקובה",
+      "category": "train",
+      "currency": "ILS",
+      "amount": 132.1,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-04",
+      "dateLabel": "4.11",
+      "note": "",
+      "addedBy": "claude",
+      "at": 1793837251642
+    },
+    "c-7eleven-shinagawa-2026-11-05": {
+      "title": "7-Eleven · שינגאווה פרינס",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 850,
+      "shekels": 17,
+      "owner": "both",
+      "parts": {
+        "ayelet": 150,
+        "flora": 710
+      },
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-05",
+      "dateLabel": "5.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1793837251643
+    },
+    "c-7eleven-kobe-2026-11-05": {
+      "title": "7-Eleven · קובה, Kitanagasa-dori",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 2940,
+      "shekels": 58.73,
+      "owner": "both",
+      "parts": {
+        "ayelet": 1220,
+        "flora": 1720
+      },
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-05",
+      "dateLabel": "5.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1793936831880
+    },
+    "c-cocokara-sannomiya-2026-11-06": {
+      "title": "Cocokara Fine · Sannomiya, היציאה המערבית",
+      "category": "shopping",
+      "currency": "JPY",
+      "amount": 3200,
+      "shekels": 64.06,
+      "owner": "both",
+      "parts": {
+        "ayelet": 2270,
+        "flora": 930
+      },
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-06",
+      "dateLabel": "6.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1793936831881
+    },
+    "c-ainsoph-shinjuku-2026-11-05": {
+      "title": "Ain Soph Journey · שינג׳וקו",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 10010,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-05",
+      "dateLabel": "5.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "parts": {
+        "ayelet": 6020,
+        "flora": 3980
+      },
+      "shekels": 200.34
+    },
+    "c-donki-sannomiya-2026-11-06": {
+      "title": "Don Quijote · Sannomiya",
+      "category": "shopping",
+      "currency": "JPY",
+      "amount": 3580,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-06",
+      "dateLabel": "6.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 72.34
+    },
+    "c-laundry-candeo-kobe-2026-11-07": {
+      "title": "כביסה · CANDEO Kobe",
+      "category": "other",
+      "currency": "JPY",
+      "amount": 2040,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-07",
+      "dateLabel": "7.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794054703848,
+      "shekels": 41.16
+    },
+    "c-donki-sannomiya-2026-11-07": {
+      "title": "Don Quijote · Sannomiya",
+      "category": "shopping",
+      "currency": "JPY",
+      "amount": 25400,
+      "owner": "both",
+      "parts": {
+        "ayelet": 5090,
+        "flora": 20310
+      },
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-07",
+      "dateLabel": "7.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794054703849,
+      "shekels": 513.27
+    },
+    "c-luggage-candeo-kobe-2026-11-08": {
+      "title": "שילוח מזוודות · Yamato מ־CANDEO Kobe",
+      "category": "train",
+      "currency": "JPY",
+      "amount": 6830,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "shekels": 138
+    },
+    "c-chabad-kansai-store-2026-11-07": {
+      "title": "חנות חב״ד קנסאי · קובה",
+      "category": "food",
+      "currency": "USD",
+      "amount": 10.81,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-07",
+      "dateLabel": "7.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "shekels": 34.6
+    },
+    "c-vending-drink-flora-2026-11-08": {
+      "title": "מכונת משקאות",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 160,
+      "owner": "flora",
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794115396343,
+      "shekels": 3.17
+    },
+    "c-shojin-sushi-minamo-2026-11-08": {
+      "title": "Shojin Sushi Minamo · ארוחת ערב",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 7080,
+      "owner": "both",
+      "parts": {
+        "ayelet": 2960,
+        "flora": 4120
+      },
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794134152500,
+      "shekels": 143.03
+    },
+    "c-hotel-tax-candeo-osaka-2026-11-08": {
+      "title": "מס לינה · CANDEO Osaka Namba",
+      "category": "hotel",
+      "currency": "JPY",
+      "amount": 990,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794134152501,
+      "shekels": 19.91
+    },
+    "c-familymart-kobe-2026-11-08": {
+      "title": "FamilyMart · Center Plaza, קובה",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 730,
+      "owner": "both",
+      "parts": {
+        "ayelet": 550,
+        "flora": 180
+      },
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794140124404,
+      "shekels": 14.68
+    },
+    "c-laundry-osaka-2026-11-08": {
+      "title": "כביסה · אוסקה (משותפת)",
+      "category": "other",
+      "currency": "JPY",
+      "state": "paid",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "amount": 1000,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 20.3
+    },
+    "c-laundry-flora-osaka-2026-11-08": {
+      "title": "כביסה · אוסקה (רק של פלורה)",
+      "category": "other",
+      "currency": "JPY",
+      "state": "paid",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "amount": 410,
+      "owner": "flora",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 8.27
+    },
+    "c-drying-ayelet-osaka-2026-11-08": {
+      "title": "ייבוש · אוסקה (רק של אילת)",
+      "category": "other",
+      "currency": "JPY",
+      "state": "paid",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "amount": 220,
+      "owner": "ayelet",
+      "paidBy": "flora",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 4.48
+    },
+    "c-mumokuteki-kyoto-2026-11-09": {
+      "title": "mumokuteki cafe · קיוטו",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 6720,
+      "owner": "both",
+      "parts": {
+        "ayelet": 3450,
+        "flora": 3260
+      },
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-09",
+      "dateLabel": "9.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 134.85
+    },
+    "c-usj-lost-world-2026-11-10": {
+      "title": "תה במסעדת Lost World · USJ",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 670,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-10",
+      "dateLabel": "10.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794317647790,
+      "shekels": 13.47
+    },
+    "c-usj-photo-2026-11-10": {
+      "title": "תמונה שלנו מהמתקן · USJ",
+      "category": "attraction",
+      "currency": "JPY",
+      "amount": 4710,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-10",
+      "dateLabel": "10.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794317647790,
+      "shekels": 94.35
+    },
+    "c-seven-eleven-osaka-2026-11-10": {
+      "title": "7-Eleven · סואמונצ׳ו, אוסקה",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 990,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-10",
+      "dateLabel": "10.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794317812035,
+      "shekels": 19.89
+    },
+    "c-usj-three-broomsticks-2026-11-10": {
+      "title": "בטרבירים ב-Three Broomsticks · USJ",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 6990,
+      "owner": "both",
+      "parts": {
+        "ayelet": 5990,
+        "flora": 1000
+      },
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-10",
+      "dateLabel": "10.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794317812035,
+      "shekels": 139.88
+    },
+    "c-mercy-vegan-osaka-2026-11-08": {
+      "title": "MERCY Vegan Factory · צהריים",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 6620,
+      "owner": "ayelet",
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794140037866,
+      "shekels": 133.74
+    },
+    "c-aeon-shinsaibashi-2026-11-08": {
+      "title": "AEON Food Style · מזרח שינסאיבאשי",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 3660,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794406243773,
+      "shekels": 74
+    },
+    "c-aeon-milk-2026-11-11": {
+      "title": "AEON Food Style · חלב",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 350,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-11",
+      "dateLabel": "11.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794406243773,
+      "shekels": 7
+    },
+    "c-7eleven-shin-osaka-2026-11-11": {
+      "title": "7-Eleven · תחנת שין־אוסקה",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 690,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-11",
+      "dateLabel": "11.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794406243773,
+      "shekels": 13.69
+    },
+    "c-mystays-omori-2026-11-11": {
+      "title": "HOTEL MyStays Premier Omori",
+      "category": "hotel",
+      "currency": "JPY",
+      "amount": 1380,
+      "owner": "both",
+      "state": "paid",
+      "paidBy": "flora",
+      "date": "2026-11-11",
+      "dateLabel": "11.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794406243773,
+      "shekels": 27.57
+    },
+    "c-bic-camera-shibuya-2026-11-12": {
+      "state": "paid",
+      "date": "2026-11-12",
+      "dateLabel": "12.11",
+      "addedBy": "claude",
+      "at": 1794534476241,
+      "title": "Bic Camera · שיבויה, היציאה המזרחית",
+      "category": "shopping",
+      "currency": "JPY",
+      "amount": 11580,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "parts": {
+        "ayelet": 8940,
+        "flora": 2640
+      },
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 232.31
+    },
+    "c-7eleven-shibuya-2026-11-12": {
+      "state": "paid",
+      "date": "2026-11-12",
+      "dateLabel": "12.11",
+      "addedBy": "claude",
+      "at": 1794534476241,
+      "title": "7-Eleven · שיבויה",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 1530,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "parts": {
+        "ayelet": 900,
+        "flora": 630
+      },
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 30.7
+    },
+    "c-7eleven-omori-2026-11-12": {
+      "state": "paid",
+      "date": "2026-11-12",
+      "dateLabel": "12.11",
+      "addedBy": "claude",
+      "at": 1794534476241,
+      "title": "7-Eleven · תחנת אומורי",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 1070,
+      "owner": "both",
+      "paidBy": "flora",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 21.42
+    },
+    "c-seiyu-omori-2026-11-12": {
+      "state": "paid",
+      "date": "2026-11-12",
+      "dateLabel": "12.11",
+      "addedBy": "claude",
+      "at": 1794534476241,
+      "title": "SEIYU · אומורי",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 650,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 13.05
+    },
+    "c-daiso-shibuya-2026-11-12": {
+      "state": "paid",
+      "date": "2026-11-12",
+      "dateLabel": "12.11",
+      "addedBy": "claude",
+      "at": 1794534476241,
+      "title": "DAISO · Shibuya Mark City",
+      "category": "shopping",
+      "currency": "JPY",
+      "amount": 2910,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "parts": {
+        "ayelet": 2180,
+        "flora": 730
+      },
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 58.27
+    },
+    "c-luggage-krise-2026-11-11": {
+      "state": "paid",
+      "date": "2026-11-11",
+      "dateLabel": "11.11",
+      "addedBy": "claude",
+      "at": 1794534476241,
+      "title": "שילוח מזוודות · מאוסקה לאומורי (K-RISE)",
+      "category": "train",
+      "currency": "ILS",
+      "amount": 95.81,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים."
+    },
+    "c-donki-dotonbori-2026-11-08": {
+      "state": "paid",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "addedBy": "claude",
+      "at": 1794534476241,
+      "title": "Don Quijote · דוטונבורי",
+      "category": "shopping",
+      "currency": "ILS",
+      "amount": 237.72,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "original": {
+        "amount": 11900,
+        "currency": "JPY"
+      }
+    },
+    "c-masaka-2026-11-12": {
+      "state": "paid",
+      "date": "2026-11-12",
+      "dateLabel": "12.11",
+      "addedBy": "claude",
+      "at": 1794534476241,
+      "title": "Vegan Izakaya Masaka · Shibuya PARCO",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 7320,
+      "owner": "both",
+      "paidBy": "flora",
+      "parts": {
+        "ayelet": 3830,
+        "flora": 3490
+      },
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 146.81
+    },
+    "c-head-spa-shibuya-2026-11-12": {
+      "title": "Shibuya ANNEX Head Spa",
+      "category": "treatment",
+      "currency": "JPY",
+      "amount": 15490,
+      "owner": "ayelet",
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-12",
+      "dateLabel": "12.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794535441795,
+      "shekels": 310.75
+    },
+    "c-lawson-2026-11-08": {
+      "title": "Lawson",
+      "category": "food",
+      "currency": "ILS",
+      "amount": 11.03,
+      "owner": "both",
+      "parts": null,
+      "state": "paid",
+      "paidBy": "ayelet",
+      "date": "2026-11-08",
+      "dateLabel": "8.11",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "addedBy": "claude",
+      "at": 1794535903992,
+      "original": {
+        "amount": 550,
+        "currency": "JPY"
+      }
+    },
+    "c-seiyu-omori-2026-11-11": {
+      "state": "paid",
+      "date": "2026-11-11",
+      "dateLabel": "11.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "SEIYU · אומורי (קנייה גדולה)",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 13460,
+      "owner": "both",
+      "paidBy": "flora",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 268.15
+    },
+    "c-itoya-flora-2026-11-13": {
+      "state": "paid",
+      "date": "2026-11-13",
+      "dateLabel": "13.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "Itoya · גינזה (כלי ציור)",
+      "category": "shopping",
+      "currency": "JPY",
+      "amount": 39660,
+      "owner": "flora",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 795.84
+    },
+    "c-ainsoph-ginza-2026-11-13": {
+      "state": "paid",
+      "date": "2026-11-13",
+      "dateLabel": "13.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "Ain Soph · גינזה",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 13250,
+      "owner": "both",
+      "paidBy": "flora",
+      "parts": {
+        "ayelet": 6480,
+        "flora": 6770
+      },
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 265.84
+    },
+    "c-7eleven-sanno-2026-11-13": {
+      "state": "paid",
+      "date": "2026-11-13",
+      "dateLabel": "13.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "7-Eleven · Sanno, אומורי (מים לשבת)",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 360,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 7.15
+    },
+    "c-mega-donki-omori-2026-11-14-a": {
+      "state": "paid",
+      "date": "2026-11-14",
+      "dateLabel": "14.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "MEGA Don Quijote · אומורי־סאנו",
+      "category": "shopping",
+      "currency": "JPY",
+      "amount": 8080,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "parts": {
+        "ayelet": 590,
+        "flora": 7490
+      },
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 162.08
+    },
+    "c-mega-donki-omori-2026-11-14-b": {
+      "state": "paid",
+      "date": "2026-11-14",
+      "dateLabel": "14.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "MEGA Don Quijote · אומורי־סאנו · הקנייה הפטורה ממס",
+      "category": "shopping",
+      "currency": "JPY",
+      "amount": 1930,
+      "owner": "ayelet",
+      "paidBy": "flora",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 38.66
+    },
+    "c-laundry-omori-2026-11-14-a": {
+      "state": "paid",
+      "date": "2026-11-14",
+      "dateLabel": "14.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "כביסה · אומורי · החלק של אילת",
+      "category": "other",
+      "currency": "JPY",
+      "amount": 1190,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 23.82
+    },
+    "c-laundry-omori-2026-11-14-b": {
+      "state": "paid",
+      "date": "2026-11-14",
+      "dateLabel": "14.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "כביסה · אומורי · החלק של פלורה",
+      "category": "other",
+      "currency": "JPY",
+      "amount": 670,
+      "owner": "both",
+      "paidBy": "flora",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 13.43
+    },
+    "c-chabad-bread-2026-11-14": {
+      "state": "paid",
+      "date": "2026-11-14",
+      "dateLabel": "14.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "לחמניות · בית חב״ד",
+      "category": "food",
+      "currency": "USD",
+      "amount": 11.02,
+      "owner": "both",
+      "paidBy": "flora",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 35.37
+    },
+    "c-yamato-omori-2026-11-15": {
+      "state": "paid",
+      "date": "2026-11-15",
+      "dateLabel": "15.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "שילוח מזוודות · Yamato מ־MyStays אומורי ל־Oriental Tokyo Bay",
+      "category": "other",
+      "currency": "JPY",
+      "amount": 10290,
+      "owner": "both",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 206.44
+    },
+    "c-lawson-minamioi-2026-11-15": {
+      "state": "paid",
+      "date": "2026-11-15",
+      "dateLabel": "15.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "Lawson · מינאמי־אוי (מים)",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 140,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 2.72
+    },
+    "c-itoyokado-daifuku-2026-11-15": {
+      "state": "paid",
+      "date": "2026-11-15",
+      "dateLabel": "15.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "Ito-Yokado · אומורי (דאיפוקו)",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 350,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "parts": {
+        "ayelet": 120,
+        "flora": 230
+      },
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 7.04
+    },
+    "c-van-narita-2026-11-18": {
+      "state": "paid",
+      "date": "2026-11-18",
+      "dateLabel": "18.11",
+      "addedBy": "claude",
+      "at": 1794736883563,
+      "title": "ואן פרטי לנריטה T1 · Klook (18.11)",
+      "category": "train",
+      "currency": "ILS",
+      "amount": 383.8,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים."
+    },
+    "c-atre-shinurayasu-2026-11-15": {
+      "state": "paid",
+      "date": "2026-11-15",
+      "dateLabel": "15.11",
+      "addedBy": "claude",
+      "title": "atré · שין־אוראיאסו (ירקות ופירות)",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 830,
+      "owner": "both",
+      "paidBy": "ayelet",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 16.59
+    },
+    "c-lawson-oriental-2026-11-15": {
+      "state": "paid",
+      "date": "2026-11-15",
+      "dateLabel": "15.11",
+      "addedBy": "claude",
+      "title": "Lawson · Oriental Hotel Tokyo Bay",
+      "category": "food",
+      "currency": "JPY",
+      "amount": 1590,
+      "owner": "both",
+      "paidBy": "flora",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים.",
+      "shekels": 31.93
+    },
+    "kimono": {
+      "title": "KIMONO RENTAL MOMO · גיון",
+      "currency": "JPY",
+      "amount": 11600,
+      "shekels": 232.84,
+      "owner": "ayelet",
+      "paidBy": "ayelet",
+      "state": "paid",
+      "estimate": false,
+      "date": "2026-11-09",
+      "note": "נתוני דמו: הסכום והחלוקה בדויים."
     }
   },
   "photoFolders": {},
@@ -218,38 +1704,56 @@
       "owner": "both"
     },
     "list-mvjdaqs1-8fpz4": {
-      "name": "מתנות (אביה)",
+      "name": "מתנות - משותף",
       "order": 4,
       "owner": "both"
     },
-    "gifts-dana": {
-      "name": "מתנות",
+    "gifts-ayelet": {
+      "name": "מתנות - אילת",
       "order": 2,
-      "owner": "dana"
+      "owner": "ayelet"
     },
-    "gifts-noa": {
-      "name": "מתנות",
+    "gifts-flora": {
+      "name": "מתנות - פלורה",
       "order": 3,
-      "owner": "noa"
+      "owner": "flora",
+      "closed": false
     },
     "flight": {
-      "name": "לפני הטיסה",
-      "owner": "dana"
+      "name": "לפני הטיסה - אילת",
+      "owner": "ayelet",
+      "closed": true
     },
     "list-mvje3s3b-dpxoo": {
-      "name": "לפני הטיסה",
+      "name": "לפני הטיסה - פלורה",
       "order": 1,
-      "owner": "noa"
+      "owner": "flora",
+      "closed": true
     },
     "pack": {
       "order": 6,
-      "name": "לארוז",
-      "owner": "dana"
+      "name": "מזוודה - אילת",
+      "owner": "ayelet"
+    },
+    "list-buy-japan-ayelet": {
+      "name": "לקנות ביפן - אילת",
+      "order": 7,
+      "owner": "ayelet"
+    },
+    "carry-ayelet": {
+      "name": "עולה למטוס - אילת",
+      "order": 6.5,
+      "owner": "ayelet"
+    },
+    "list-tips-japan": {
+      "name": "טיפים שאף אחד לא סיפר לי ביפן",
+      "order": 8,
+      "owner": "both"
     }
   },
   "listItems": {
     "flight.vjw": {
-      "done": false,
+      "done": true,
       "text": "Visit Japan Web"
     },
     "flight.battery": {
@@ -257,7 +1761,7 @@
       "removed": true
     },
     "flight.tickets": {
-      "done": false,
+      "done": true,
       "category": "now"
     },
     "flight.airport": {
@@ -280,25 +1784,25 @@
       "removed": true
     },
     "item-old-mv9k7u9d-qgn5f": {
-      "list": "gifts-dana",
+      "list": "gifts-ayelet",
       "text": "אלבום קיפופ",
-      "note": "שולי",
-      "done": false,
+      "note": "לחברה",
+      "done": true,
       "at": 1792312536447,
       "category": "friends"
     },
     "item-old-mv9k8txm-it9w6": {
-      "list": "gifts-dana",
+      "list": "gifts-ayelet",
       "text": "קלפי פוקימון",
-      "note": "נבו",
-      "done": false,
+      "note": "למשפחה",
+      "done": true,
       "at": 1792312536448,
       "category": "friends"
     },
     "item-old-mv9k8yh5-wm0xw": {
       "list": "list-mvjdaqs1-8fpz4",
       "text": "מצלמה",
-      "note": "אביה",
+      "note": "לעבודה",
       "done": false,
       "at": 1792312536449
     },
@@ -309,14 +1813,6 @@
       "category": "להביא מהארץ",
       "done": false,
       "at": 1792319074788
-    },
-    "item-food-02": {
-      "list": "list-food",
-      "text": "טונה",
-      "note": "12 חבילות במים (2 בשמן)",
-      "category": "להביא מהארץ",
-      "done": false,
-      "at": 1792319074789
     },
     "item-food-03": {
       "list": "list-food",
@@ -358,22 +1854,6 @@
       "done": false,
       "at": 1792319074794
     },
-    "item-food-08": {
-      "list": "list-food",
-      "text": "רוטב סויה",
-      "note": "1",
-      "category": "להביא מהארץ",
-      "done": false,
-      "at": 1792319074795
-    },
-    "item-food-09": {
-      "list": "list-food",
-      "text": "רוטב צ'ילי",
-      "note": "1",
-      "category": "להביא מהארץ",
-      "done": false,
-      "at": 1792319074796
-    },
     "item-food-10": {
       "list": "list-food",
       "text": "דבש",
@@ -381,22 +1861,6 @@
       "category": "להביא מהארץ",
       "done": false,
       "at": 1792319074797
-    },
-    "item-food-11": {
-      "list": "list-food",
-      "text": "רוטב עגבניות",
-      "note": "4 קטנות",
-      "category": "להביא מהארץ",
-      "done": false,
-      "at": 1792319074798
-    },
-    "item-food-12": {
-      "list": "list-food",
-      "text": "מיונז",
-      "note": "1",
-      "category": "להביא מהארץ",
-      "done": false,
-      "at": 1792319074799
     },
     "item-food-13": {
       "list": "list-food",
@@ -438,22 +1902,6 @@
       "done": false,
       "at": 1792319074804
     },
-    "item-food-18": {
-      "list": "list-food",
-      "text": "תבלין לדג מיה",
-      "note": "1",
-      "category": "להביא מהארץ",
-      "done": false,
-      "at": 1792319074805
-    },
-    "item-food-19": {
-      "list": "list-food",
-      "text": "חומץ אורז",
-      "note": "1",
-      "category": "להביא מהארץ",
-      "done": false,
-      "at": 1792319074806
-    },
     "item-food-20": {
       "list": "list-food",
       "text": "חטיף אצות",
@@ -462,18 +1910,9 @@
       "done": false,
       "at": 1792319074807
     },
-    "item-food-21": {
-      "list": "list-food",
-      "text": "שמן קנולה",
-      "note": "1",
-      "category": "להביא מהארץ",
-      "done": false,
-      "at": 1792319074808
-    },
     "item-food-22": {
       "list": "list-food",
       "text": "קרקרים / פריכיות",
-      "note": "",
       "category": "להביא מהארץ",
       "done": false,
       "at": 1792319074809
@@ -481,7 +1920,6 @@
     "item-food-23": {
       "list": "list-food",
       "text": "ביסקוויטים / עוגיות",
-      "note": "",
       "category": "להביא מהארץ",
       "done": false,
       "at": 1792319074810
@@ -497,23 +1935,13 @@
     "item-food-25": {
       "list": "list-food",
       "text": "מסטיקים",
-      "note": "",
       "category": "להביא מהארץ",
       "done": false,
       "at": 1792319074812
     },
-    "item-food-26": {
-      "list": "list-food",
-      "text": "פותחן שימורים",
-      "note": "",
-      "category": "להביא מהארץ",
-      "done": false,
-      "at": 1792319074813
-    },
     "item-food-27": {
       "list": "list-food",
       "text": "סיר חשמלי",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074814
@@ -521,7 +1949,6 @@
     "item-food-28": {
       "list": "list-food",
       "text": "סיר אורז",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074815
@@ -529,7 +1956,6 @@
     "item-food-29": {
       "list": "list-food",
       "text": "סיר ביצים",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074816
@@ -537,7 +1963,6 @@
     "item-food-30": {
       "list": "list-food",
       "text": "ביצים בצבע לבן",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074817
@@ -545,7 +1970,6 @@
     "item-food-31": {
       "list": "list-food",
       "text": "אורז לבן",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074818
@@ -561,7 +1985,6 @@
     "item-food-33": {
       "list": "list-food",
       "text": "ירקות ופירות",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074820
@@ -569,7 +1992,6 @@
     "item-food-34": {
       "list": "list-food",
       "text": "חלב",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074821
@@ -577,7 +1999,6 @@
     "item-food-35": {
       "list": "list-food",
       "text": "טופו לבן",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074822
@@ -585,7 +2006,6 @@
     "item-food-36": {
       "list": "list-food",
       "text": "סלמון / דגים",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074823
@@ -593,7 +2013,6 @@
     "item-food-37": {
       "list": "list-food",
       "text": "קרש חיתוך",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074824
@@ -609,7 +2028,6 @@
     "item-food-39": {
       "list": "list-food",
       "text": "אצות נורי",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074826
@@ -617,7 +2035,6 @@
     "item-food-40": {
       "list": "list-food",
       "text": "תה / קפה",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074827
@@ -625,7 +2042,6 @@
     "item-food-41": {
       "list": "list-food",
       "text": "צידנית",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074828
@@ -633,7 +2049,6 @@
     "item-food-42": {
       "list": "list-food",
       "text": "קרחונית",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074829
@@ -649,7 +2064,6 @@
     "item-food-44": {
       "list": "list-food",
       "text": "סכו\"ם לבשל איתו",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074831
@@ -657,7 +2071,6 @@
     "item-food-45": {
       "list": "list-food",
       "text": "קולפן",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074832
@@ -665,7 +2078,6 @@
     "item-food-46": {
       "list": "list-food",
       "text": "קולפן של כרוב",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074833
@@ -673,7 +2085,6 @@
     "item-food-47": {
       "list": "list-food",
       "text": "חותכנים לבנטו",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074834
@@ -681,7 +2092,6 @@
     "item-food-48": {
       "list": "list-food",
       "text": "שקיות זיפלוק / אוכל",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074835
@@ -689,7 +2099,6 @@
     "item-food-49": {
       "list": "list-food",
       "text": "מלח",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074836
@@ -697,7 +2106,6 @@
     "item-food-50": {
       "list": "list-food",
       "text": "פלפל שחור",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792319074837
@@ -707,233 +2115,41 @@
       "text": "להדפיס את כל ההזמנות",
       "note": "ביום משרד",
       "category": "now",
-      "done": false,
+      "done": true,
       "at": 1792320045527
     },
     "item-sms-package": {
       "list": "flight",
       "text": "לבדוק חבילת SMS בחברת הטלפון האישית",
-      "note": "",
       "category": "now",
       "done": true,
       "at": 1792320045528
     },
     "item-apps": {
       "list": "flight",
-      "text": "להוריד את כל האפליקציות לשתינו",
-      "note": "SmartEX, Suica, Visit Japan Web, Disney, USJ",
+      "text": "להוריד את האפליקציות של הפארקים",
+      "note": "דיסני, יוניברסל",
       "category": "now",
-      "done": false,
+      "done": true,
       "at": 1792320045529
-    },
-    "item-airtag": {
-      "list": "pack",
-      "text": "AirTag למזוודות",
-      "note": "",
-      "category": "electronics",
-      "done": false,
-      "at": 1792320045530
     },
     "flight.cash": {
       "text": "כמה ין במזומן להוציא",
       "note": "להחליט על סכום;",
-      "category": "now"
+      "category": "now",
+      "done": true
     },
     "flight.maps": {
       "note": "טוקיו, קובה, אוסקה וקיוטו",
-      "done": false,
+      "done": true,
       "category": "now"
-    },
-    "item-pack-passports": {
-      "list": "pack",
-      "text": "דרכונים",
-      "note": "וגם צילום של כל דרכון בשני הטלפונים",
-      "category": "documents",
-      "done": false,
-      "at": 1792320339860
-    },
-    "item-pack-printed": {
-      "list": "pack",
-      "text": "הזמנות מודפסות",
-      "note": "בעיקר שני כרטיסי ה־QR המלאים של יוניברסל — כתוב עליהם להדפיס",
-      "category": "documents",
-      "done": false,
-      "at": 1792320339861
-    },
-    "item-pack-addresses": {
-      "list": "pack",
-      "text": "כתובות המלונות ביפנית",
-      "note": "למוניות ולטפסי שליחת המזוודות",
-      "category": "documents",
-      "done": false,
-      "at": 1792320339862
-    },
-    "item-pack-insurance": {
-      "list": "pack",
-      "text": "פוליסת הביטוח ומספר החירום שלה",
-      "note": "מוקד כלל לסיוע רפואי 24/7: ‎+972-3-5789010 · WhatsApp ‎054-4557755. הפוליסה המלאה (3 קבצי PDF) במייל של כלל מ־31.10.",
-      "category": "documents",
-      "done": false,
-      "at": 1792320339863
-    },
-    "item-pack-chargers": {
-      "list": "pack",
-      "text": "מטענים וכבלים לטלפונים",
-      "note": "",
-      "category": "electronics",
-      "done": false,
-      "at": 1792320339864
-    },
-    "item-pack-powerbanks": {
-      "list": "pack",
-      "text": "מטען נייד",
-      "note": "ימי דיסני ויוניברסל ארוכים",
-      "category": "electronics",
-      "done": false,
-      "at": 1792320339865
-    },
-    "item-pack-adapter": {
-      "list": "pack",
-      "text": "מתאם חשמל ליפן",
-      "note": "שני פינים שטוחים",
-      "category": "electronics",
-      "done": false,
-      "at": 1792320339866
-    },
-    "item-pack-layers": {
-      "list": "pack",
-      "text": "שכבות לנובמבר קריר",
-      "note": "",
-      "category": "clothes",
-      "done": false,
-      "at": 1792320339867
-    },
-    "item-pack-rain": {
-      "list": "pack",
-      "text": "מעיל גשם קל או מטרייה",
-      "note": "",
-      "category": "clothes",
-      "done": false,
-      "at": 1792320339868
-    },
-    "item-pack-shoes": {
-      "list": "pack",
-      "text": "נעלי הליכה נוחות",
-      "note": "הרבה הליכה, ושני ימי דיסני",
-      "category": "clothes",
-      "done": false,
-      "at": 1792320339869
-    },
-    "item-pack-gym": {
-      "list": "pack",
-      "text": "בגדי ונעלי אימון",
-      "note": "Gold’s Gym בקובה ובאומורי",
-      "category": "clothes",
-      "done": false,
-      "at": 1792320339870
-    },
-    "item-pack-shabbat": {
-      "list": "pack",
-      "text": "בגדי שבת",
-      "note": "לשתי השבתות",
-      "category": "clothes",
-      "done": false,
-      "at": 1792320339871
-    },
-    "item-pack-socks": {
-      "list": "pack",
-      "text": "גרביים יפות",
-      "note": "חולצים נעליים במקדשים ובחלק מהמסעדות",
-      "category": "clothes",
-      "done": false,
-      "at": 1792320339872
-    },
-    "item-pack-trousers": {
-      "list": "pack",
-      "text": "מכנסיים שאפשר להפשיל",
-      "note": "ל־teamLab ב־4.11",
-      "category": "clothes",
-      "done": false,
-      "at": 1792320339873
-    },
-    "item-pack-towel": {
-      "list": "pack",
-      "text": "מגבת ידיים קטנה",
-      "note": "בהרבה שירותים ביפן אין מגבות נייר",
-      "category": "toiletries",
-      "done": false,
-      "at": 1792320339874
-    },
-    "item-pack-detergent": {
-      "list": "pack",
-      "text": "דפי כביסה",
-      "note": "",
-      "category": "toiletries",
-      "done": false,
-      "at": 1792320339875
-    },
-    "item-pack-wipes": {
-      "list": "pack",
-      "text": "מגבונים",
-      "note": "",
-      "category": "toiletries",
-      "done": false,
-      "at": 1792320339876
-    },
-    "item-pack-meds": {
-      "list": "pack",
-      "text": "תרופות קבועות עם מרשם",
-      "note": "",
-      "category": "meds",
-      "done": false,
-      "at": 1792320339877
-    },
-    "item-pack-firstaid": {
-      "list": "pack",
-      "text": "משככי כאבים, פלסטרים, תרופות לבטן ולאלרגיה",
-      "note": "",
-      "category": "meds",
-      "done": false,
-      "at": 1792320339878
-    },
-    "item-pack-meds-check": {
-      "list": "pack",
-      "text": "לבדוק כל תרופה מול חוקי היבוא של יפן",
-      "note": "חלק מתרופות ההצטננות הנפוצות אסורות שם",
-      "category": "meds",
-      "done": false,
-      "at": 1792320339879
-    },
-    "item-pack-coins": {
-      "list": "pack",
-      "text": "ארנק מטבעות",
-      "note": "ביפן משתמשים בהרבה מטבעות",
-      "category": "כללי",
-      "done": false,
-      "at": 1792320339880
-    },
-    "item-pack-trash": {
-      "list": "pack",
-      "text": "שקית קטנה לזבל",
-      "note": "אין הרבה פחים ברחוב",
-      "category": "כללי",
-      "done": false,
-      "at": 1792320339881
-    },
-    "item-pack-foldbag": {
-      "list": "pack",
-      "text": "תיק מתקפל ריק",
-      "note": "למתנות בדרך הביתה",
-      "category": "כללי",
-      "done": false,
-      "at": 1792320339882
     },
     "item-flight-smartex": {
       "list": "flight",
       "text": "SmartEX: לשייך את כרטיסי השינקנסן ל־Suica או להפיק QR",
       "note": "5.11 ו־11.11",
       "category": "now",
-      "done": false,
+      "done": true,
       "at": 1792320339883
     },
     "item-flight-limousine": {
@@ -941,7 +2157,7 @@
       "text": "להזמין Airport Limousine ל־18.11",
       "note": "מ־Shin-Urayasu לנריטה T1 — עדיין לא הוזמן",
       "category": "now",
-      "done": false,
+      "done": true,
       "at": 1792320339884
     },
     "item-flight-disney": {
@@ -949,7 +2165,7 @@
       "text": "אפליקציית דיסני + שני הכרטיסים",
       "note": "ולבדוק אם מותר להכניס אוכל לפארק",
       "category": "now",
-      "done": false,
+      "done": true,
       "at": 1792320339888
     },
     "item-flight-shuttle": {
@@ -957,7 +2173,7 @@
       "text": "לבדוק שעות שאטל של Oriental Hotel",
       "note": "ל־16–17.11",
       "category": "now",
-      "done": false,
+      "done": true,
       "at": 1792320339889
     },
     "item-flight-baggage": {
@@ -987,7 +2203,6 @@
     "item-food-soap": {
       "list": "list-food",
       "text": "סבון כלים וספוג",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792320339895
@@ -995,7 +2210,6 @@
     "item-food-paper": {
       "list": "list-food",
       "text": "מגבות נייר",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792320339896
@@ -1003,7 +2217,6 @@
     "item-food-disposable": {
       "list": "list-food",
       "text": "צלחות וכוסות חד־פעמיות",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792320339897
@@ -1011,7 +2224,6 @@
     "item-food-foil": {
       "list": "list-food",
       "text": "נייר כסף",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792320339898
@@ -1019,7 +2231,6 @@
     "item-food-bags": {
       "list": "list-food",
       "text": "שקיות זבל",
-      "note": "",
       "category": "לקנות ביפן",
       "done": false,
       "at": 1792320339899
@@ -1047,25 +2258,16 @@
     "flight.teamlab": {
       "removed": true
     },
-    "item-mvdzh8ul-s6cfb": {
-      "list": "pack",
-      "text": "בודק משקל למזוודה",
-      "note": "",
-      "category": "electronics",
-      "done": false,
-      "at": 1792337513997
-    },
     "flight.esim": {
       "done": false,
       "text": "eSIM",
       "category": "",
-      "removed": false,
-      "note": "לדנה נקנה (Voye Global, יפן 30 יום 25GB, 22.10) — להתקין לפני הטיסה. לנועה לא נמצא eSIM במייל; לבדוק."
+      "removed": true
     },
     "item-mvjb7287-7mlkv": {
-      "list": "gifts-noa",
+      "list": "gifts-flora",
       "text": "מאצ'ה",
-      "note": "גללללל",
+      "note": "לשכנה",
       "category": "friends",
       "done": false,
       "at": 1792659525127
@@ -1073,16 +2275,16 @@
     "item-mvjb7an5-ypdv7": {
       "list": "list-mvjdaqs1-8fpz4",
       "text": "מאצ'ה",
-      "note": "אביה",
+      "note": "לעצמי",
       "category": "",
-      "done": false,
+      "done": true,
       "at": 1792659536033,
       "photo": "ccca3086-533c-4a75-88ca-076641f8eeaf"
     },
     "item-mvjb7j8f-f1rl7": {
       "list": "list-mvjdaqs1-8fpz4",
       "text": "מוצ'י",
-      "note": "אביה",
+      "note": "לחברה",
       "category": "",
       "done": false,
       "at": 1792659547167
@@ -1090,56 +2292,56 @@
     "item-mvjb7tds-nrb7r": {
       "list": "list-mvjdaqs1-8fpz4",
       "text": "פטל מצופה מאצ'ה",
-      "note": "אביה",
+      "note": "למשפחה",
       "category": "",
       "done": false,
       "at": 1792659560320
     },
     "item-mvjb8isx-pgmx6": {
-      "list": "gifts-noa",
+      "list": "gifts-flora",
       "text": "ממתקים שישרדו משלוח",
-      "note": "קלי",
+      "note": "לעבודה",
       "category": "family",
-      "done": false,
+      "done": true,
       "at": 1792659593265
     },
     "item-mvjb8y3d-ty13m": {
-      "list": "gifts-noa",
+      "list": "gifts-flora",
       "text": "סט סכינים",
-      "note": "נועה",
+      "note": "לשכנה",
       "category": "us",
       "done": false,
       "at": 1792659613081
     },
     "item-mvjb94q9-pwwyn": {
-      "list": "gifts-noa",
+      "list": "gifts-flora",
       "text": "ניילון נצמד",
-      "note": "נועה",
+      "note": "לעצמי",
       "category": "us",
       "done": false,
       "at": 1792659621681
     },
     "item-mvjb9f3f-5g3jr": {
-      "list": "gifts-noa",
+      "list": "gifts-flora",
       "text": "ספריי קירור לגוף",
-      "note": "נועה",
+      "note": "לחברה",
       "category": "us",
       "done": false,
       "at": 1792659635115
     },
     "item-mvjb9siq-9xnsl": {
-      "list": "gifts-noa",
+      "list": "gifts-flora",
       "text": "שעון",
-      "note": "זאב https://www.discovery-japan.me/category/select/pid/459/language/en/currency/JPY?category=watch",
+      "note": "למשפחה",
       "category": "family",
-      "done": false,
+      "done": true,
       "at": 1792659652514,
       "photo": "3edad8d2-c46f-47ee-92e7-96bbad1e29fd"
     },
     "item-mvjb9xxt-leue7": {
-      "list": "gifts-noa",
+      "list": "gifts-flora",
       "text": "מצלמה",
-      "note": "זאב · סוני, עדיף DSC-T700 (נפתחת בהזזה) · לבדוק איזה כרטיס זיכרון וסוללה צריך",
+      "note": "לעבודה",
       "category": "family",
       "done": false,
       "at": 1792659659537,
@@ -1148,7 +2350,7 @@
     "item-mvjdgtym-w94rm": {
       "list": "list-mvjdaqs1-8fpz4",
       "text": "מילוי למסכת שער fino",
-      "note": "",
+      "note": "לשכנה",
       "photo": "5ffaa854-9686-4da7-879e-a6c2ae289d76",
       "done": false,
       "at": 1792663340206
@@ -1156,7 +2358,7 @@
     "item-mvjdi0y6-xp5jf": {
       "list": "list-mvjdaqs1-8fpz4",
       "text": "מסכת אורז המשחה",
-      "note": "",
+      "note": "לעצמי",
       "photo": "afcd3875-2733-4cf5-b65d-59c90a8f73d5",
       "done": false,
       "at": 1792663395918
@@ -1165,26 +2367,25 @@
       "list": "list-mvje3s3b-dpxoo",
       "text": "Visit Japan Web",
       "note": "לשמור את קודי ה־QR של הביקורת והמכס, שיעבדו גם בלי אינטרנט",
-      "done": false,
+      "done": true,
       "at": 1792671795474,
       "category": "now"
     },
     "item-mvjiivop-8jmp1": {
       "list": "list-mvje3s3b-dpxoo",
       "text": "ביטוח נסיעות",
-      "note": "",
       "done": true,
       "at": 1792671833833,
       "category": "now"
     },
     "flight.insurance": {
-      "note": "לדנה: כלל ״מדיכלל עולמי״, נרכשה 31.10. לנועה לא נמצאה פוליסה במייל של דנה — לבדוק."
+      "done": true
     },
     "item-mvjijqqd-dg5c4": {
       "list": "list-mvje3s3b-dpxoo",
       "text": "eSIM",
       "note": "להתקין מראש, להפעיל בנחיתה",
-      "done": false,
+      "done": true,
       "at": 1792671874069,
       "category": "now"
     },
@@ -1201,8 +2402,7 @@
     "item-mvjilwyp-erwyt": {
       "list": "list-mvje3s3b-dpxoo",
       "text": "כרטיס אשראי בלי עמלת מט״ח",
-      "note": "",
-      "done": false,
+      "done": true,
       "at": 1792671975457
     },
     "flight.shabbat": {
@@ -1212,36 +2412,36 @@
       "list": "list-mvje3s3b-dpxoo",
       "text": "צ׳ק־אין אונליין",
       "note": "נפתח 24 שעות לפני ההמראה",
-      "done": false,
+      "done": true,
       "at": 1792672034275
     },
     "item-mvjio03l-0o8ti": {
       "list": "list-mvje3s3b-dpxoo",
       "text": "מפות אופליין בגוגל מפות",
       "note": "טוקיו, קובה, אוסקה וקיוטו",
-      "done": false,
+      "done": true,
       "at": 1792672072833
     },
     "item-mvjippkg-sp03n": {
-      "list": "gifts-dana",
+      "list": "gifts-ayelet",
       "text": "סקין קייר",
-      "note": "רבקה, רננה, אלה ותמימה",
+      "note": "לחברה",
       "category": "friends",
       "done": false,
       "at": 1792672152496
     },
     "item-mvjiqdg1-7vmzk": {
-      "list": "gifts-dana",
+      "list": "gifts-ayelet",
       "text": "מרקרים קופיק",
-      "note": "אילת",
+      "note": "למשפחה",
       "category": "us",
-      "done": false,
+      "done": true,
       "at": 1792672183441
     },
     "item-mvjiqm6d-zpw5l": {
-      "list": "gifts-dana",
+      "list": "gifts-ayelet",
       "text": "סקין קייר",
-      "note": "אחיות שלי",
+      "note": "לעבודה",
       "category": "family",
       "done": false,
       "at": 1792672194757
@@ -1254,12 +2454,12 @@
     "link.5gsjgw15ga6eq": {
       "of": "item-mvjii235-jpo3w",
       "list": "flight",
-      "done": false
+      "done": true
     },
     "link.v5sbb01j9u5bg": {
       "of": "item-mvjiivop-8jmp1",
       "list": "flight",
-      "done": false
+      "done": true
     },
     "link.1rsuxhkl6rnhu": {
       "of": "item-sms-package",
@@ -1269,29 +2469,1462 @@
     "link.1fsficrlpynp5": {
       "of": "item-flight-smartex",
       "list": "list-mvje3s3b-dpxoo",
-      "done": false
+      "done": true
+    },
+    "item-mvnrqchy-kh2yo": {
+      "list": "list-mvje3s3b-dpxoo",
+      "text": "להזמין ין מזומן לשדה התעופה",
+      "category": "now",
+      "done": true,
+      "at": 1792929163462
+    },
+    "link.lhi1a81ag8btu": {
+      "of": "item-apps",
+      "list": "list-mvje3s3b-dpxoo",
+      "done": true
+    },
+    "item-mvnrtb8h-jy2uo": {
+      "list": "flight",
+      "text": "לקנות תיק גב",
+      "category": "now",
+      "done": true,
+      "at": 1792929301793
+    },
+    "item-mvnru342-w4qx8": {
+      "list": "flight",
+      "text": "דברים לטיסה ארוכה",
+      "note": "למשל כרית לצוואר",
+      "category": "now",
+      "done": true,
+      "at": 1792929337922
+    },
+    "link.1qte27e12r5hlc": {
+      "of": "item-mvnru342-w4qx8",
+      "list": "list-mvje3s3b-dpxoo",
+      "done": true
+    },
+    "item-mvnrvces-jsruq": {
+      "list": "gifts-ayelet",
+      "text": "מצלמה",
+      "note": "לשכנה",
+      "category": "us",
+      "done": true,
+      "at": 1792929396631
+    },
+    "item-mvpjtfjq-kqaza": {
+      "list": "flight",
+      "text": "לעשות קניות בסופר",
+      "done": true,
+      "at": 1793036802807
+    },
+    "item-mvqzdmbv-vi9wh": {
+      "list": "flight",
+      "text": "להתקין איסים",
+      "category": "now",
+      "done": true,
+      "at": 1793123405131
+    },
+    "item-mvxk9vrf-8l1p1": {
+      "list": "gifts-ayelet",
+      "text": "מתנת אנימה",
+      "note": "לעצמי",
+      "category": "friends",
+      "done": true,
+      "at": 1793521299724
+    },
+    "item-mvxslpbc-u5558": {
+      "list": "gifts-ayelet",
+      "text": "מתנות",
+      "note": "לחברה",
+      "category": "friends",
+      "done": false,
+      "at": 1793535288168
+    },
+    "item-pack2-1": {
+      "list": "pack",
+      "text": "5 ג׳ינסים",
+      "category": "מכנסיים",
+      "done": true,
+      "at": 1793550236256
+    },
+    "item-pack2-2": {
+      "list": "pack",
+      "text": "מכנס פוטר",
+      "category": "מכנסיים",
+      "done": true,
+      "at": 1793550236257
+    },
+    "item-pack2-3": {
+      "list": "pack",
+      "text": "מכנס אלגנט",
+      "category": "מכנסיים",
+      "done": true,
+      "at": 1793550236258
+    },
+    "item-pack2-4": {
+      "list": "pack",
+      "text": "2 טייצים",
+      "category": "מכנסיים",
+      "done": true,
+      "at": 1793550236259
+    },
+    "item-pack2-5": {
+      "list": "pack",
+      "text": "חצאית קצרה",
+      "category": "חצאיות ושמלות",
+      "done": true,
+      "at": 1793550236260
+    },
+    "item-pack2-6": {
+      "list": "pack",
+      "text": "חצאית ארוכה",
+      "category": "חצאיות ושמלות",
+      "done": true,
+      "at": 1793550236261
+    },
+    "item-pack2-7": {
+      "list": "pack",
+      "text": "שמלה קצרה",
+      "category": "חצאיות ושמלות",
+      "done": true,
+      "at": 1793550236262
+    },
+    "item-pack2-8": {
+      "list": "pack",
+      "text": "מגף ארוך",
+      "category": "נעליים",
+      "done": true,
+      "at": 1793550236263
+    },
+    "item-pack2-9": {
+      "list": "pack",
+      "text": "נעלי אולסטאר",
+      "category": "נעליים",
+      "done": true,
+      "at": 1793550236264
+    },
+    "item-pack2-10": {
+      "list": "pack",
+      "text": "גופית אימון",
+      "category": "אימון",
+      "done": true,
+      "at": 1793550236265
+    },
+    "item-pack2-12": {
+      "list": "pack",
+      "text": "סוודר אימון",
+      "category": "אימון",
+      "done": true,
+      "at": 1793550236267
+    },
+    "item-pack2-14": {
+      "list": "pack",
+      "text": "מכנסיים קצרים למתחת לחצאיות",
+      "category": "תחתונים",
+      "done": true,
+      "at": 1793550236269
+    },
+    "item-pack2-101": {
+      "list": "pack",
+      "text": "חזיות",
+      "category": "תחתונים",
+      "done": true,
+      "at": 1793550295891
+    },
+    "item-pack2-102": {
+      "list": "pack",
+      "text": "5 גופיות",
+      "category": "חולצות",
+      "done": true,
+      "at": 1793550358205
+    },
+    "item-pack2-103": {
+      "list": "pack",
+      "text": "6 סוודרים",
+      "category": "סוודרים ומעיל",
+      "done": true,
+      "at": 1793550295893
+    },
+    "item-pack2-104": {
+      "list": "pack",
+      "text": "מעיל",
+      "category": "סוודרים ומעיל",
+      "done": true,
+      "at": 1793550295894
+    },
+    "item-pack2-105": {
+      "list": "pack",
+      "text": "גרביים ארוכות",
+      "category": "גרביים",
+      "done": true,
+      "at": 1793550295895
+    },
+    "item-pack2-106": {
+      "list": "pack",
+      "text": "גרביים קצרות",
+      "category": "גרביים",
+      "done": true,
+      "at": 1793550295896
+    },
+    "item-pack2-107": {
+      "list": "pack",
+      "text": "גרביים מחממות",
+      "category": "גרביים",
+      "done": true,
+      "at": 1793550295897
+    },
+    "item-pack2-108": {
+      "list": "pack",
+      "text": "ג׳ל לשיער",
+      "category": "שיער",
+      "done": true,
+      "at": 1793550295898
+    },
+    "item-pack2-109": {
+      "list": "pack",
+      "text": "קרם לשיער",
+      "category": "שיער",
+      "done": true,
+      "at": 1793550295899
+    },
+    "item-pack2-110": {
+      "list": "pack",
+      "text": "מגן חום לשיער",
+      "category": "שיער",
+      "done": true,
+      "at": 1793550295900
+    },
+    "item-pack2-111": {
+      "list": "pack",
+      "text": "שמפו ומסכה לשיער",
+      "category": "שיער",
+      "done": true,
+      "at": 1793550295901
+    },
+    "item-pack2-112": {
+      "list": "pack",
+      "text": "מברשת שיער",
+      "category": "שיער",
+      "done": true,
+      "at": 1793550295902
+    },
+    "item-pack2-113": {
+      "list": "pack",
+      "text": "קליפסים",
+      "category": "שיער",
+      "done": true,
+      "at": 1793550295903
+    },
+    "item-pack2-114": {
+      "list": "pack",
+      "text": "גומיות",
+      "category": "שיער",
+      "done": true,
+      "at": 1793550295904
+    },
+    "item-pack2-115": {
+      "list": "pack",
+      "text": "משטח חום למחליק",
+      "category": "שיער",
+      "done": true,
+      "at": 1793550295905
+    },
+    "item-pack2-116": {
+      "list": "pack",
+      "text": "קרם הגנה",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550295906
+    },
+    "item-pack2-117": {
+      "list": "pack",
+      "text": "קרם לחות",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550295907
+    },
+    "item-pack2-118": {
+      "list": "pack",
+      "text": "מסיר איפור",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550295908
+    },
+    "item-pack2-119": {
+      "list": "pack",
+      "text": "מים מיסלריים",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550295909
+    },
+    "item-pack2-120": {
+      "list": "pack",
+      "text": "צמר גפן",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550295910
+    },
+    "item-pack2-121": {
+      "list": "pack",
+      "text": "קיסמי אוזניים",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550295911
+    },
+    "item-pack2-122": {
+      "list": "pack",
+      "text": "מברשת שיניים",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550295912
+    },
+    "item-pack2-123": {
+      "list": "pack",
+      "text": "משחת שיניים",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550295913
+    },
+    "item-pack2-124": {
+      "list": "pack",
+      "text": "דאודורנט",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550295914
+    },
+    "item-pack2-125": {
+      "list": "pack",
+      "text": "בושם",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550295915
+    },
+    "item-pack2-127": {
+      "list": "pack",
+      "text": "איפור",
+      "note": "כולל מברשות וספוג, בתיק האיפור",
+      "category": "תכשיטים ואיפור",
+      "done": true,
+      "at": 1793550295917
+    },
+    "item-pack2-128": {
+      "list": "carry-ayelet",
+      "text": "אוזניות",
+      "category": "אלקטרוניקה",
+      "done": true,
+      "at": 1793550295918
+    },
+    "item-pack2-129": {
+      "list": "carry-ayelet",
+      "text": "מטען נייד",
+      "note": "חובה בתיק היד, אסור במזוודה",
+      "category": "אלקטרוניקה",
+      "done": true,
+      "at": 1793550295919
+    },
+    "item-pack2-130": {
+      "list": "carry-ayelet",
+      "text": "מגבונים",
+      "category": "לטיסה",
+      "done": true,
+      "at": 1793550295920
+    },
+    "item-pack2-131": {
+      "list": "carry-ayelet",
+      "text": "טישו",
+      "category": "לטיסה",
+      "done": true,
+      "at": 1793550295921
+    },
+    "item-pack2-132": {
+      "list": "carry-ayelet",
+      "text": "אטמי אוזניים",
+      "category": "לטיסה",
+      "done": true,
+      "at": 1793550295922
+    },
+    "item-pack2-133": {
+      "list": "carry-ayelet",
+      "text": "שמיכה",
+      "category": "לטיסה",
+      "done": true,
+      "at": 1793550295923
+    },
+    "item-pack2-134": {
+      "list": "carry-ayelet",
+      "text": "כרית לצוואר",
+      "category": "לטיסה",
+      "done": true,
+      "at": 1793550295924
+    },
+    "item-pack2-135": {
+      "list": "carry-ayelet",
+      "text": "כיסוי עיניים",
+      "category": "לטיסה",
+      "done": true,
+      "at": 1793550295925
+    },
+    "item-flight-movies": {
+      "list": "flight",
+      "text": "להוריד סרטים",
+      "done": true,
+      "at": 1793550341207
+    },
+    "item-pack2-201": {
+      "list": "pack",
+      "text": "ספרים לשבת",
+      "category": "שבת",
+      "done": true,
+      "at": 1793550341208
+    },
+    "item-pack2-202": {
+      "list": "pack",
+      "text": "שעון יד לשבת",
+      "category": "שבת",
+      "done": true,
+      "at": 1793550341209
+    },
+    "item-pack2-203": {
+      "list": "carry-ayelet",
+      "text": "משקפי שמש",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793550341210
+    },
+    "item-pack2-211": {
+      "list": "pack",
+      "text": "7 חולצות קצרות",
+      "category": "חולצות",
+      "done": true,
+      "at": 1793550358206
+    },
+    "item-pack2-212": {
+      "list": "pack",
+      "text": "7 חולצות ארוכות",
+      "category": "חולצות",
+      "done": true,
+      "at": 1793550358207
+    },
+    "item-pack2-213": {
+      "list": "pack",
+      "text": "פיג׳מה קצרה",
+      "category": "פיג׳מות",
+      "done": true,
+      "at": 1793550358208
+    },
+    "item-pack2-214": {
+      "list": "pack",
+      "text": "2 פיג׳מות ארוכות",
+      "category": "פיג׳מות",
+      "done": true,
+      "at": 1793550358209
+    },
+    "item-mvy1soq1-eqfz2": {
+      "list": "gifts-ayelet",
+      "text": "סכין שף",
+      "note": "למשפחה",
+      "category": "family",
+      "done": false,
+      "at": 1793550730538
+    },
+    "item-pack2-301": {
+      "list": "carry-ayelet",
+      "text": "דרכונים",
+      "category": "מסמכים",
+      "done": true,
+      "at": 1793550848258
+    },
+    "item-pack2-302": {
+      "list": "carry-ayelet",
+      "text": "הזמנות מודפסות",
+      "category": "מסמכים",
+      "done": false,
+      "at": 1793550848258
+    },
+    "item-pack2-303": {
+      "list": "carry-ayelet",
+      "text": "מתאם חשמל ליפן",
+      "category": "אלקטרוניקה",
+      "done": true,
+      "at": 1793550848258
+    },
+    "item-pack2-304": {
+      "list": "carry-ayelet",
+      "text": "מטען לטלפון + כבלים",
+      "category": "אלקטרוניקה",
+      "done": true,
+      "at": 1793550848258
+    },
+    "item-pack2-305": {
+      "list": "carry-ayelet",
+      "text": "מטרייה מתקפלת",
+      "note": "גשם צפוי ביום הנחיתה וב־5.11",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793550848258
+    },
+    "item-pack2-309": {
+      "list": "carry-ayelet",
+      "text": "שפתון לחות",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550848258
+    },
+    "item-pack2-310": {
+      "list": "carry-ayelet",
+      "text": "קרם ידיים",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550848258
+    },
+    "item-buy-1": {
+      "list": "list-buy-japan-ayelet",
+      "text": "מייבש שיער",
+      "note": "בטוקיו ביום הראשון: צריך כבר במלון הראשון",
+      "category": "",
+      "done": false,
+      "at": 1793550848258
+    },
+    "item-buy-2": {
+      "list": "list-buy-japan-ayelet",
+      "text": "צעיף",
+      "note": "בטוקיו בימים הראשונים (יוניקלו/דייסו), לפני הקור מ־7.11",
+      "category": "",
+      "done": false,
+      "at": 1793550848258
+    },
+    "item-buy-3": {
+      "list": "list-buy-japan-ayelet",
+      "text": "כפפות",
+      "note": "בטוקיו בימים הראשונים (יוניקלו/דייסו), לפני הקור מ־7.11",
+      "category": "",
+      "done": false,
+      "at": 1793550848258
+    },
+    "item-pack3-1": {
+      "list": "carry-ayelet",
+      "text": "תיק גב לטיסה",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793550895553
+    },
+    "item-pack3-2": {
+      "list": "carry-ayelet",
+      "text": "תיק קטן ליציאות",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793550895553
+    },
+    "item-pack3-3": {
+      "list": "carry-ayelet",
+      "text": "ארנק מטבעות",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793550895553
+    },
+    "item-pack3-4": {
+      "list": "pack",
+      "text": "שקיות לזבל",
+      "note": "כמעט אין פחים ברחוב",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793550895553
+    },
+    "item-pack3-6": {
+      "list": "pack",
+      "text": "בודק משקל למזוודה",
+      "category": "אלקטרוניקה",
+      "done": true,
+      "at": 1793550895553
+    },
+    "item-pack3-8": {
+      "list": "pack",
+      "text": "סכיני גילוח",
+      "note": "במזוודה הגדולה, לא בתיק היד",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550895553
+    },
+    "item-pack3-9": {
+      "list": "pack",
+      "text": "קרם גילוח",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550895553
+    },
+    "item-buy-4": {
+      "list": "list-buy-japan-ayelet",
+      "text": "מגבת ידיים קטנה",
+      "note": "הרבה שירותים בלי מגבות נייר",
+      "category": "",
+      "done": false,
+      "at": 1793550895553
+    },
+    "item-buy-5": {
+      "list": "list-buy-japan-ayelet",
+      "text": "דפי כביסה",
+      "note": "לכביסה בקובה ובמלון של דיסני",
+      "category": "",
+      "done": false,
+      "at": 1793550895553
+    },
+    "item-pack4-1": {
+      "list": "carry-ayelet",
+      "text": "בקבוק מים רב־פעמי",
+      "note": "ריק במעבר הבידוק, למלא אחריו ולשתות הרבה: יבש בטיסה",
+      "category": "לטיסה",
+      "done": true,
+      "at": 1793550998927
+    },
+    "item-pack4-2": {
+      "list": "carry-ayelet",
+      "text": "חטיפים, כריך ואוכל",
+      "note": "לגמור את מה שיש בו בשר לפני הנחיתה: אסור להכניס מוצרי בשר ליפן",
+      "category": "לטיסה",
+      "done": true,
+      "at": 1793550998927
+    },
+    "item-pack4-3": {
+      "list": "carry-ayelet",
+      "text": "ג׳ל חיטוי לידיים",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550998927
+    },
+    "item-pack4-4": {
+      "list": "pack",
+      "text": "שקית לכביסה מלוכלכת",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793550998927
+    },
+    "item-pack4-5": {
+      "list": "pack",
+      "text": "פינצטה",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793550998927
+    },
+    "item-pack4-6": {
+      "list": "pack",
+      "text": "מראה קטנה",
+      "category": "תכשיטים ואיפור",
+      "done": true,
+      "at": 1793550998927
+    },
+    "item-pack5-1": {
+      "list": "pack",
+      "text": "בגד ים",
+      "note": "ליתר ביטחון",
+      "category": "תחתונים",
+      "done": true,
+      "at": 1793551122211
+    },
+    "item-pack5-2": {
+      "list": "pack",
+      "text": "סבון גוף קטן",
+      "note": "המלונות נותנים, זה רק ליתר ביטחון",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793551122212
+    },
+    "item-buy-6": {
+      "list": "list-buy-japan-ayelet",
+      "text": "דפי סבון לידיים",
+      "note": "בהרבה שירותים ציבוריים אין סבון; דייסו",
+      "category": "",
+      "done": false,
+      "at": 1793551122213
+    },
+    "item-pack6-1": {
+      "list": "pack",
+      "text": "סבון פנים",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793551252353
+    },
+    "item-pack6-2": {
+      "list": "pack",
+      "text": "קרם לחות לגוף",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793551252354
+    },
+    "item-pack6-3": {
+      "list": "pack",
+      "text": "קרם עיניים",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793551252355
+    },
+    "item-pack6-4": {
+      "list": "pack",
+      "text": "סבון/ספריי לגב",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793551252356
+    },
+    "item-pack6-5": {
+      "list": "pack",
+      "text": "מי פה",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793551252357
+    },
+    "item-pack6-6": {
+      "list": "pack",
+      "text": "קיסמי שיניים",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793551252358
+    },
+    "item-pack6-7": {
+      "list": "pack",
+      "text": "מדבקות לחצ׳קונים",
+      "category": "טיפוח",
+      "done": true,
+      "at": 1793551252359
+    },
+    "item-pack6-8": {
+      "list": "pack",
+      "text": "חגורות",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793551252360
+    },
+    "item-pack6-9": {
+      "list": "pack",
+      "text": "כובע",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793551252361
+    },
+    "item-pack6-10": {
+      "list": "pack",
+      "text": "מספריים קטנות",
+      "note": "במזוודה הגדולה, לא בתיק היד",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793551252362
+    },
+    "item-pack6-11": {
+      "list": "carry-ayelet",
+      "text": "שקיות ניילון / זיפלוק",
+      "note": "לנוזלים בתיק היד: עד 100 מ״ל כל אחד, שקית אחת של ליטר",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793551252363
+    },
+    "item-pack6-12": {
+      "list": "carry-ayelet",
+      "text": "ארנק, ת״ז, אשראי ומזומן",
+      "note": "בכיס פנימי עם רוכסן: נגיש לך, קשה לגנוב",
+      "category": "מסמכים",
+      "done": true,
+      "at": 1793551252364
+    },
+    "item-pack6-15": {
+      "list": "pack",
+      "text": "מדבקות לבגדים",
+      "category": "חצאיות ושמלות",
+      "done": true,
+      "at": 1793551252367
+    },
+    "item-pack6-16": {
+      "list": "pack",
+      "text": "מברשת תלתלים",
+      "category": "שיער",
+      "done": true,
+      "at": 1793551252368
+    },
+    "item-pack6-17": {
+      "list": "pack",
+      "text": "אטצ׳מנט לפן",
+      "note": "לבדוק שמתאים לפן שנקנה ביפן",
+      "category": "שיער",
+      "done": true,
+      "at": 1793551252369
+    },
+    "item-pack6-18": {
+      "list": "pack",
+      "text": "פלסטרים",
+      "note": "לימי דיסני ו־USJ",
+      "category": "תרופות",
+      "done": true,
+      "at": 1793551252370
+    },
+    "item-buy-7": {
+      "list": "list-buy-japan-ayelet",
+      "text": "מדרסי ג׳ל לאולסטאר",
+      "note": "בטוקיו בימים הראשונים (דייסו/דון קיחוטה), לפני USJ ב־10.11",
+      "category": "",
+      "done": false,
+      "at": 1793551252371
+    },
+    "item-buy-8": {
+      "list": "list-buy-japan-ayelet",
+      "text": "מסכות לחות ומסכת חימר",
+      "note": "המסכות היפניות זולות ומעולות",
+      "category": "",
+      "done": false,
+      "at": 1793551252372
+    },
+    "item-pack7-1": {
+      "list": "pack",
+      "text": "נעלי אימון",
+      "note": "לחדר הכושר ולימי הפארקים",
+      "category": "נעליים",
+      "done": true,
+      "at": 1793551819828
+    },
+    "item-buy-9": {
+      "list": "list-buy-japan-ayelet",
+      "text": "נעלי ספורט נוחות",
+      "note": "רק אם הרגליים כואבות אחרי הימים הראשונים; ABC-Mart",
+      "category": "",
+      "done": false,
+      "at": 1793551819829
+    },
+    "item-carry-1": {
+      "list": "carry-ayelet",
+      "text": "בגד נוח לטיסה + קפוצ׳ון וגרביים חמות",
+      "note": "בשכבות: קר מתלבשים, חם מורידים",
+      "category": "לטיסה",
+      "done": true,
+      "at": 1793552022342
+    },
+    "item-carry-3": {
+      "list": "carry-ayelet",
+      "text": "מברשת שיניים ומשחה קטנה לטיסה",
+      "category": "לטיסה",
+      "done": true,
+      "at": 1793552022344
+    },
+    "item-pack8-1": {
+      "list": "pack",
+      "text": "גרביונים",
+      "note": "מתחת לחצאיות ולשמלה בימים הקרים, 7–12.11",
+      "category": "חצאיות ושמלות",
+      "done": true,
+      "at": 1793552038392
+    },
+    "item-buy-10": {
+      "list": "list-buy-japan-ayelet",
+      "text": "מזוודה נוספת",
+      "note": "לקראת סוף הטיול, לקניות ולמתנות; כבר הוספנו מזוודה נוספת באל על לטיסה חזור",
+      "category": "",
+      "done": false,
+      "at": 1793552063303
+    },
+    "item-note-1": {
+      "list": "carry-ayelet",
+      "text": "נוזלים: עד 100 מ״ל כל אחד",
+      "note": "הכול בשקית זיפלוק שקופה אחת של ליטר",
+      "category": "⚠️ חשוב לזכור",
+      "done": true,
+      "at": 2
+    },
+    "item-note-2": {
+      "list": "carry-ayelet",
+      "text": "מטען נייד רק בתיק היד",
+      "note": "אסור במזוודה",
+      "category": "⚠️ חשוב לזכור",
+      "done": true,
+      "at": 3
+    },
+    "item-note-4": {
+      "list": "carry-ayelet",
+      "text": "מטרייה בתיק היד",
+      "note": "צפוי גשם ביום הנחיתה",
+      "category": "⚠️ חשוב לזכור",
+      "done": true,
+      "at": 5
+    },
+    "item-note-10": {
+      "list": "list-buy-japan-ayelet",
+      "text": "מייבש, צעיף, כפפות ומדרסים: כבר בימים הראשונים בטוקיו",
+      "note": "הקור מתחיל ב־7.11, USJ ב־10.11",
+      "category": "⚠️ חשוב לזכור",
+      "done": false,
+      "at": 11
+    },
+    "item-note-11": {
+      "list": "list-buy-japan-ayelet",
+      "text": "מזוודה נוספת: כבר נוספה באל על לטיסה חזור",
+      "note": "נשאר רק לקנות אותה לפני המעבר למלון של דיסני (15.11)",
+      "category": "⚠️ חשוב לזכור",
+      "done": false,
+      "at": 12
+    },
+    "item-note-0": {
+      "list": "carry-ayelet",
+      "text": "הכי חשוב: הדרכון!",
+      "note": "לבדוק שהוא בתיק לפני שיוצאים מהבית",
+      "category": "⚠️ חשוב לזכור",
+      "done": true,
+      "at": 1
+    },
+    "item-home-1": {
+      "list": "flight",
+      "text": "צילום של הדרכון בטלפון",
+      "note": "למקרה שהוא הולך לאיבוד",
+      "category": "יציאה מהבית",
+      "done": true,
+      "at": 1793552573190
+    },
+    "item-home-2": {
+      "list": "flight",
+      "text": "לוודא שהכרטיס עובד בחו״ל",
+      "note": "ולשמור את מספר החסימה של הבנק",
+      "category": "יציאה מהבית",
+      "done": true,
+      "at": 1793552573191
+    },
+    "item-home-3": {
+      "list": "flight",
+      "text": "לפנות דברים מהמקרר",
+      "note": "כל מה שיתקלקל עד 18.11",
+      "category": "יציאה מהבית",
+      "done": false,
+      "at": 1793552573192
+    },
+    "item-home-5": {
+      "list": "flight",
+      "text": "לטפל בכביסה",
+      "note": "שלא יישארו בגדים רטובים או מלוכלכים שיסריחו",
+      "category": "יציאה מהבית",
+      "done": true,
+      "at": 1793552573194
+    },
+    "item-home-6": {
+      "list": "flight",
+      "text": "לסגור חלונות, דוד ומכשירי חשמל",
+      "category": "יציאה מהבית",
+      "done": false,
+      "at": 1793552573195
+    },
+    "item-home-7": {
+      "list": "flight",
+      "text": "לשקול את תיק היד",
+      "note": "באל על בדרך כלל עד 8 ק״ג",
+      "category": "יציאה מהבית",
+      "done": true,
+      "at": 1793552573196
+    },
+    "item-home-9": {
+      "list": "carry-ayelet",
+      "text": "עט",
+      "note": "לטפסים במטוס או בהגירה",
+      "category": "אביזרים",
+      "done": true,
+      "at": 1793552573198
+    },
+    "item-shabbat-print": {
+      "list": "flight",
+      "text": "להדפיס את המסלול לשבתות",
+      "note": "7.11 קובה ו־14.11 טוקיו: כתובות, דרך לחב״ד, שעות כניסה ויציאה, כתובת המלון ביפנית",
+      "category": "now",
+      "done": false,
+      "at": 1793552677804
+    },
+    "item-shabbat-paper": {
+      "list": "pack",
+      "text": "המסלול המודפס לשבת",
+      "category": "שבת",
+      "done": true,
+      "at": 1793552677805
+    },
+    "item-hair-1": {
+      "list": "pack",
+      "text": "מברשת שביל",
+      "note": "לתסרוקות",
+      "category": "שיער",
+      "done": true,
+      "at": 1793553047012
+    },
+    "item-hair-2": {
+      "list": "pack",
+      "text": "מברשת מצמידה",
+      "note": "לתסרוקות",
+      "category": "שיער",
+      "done": true,
+      "at": 1793553047013
+    },
+    "item-friend-1": {
+      "list": "carry-ayelet",
+      "text": "מגבוני חיטוי למגש ולמושב",
+      "category": "לטיסה",
+      "done": false,
+      "at": 1793553584902
+    },
+    "item-friend-3": {
+      "list": "flight",
+      "text": "להטעין הכול לפני היציאה",
+      "note": "טלפון, מטען נייד, אוזניות",
+      "category": "יציאה מהבית",
+      "done": true,
+      "at": 1793553584904
+    },
+    "item-dutyfree": {
+      "list": "flight",
+      "text": "דיוטי פרי: לקנות ביציאה ולאסוף בחזרה",
+      "note": "לבקש בקופה שמירה לחזרה (Shopping Hold), לשמור את הקבלה ולאסוף בדלפק בנחיתה ב־18.11; לבדוק באתר ג׳יימס ריצ׳רדסון שהשירות פעיל",
+      "category": "יציאה מהבית",
+      "done": false,
+      "at": 1793553979391
+    },
+    "item-buy-11": {
+      "list": "list-buy-japan-ayelet",
+      "text": "מחליק",
+      "note": "נקנה באמזון יפן",
+      "category": "",
+      "done": true,
+      "at": 1793554691607
+    },
+    "item-buy-12": {
+      "list": "list-buy-japan-ayelet",
+      "text": "ראש דיפיוזר לתלתלים",
+      "note": "נקנה באמזון יפן",
+      "category": "",
+      "done": true,
+      "at": 1793554691608
+    },
+    "link.1nn0hmg12ueyvi": {
+      "of": "item-flight-movies",
+      "list": "list-mvje3s3b-dpxoo",
+      "done": true
+    },
+    "link.1c6jbwcj1vh5k": {
+      "of": "item-friend-3",
+      "list": "list-mvje3s3b-dpxoo",
+      "done": true
+    },
+    "item-gap-1": {
+      "list": "flight",
+      "text": "הסעה לנתב״ג מחר",
+      "note": "הטיסה ב־19:00 מטרמינל 3, להגיע בסביבות 16:00",
+      "category": "יציאה מהבית",
+      "done": true,
+      "at": 1793562852411
+    },
+    "item-gap-2": {
+      "list": "flight",
+      "text": "הסעה הביתה ב־18.11",
+      "note": "נוחתות ב־22:05 בטרמינל 3, מאוחר בלילה",
+      "category": "יציאה מהבית",
+      "done": true,
+      "at": 1793562852412
+    },
+    "item-gap-3": {
+      "list": "flight",
+      "text": "צ׳ק־אין אונליין באל על",
+      "note": "נפתח בדרך כלל 24 שעות לפני הטיסה",
+      "category": "יציאה מהבית",
+      "done": true,
+      "at": 1793562852413
+    },
+    "item-gap-4": {
+      "list": "flight",
+      "text": "יפנית אופליין בגוגל טרנסלייט",
+      "note": "כולל מצב מצלמה לתפריטים ושלטים",
+      "category": "יציאה מהבית",
+      "done": true,
+      "at": 1793562852414
+    },
+    "item-gap-5": {
+      "list": "flight",
+      "text": "teamLab (4.11): מכנסיים שמתקפלים מעל הברך או חצאית",
+      "note": "הולכים במים עד הברכיים; ה־QR מופיע רק מחצות של אותו יום",
+      "category": "בטיול",
+      "done": true,
+      "at": 1793562852415
+    },
+    "item-gap-6": {
+      "list": "flight",
+      "text": "UZU Kyoto (9.11): בלי בושם",
+      "note": "המסעדה מבקשת בלי ניחוחות; זה גם יום הקימונו",
+      "category": "בטיול",
+      "done": true,
+      "at": 1793562852416
+    },
+    "item-gap-7": {
+      "list": "flight",
+      "text": "הדרכון הפיזי בקניות ובצ׳ק־אין",
+      "note": "צריך את הדרכון עצמו (לא צילום) לקניות בלי מס",
+      "category": "בטיול",
+      "done": true,
+      "at": 1793562852417
+    },
+    "item-gap-8": {
+      "list": "flight",
+      "text": "לוודא מול חב״ד שעות הסעודות",
+      "note": "קובה 7.11 וטוקיו 14.11, בוואטסאפ או במייל",
+      "category": "בטיול",
+      "done": true,
+      "at": 1793562852418
+    },
+    "item-gap-9": {
+      "list": "flight",
+      "text": "נריטה אקספרס בנחיתה (3.11)",
+      "note": "קונים כרטיס בשדה: אשראי או ין בהישג יד",
+      "category": "בטיול",
+      "done": true,
+      "at": 1793562852419
+    },
+    "item-gap-10": {
+      "list": "pack",
+      "text": "מכנסיים שאפשר להפשיל מעל הברך",
+      "note": "ל־teamLab; פוטר או טייץ מספיקים אם הם מתקפלים",
+      "category": "מכנסיים",
+      "done": true,
+      "at": 1793562852420
+    },
+    "item-mvyc03ox-ndvd8": {
+      "list": "pack",
+      "text": "חולצת אימון",
+      "category": "אימון",
+      "done": true,
+      "at": 1793567872690
+    },
+    "item-mvyc4ead-kxisw": {
+      "list": "pack",
+      "text": "מעיל גשם",
+      "category": "סוודרים ומעיל",
+      "done": true,
+      "at": 1793568073046
+    },
+    "item-mvyd954v-dhix0": {
+      "list": "pack",
+      "text": "כובע רחצה למקלחת",
+      "category": "שיער",
+      "done": true,
+      "at": 1793569974080
+    },
+    "item-mvydgfv6-swfbt": {
+      "list": "carry-ayelet",
+      "text": "איפור",
+      "category": "תכשיטים ואיפור",
+      "done": true,
+      "at": 1793570314579
+    },
+    "item-tip-cash": {
+      "list": "list-tips-japan",
+      "text": "דוכני אוכל ברחוב – רק מזומן",
+      "done": false,
+      "at": 1794232193106
+    },
+    "item-tip-shoes": {
+      "list": "list-tips-japan",
+      "text": "להביא נעליים נוחות שגם קל להוריד – במדידות ובהרבה מקומות מורידים נעליים",
+      "done": false,
+      "at": 1794232193107
+    },
+    "item-tip-trains": {
+      "list": "list-tips-japan",
+      "text": "2 רכבות יוצאות מאותו רציף – אחת מהירה ואחת איטית!!",
+      "done": false,
+      "at": 1794232193108
+    },
+    "item-tip-hotels": {
+      "list": "list-tips-japan",
+      "text": "מעבר מלונות זה דבר מתיש!!!",
+      "done": false,
+      "at": 1794232193109
+    },
+    "item-tip-flight": {
+      "list": "list-tips-japan",
+      "text": "הטיסה מתישה!!!",
+      "done": false,
+      "at": 1794232193110
+    },
+    "item-tip-dotonbori": {
+      "list": "list-tips-japan",
+      "text": "לישון באוסקה בדוטונבורי – מלא רעש",
+      "done": false,
+      "at": 1794232193111
+    },
+    "item-tip-stores": {
+      "list": "list-tips-japan",
+      "text": "לכל חנות גדולה צריך מינימום שעתיים",
+      "done": false,
+      "at": 1794232193112
     }
   },
   "payments": {
-    "bit-2037-10-18": {
-      "from": "noa",
-      "to": "dana",
+    "bit-2026-10-18": {
+      "from": "flora",
+      "to": "ayelet",
       "currency": "ILS",
-      "amount": 751.29,
-      "date": "2037-10-18",
-      "note": "Bit · רכבות ומסעדה (שני השינקנסנים + UZU Kyoto)",
+      "amount": 620,
+      "date": "2026-10-18",
+      "note": "Bit · החזר רכבות ומסעדה",
       "at": 1792314000000,
       "addedBy": "claude"
     },
     "bit-2026-09-24": {
-      "from": "noa",
-      "to": "dana",
+      "from": "flora",
+      "to": "ayelet",
       "currency": "ILS",
-      "amount": 934.96,
+      "amount": 880,
       "date": "2026-09-24",
-      "note": "Bit · החזר אטרקציות (יוניברסל, teamLab, שני ימי דיסני, פחות ₪375 של מוצ'י)",
+      "note": "Bit · החזר אטרקציות",
       "at": 1790240400000,
       "addedBy": "claude"
+    },
+    "coins-2026-11-14": {
+      "from": "flora",
+      "to": "ayelet",
+      "currency": "JPY",
+      "amount": 1000,
+      "date": "2026-11-14",
+      "note": "מטבעות לכביסה",
+      "at": 1794736883563,
+      "addedBy": "claude",
+      "shekels": 20.07
+    }
+  },
+  "journal": {
+    "d4-02:ayelet": {
+      "stop": "d4-02",
+      "date": "2026-11-04",
+      "who": "ayelet",
+      "text": "הראמן הכי טעים שאכלנו עד עכשיו. הזמנו עוד מנה לחלוק.",
+      "mood": "",
+      "at": 1793764238476
+    },
+    "luggage-to-kobe:ayelet": {
+      "stop": "luggage-to-kobe",
+      "date": "2026-11-04",
+      "who": "ayelet",
+      "text": "לקח זמן למצוא את הדלפק, אבל השליחה עצמה הייתה מהירה ופשוטה.",
+      "mood": "",
+      "at": 1793764354130
+    },
+    "d4-01:ayelet": {
+      "stop": "d4-01",
+      "date": "2026-11-04",
+      "who": "ayelet",
+      "text": "מקום מרהיב, כדאי להגיע בלי לאכול לפני. יצאנו עם מאה תמונות.",
+      "mood": "",
+      "at": 1793764805080
+    },
+    "d3-02:ayelet": {
+      "stop": "d3-02",
+      "date": "2026-11-03",
+      "who": "ayelet",
+      "text": "הספקנו את האוטובוס ברגע האחרון! הנהג העמיס את המזוודות בשבילנו.",
+      "mood": "",
+      "at": 1793764766398
+    },
+    "d3-05:ayelet": {
+      "stop": "d3-05",
+      "date": "2026-11-03",
+      "who": "ayelet",
+      "text": "הזמנו אוכל לחדר ונרדמנו מוקדם. יום ראשון עייף ושמח.",
+      "mood": "",
+      "at": 1793764495030
+    },
+    "d3-03:ayelet": {
+      "stop": "d3-03",
+      "date": "2026-11-03",
+      "who": "ayelet",
+      "text": "צ׳ק־אין עצמי במכונות, עבד חלק. החדר קטן אבל הנוף מהחלון יפה.",
+      "mood": "",
+      "at": 1793764551414
+    },
+    "d2-01:ayelet": {
+      "stop": "d2-01",
+      "date": "2026-11-02",
+      "who": "ayelet",
+      "text": "טיסה ארוכה, אבל עברה יותר מהר ממה שחשבנו. ראינו שני סרטים וישנו קצת.",
+      "mood": "",
+      "at": 1793764697109
+    },
+    "d3-01:ayelet": {
+      "stop": "d3-01",
+      "date": "2026-11-03",
+      "who": "ayelet",
+      "text": "תור ארוך בביקורת הדרכונים, אבל הכול היה מסודר. שלטים באנגלית בכל מקום.",
+      "mood": "",
+      "at": 1793764731416
+    },
+    "d4-03:ayelet": {
+      "stop": "d4-03",
+      "date": "2026-11-04",
+      "who": "ayelet",
+      "text": "תכננו להסתובב, ובסוף בילינו שעתיים בחנות אחת ענקית.",
+      "mood": "",
+      "at": 1793833000966
+    },
+    "d4-04:ayelet": {
+      "stop": "d4-04",
+      "date": "2026-11-04",
+      "who": "ayelet",
+      "text": "נחמד לראות, אבל עמוס. נסתפק בפעם אחת.",
+      "mood": "",
+      "at": 1793833028435
+    },
+    "d5-02:ayelet": {
+      "stop": "d5-02",
+      "date": "2026-11-05",
+      "who": "ayelet",
+      "text": "קומות על קומות של חנויות קטנות. מצאנו כמה מציאות.",
+      "mood": "",
+      "at": 1793852491936
+    },
+    "d6-04:ayelet": {
+      "stop": "d6-04",
+      "date": "2026-11-06",
+      "who": "ayelet",
+      "text": "רחובות בעלייה, חנויות וינטג׳ קטנות ונוף יפה מלמעלה.",
+      "mood": "",
+      "at": 1794106225793
+    },
+    "d6-03:ayelet": {
+      "stop": "d6-03",
+      "date": "2026-11-06",
+      "who": "ayelet",
+      "text": "חיפשנו מזוודה בכמה חנויות. בסוף מצאנו אחת במחיר טוב.",
+      "mood": "",
+      "at": 1794106293681
+    },
+    "d5-04:ayelet": {
+      "stop": "d5-04",
+      "date": "2026-11-05",
+      "who": "ayelet",
+      "text": "במעלית של המלון ילדה קטנה אמרה לנו שלום באנגלית. מתוק.",
+      "mood": "",
+      "at": 1794106368251
+    },
+    "live-d5-castle:ayelet": {
+      "stop": "live-d5-castle",
+      "date": "2026-11-05",
+      "who": "ayelet",
+      "text": "ערב רגוע, קנינו ארוחה במינימרקט ואכלנו בחדר.",
+      "mood": "",
+      "at": 1794106428455
+    },
+    "d5-03:ayelet": {
+      "stop": "d5-03",
+      "date": "2026-11-05",
+      "who": "ayelet",
+      "text": "השינקנסן שקט ונוח. בפעם הבאה ניסע ביום כדי לראות את הנוף.",
+      "mood": "",
+      "at": 1794106492573
+    },
+    "live-d6-errands:ayelet": {
+      "stop": "live-d6-errands",
+      "date": "2026-11-06",
+      "who": "ayelet",
+      "text": "בוקר של סידורים: בית מרקחת, סופר ודואר. לקח יותר זמן ממה שחשבנו.",
+      "mood": "",
+      "at": 1794106616062
+    }
+  },
+  "weather": {
+    "2026-11-02": {
+      "place": "Tokyo",
+      "max": 17,
+      "min": 11,
+      "rainChance": 100,
+      "code": 61,
+      "at": 1794107875632
+    },
+    "2026-11-03": {
+      "place": "Tokyo",
+      "max": 19,
+      "min": 12,
+      "rainChance": 14,
+      "code": 3,
+      "at": 1794107875632
+    },
+    "2026-11-04": {
+      "place": "Tokyo",
+      "max": 15,
+      "min": 11,
+      "rainChance": 100,
+      "code": 63,
+      "at": 1794107875632
+    },
+    "2026-11-05": {
+      "place": "Tokyo",
+      "max": 17,
+      "min": 11,
+      "rainChance": 100,
+      "code": 65,
+      "at": 1794107875632
+    },
+    "2026-11-06": {
+      "place": "Kobe",
+      "max": 20,
+      "min": 13,
+      "rainChance": 100,
+      "code": 2,
+      "at": 1794107875632
+    },
+    "2026-11-07": {
+      "place": "Kobe",
+      "max": 16,
+      "min": 11,
+      "rainChance": 0,
+      "code": 2,
+      "at": 1794107875632
+    },
+    "2026-11-08": {
+      "place": "Osaka",
+      "max": 17,
+      "min": 9,
+      "rainChance": 0,
+      "code": 2,
+      "at": 1794151075632
+    },
+    "2026-11-09": {
+      "place": "Kyoto",
+      "max": 13,
+      "min": 10,
+      "rainChance": 75,
+      "code": 55,
+      "at": 1794237475632
+    },
+    "2026-11-10": {
+      "place": "Osaka",
+      "max": 15,
+      "min": 9,
+      "rainChance": 100,
+      "code": 61,
+      "at": 1794323875632
+    },
+    "2026-11-11": {
+      "place": "Osaka",
+      "max": 16,
+      "min": 8,
+      "rainChance": 0,
+      "code": 1,
+      "at": 1794410275632
+    },
+    "2026-11-12": {
+      "place": "Tokyo",
+      "max": 18,
+      "min": 8,
+      "rainChance": 0,
+      "code": 1,
+      "at": 1794496675632
+    },
+    "2026-11-13": {
+      "place": "Tokyo",
+      "max": 20,
+      "min": 8,
+      "rainChance": 0,
+      "code": 1,
+      "at": 1794583075632
+    },
+    "2026-11-14": {
+      "place": "Tokyo",
+      "max": 18,
+      "min": 9,
+      "rainChance": 4,
+      "code": 3,
+      "at": 1794669475632
     }
   }
 }

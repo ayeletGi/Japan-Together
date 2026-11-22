@@ -1,0 +1,108 @@
+/* Our journal: each of us in her own colour under the stop, and the sheet's mood picker. */
+.stop-journal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* Margins, not flex gap: Safari doesn't lay out a <details> as flex. */
+.journal-notes {
+  width: 100%;
+}
+
+.journal-notes[open] summary {
+  margin-bottom: 6px;
+}
+
+.journal-note + .journal-note {
+  margin-top: 6px;
+}
+
+.journal-notes summary {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.journal-note {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-tile);
+  background: var(--pink-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: start;
+}
+
+.journal-note.is-flora {
+  background: var(--lav-soft);
+}
+
+.journal-who {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.journal-note.is-flora .journal-who {
+  color: var(--lav-ink);
+}
+
+.journal-text {
+  white-space: pre-wrap;
+}
+
+.journal-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.journal-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.journal-moods legend {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.journal-mood {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-tile);
+  background: var(--card);
+  font-size: 1.2rem;
+}
+
+.journal-mood:first-of-type {
+  font-size: 0.85rem;
+}
+
+.journal-mood[aria-pressed='true'] {
+  border-color: var(--pink-deep);
+  background: var(--pink-soft);
+}

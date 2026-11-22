@@ -14,9 +14,9 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
+  { id: 'schedule', Icon: CalendarDays, href: paths.schedule },
   { id: 'today', Icon: Sun, href: () => paths.day(lastDay()) },
   { id: 'discover', Icon: Compass, href: () => paths.discover() },
-  { id: 'schedule', Icon: CalendarDays, href: paths.schedule },
   { id: 'tickets', Icon: Ticket, href: paths.tickets },
   { id: 'budget', Icon: Wallet, href: paths.budget },
   { id: 'lists', Icon: ListChecks, href: paths.lists },

@@ -1,4 +1,19 @@
-import type { Bilingual } from '../../data/types';
+import i18n, { placeName } from '../i18n';
+import { formatDayDot } from '../lib/dates';
+import { addMinutes } from '../lib/time';
+import { outbound } from './journeys';
+import { plannedDate } from './trip';
+import type { Bilingual } from './types';
+
+/** The day of an activity in the plan, so the checklist follows the plan's dates. */
+const dayOf = (eventId: string) => formatDayDot(plannedDate(eventId));
+/** The airport we fly from, as the plan writes it and in English. */
+const AIRPORT = {
+  he: outbound.depart.place,
+  en: placeName(outbound.depart.place, i18n.getFixedT('en')),
+};
+/** At the airport three hours before take-off. */
+const AT_AIRPORT = addMinutes(outbound.depart.clock, -180);
 
 /**
  * The "before the flight" checklist (brief 6.8). Texts follow the prototype; the user still has
@@ -31,14 +46,17 @@ export const checklistGroups: ChecklistGroup[] = [
       },
       {
         id: 'sushi',
-        title: { he: 'להזמין Vegan Sushi Tokyo ל־12.11', en: 'Book Vegan Sushi Tokyo for 12.11' },
+        title: {
+          he: `להזמין Vegan Sushi Tokyo ל־${dayOf('d12-03')}`,
+          en: `Book Vegan Sushi Tokyo for ${dayOf('d12-03')}`,
+        },
         sub: { he: 'בהזמנה בלבד, עם פיקדון מראש', en: 'Reservation only, with a deposit' },
       },
       {
         id: 'minamo',
         title: {
-          he: 'לשריין את Shojin Sushi Minamo ל־8.11',
-          en: 'Reserve Shojin Sushi Minamo for 8.11',
+          he: `לשריין את Shojin Sushi Minamo ל־${dayOf('d8-06')}`,
+          en: `Reserve Shojin Sushi Minamo for ${dayOf('d8-06')}`,
         },
         sub: { he: 'מעט מקומות ליד הדלפק', en: 'Only a few counter seats' },
       },
@@ -96,7 +114,10 @@ export const checklistGroups: ChecklistGroup[] = [
       {
         id: 'teamlab',
         title: { he: 'מכנסיים שאפשר להפשיל', en: 'Trousers you can roll up' },
-        sub: { he: 'ל־teamLab ב־4.11, הולכים במים', en: 'For teamLab on 4.11, you walk in water' },
+        sub: {
+          he: `ל־teamLab ב־${dayOf('d4-01')}, הולכים במים`,
+          en: `For teamLab on ${dayOf('d4-01')}, you walk in water`,
+        },
       },
       {
         id: 'socks',
@@ -119,7 +140,10 @@ export const checklistGroups: ChecklistGroup[] = [
     items: [
       {
         id: 'checkin',
-        title: { he: 'צ׳ק־אין אונליין ל־LY91', en: 'Online check-in for LY91' },
+        title: {
+          he: `צ׳ק־אין אונליין ל־${outbound.number}`,
+          en: `Online check-in for ${outbound.number}`,
+        },
         sub: { he: 'נפתח 24 שעות לפני ההמראה', en: 'Opens 24 hours before take-off' },
       },
       {
@@ -147,8 +171,14 @@ export const checklistGroups: ChecklistGroup[] = [
     items: [
       {
         id: 'airport',
-        title: { he: 'להגיע לנתב״ג T3 עד 16:00', en: 'Be at Ben Gurion T3 by 16:00' },
-        sub: { he: 'שלוש שעות לפני ההמראה ב־19:00', en: 'Three hours before the 19:00 take-off' },
+        title: {
+          he: `להגיע ל${AIRPORT.he} עד ${AT_AIRPORT}`,
+          en: `Be at ${AIRPORT.en} by ${AT_AIRPORT}`,
+        },
+        sub: {
+          he: `שלוש שעות לפני ההמראה ב־${outbound.depart.clock}`,
+          en: `Three hours before the ${outbound.depart.clock} take-off`,
+        },
       },
       {
         id: 'qr',

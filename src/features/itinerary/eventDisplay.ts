@@ -65,8 +65,6 @@ export const categoryIcons: Record<EventCategory, LucideIcon> = {
   activity: ShoppingBag,
 };
 
-export const isConfirmed = (event: TripEvent) => event.status === 'confirmed';
-
 /** Translation key under `event.statusLabels`. */
 export type StatusKey =
   | 'confirmedBoth'

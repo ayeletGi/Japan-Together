@@ -15,7 +15,7 @@ import { attractionIcon } from '../src/features/itinerary/attractionIcons';
 import type { TripEvent } from '../src/data/types';
 
 const event = (title: string, place = '', kind: TripEvent['kind'] = 'activity') =>
-  ({ id: 'x', title, place, kind, note: '', date: '2037-11-03', status: 'planned' }) as TripEvent;
+  ({ id: 'x', title, place, kind, note: '', date: '2026-11-03', status: 'planned' }) as TripEvent;
 
 describe('attractionIcon', () => {
   it('picks the thing itself, not just the category', () => {

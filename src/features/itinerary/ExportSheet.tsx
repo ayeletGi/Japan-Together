@@ -9,7 +9,7 @@ import { IconTile } from '../../components/IconTile';
 import { Sheet, SheetHeader } from '../../components/Sheet';
 import { TRIP, tripDates } from '../../data/trip';
 import { useLanguage } from '../../i18n';
-import { formatDayDot } from '../../lib/dates';
+import { formatDayDot, formatDayRange } from '../../lib/dates';
 import { copyText, downloadText } from '../../lib/fileOut';
 import { exportDays, exportFileName, planCsv, planText } from './exportPlan';
 import { PrintPlan } from './PrintPlan';
@@ -58,9 +58,7 @@ export function ExportSheet({ date }: { date?: string }) {
           </IconTile>
         }
         kicker={
-          <bdi dir="ltr">
-            {date ? formatDayDot(date) : `${formatDayDot(TRIP.start)}–${formatDayDot(TRIP.end)}`}
-          </bdi>
+          <bdi dir="ltr">{date ? formatDayDot(date) : formatDayRange(TRIP.start, TRIP.end)}</bdi>
         }
         title={t('export.title', { scope })}
         onClose={close}

@@ -8,7 +8,9 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
+import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SheetHost } from '../src/app/SheetHost';
 import { SheetContext, type SheetContent } from '../src/app/sheetContext';
 import { ToastContext } from '../src/app/toastContext';
 import {
@@ -26,7 +28,7 @@ import { baseStops, type PlanStop } from '../src/features/itinerary/stops';
 import i18n from '../src/i18n';
 import { eventForm, mergeEventChange, swapTimes } from '../src/lib/liveEdit';
 
-const DAY = '2037-11-03';
+const DAY = '2026-11-03';
 const STOP = 'd3-05';
 const CODE = '246810';
 const base = seed as LiveChanges;
@@ -38,6 +40,8 @@ function fakeServer() {
   const state: LiveChanges = structuredClone({ ...base, version: base.version + 100 });
   const saves: { key: string; before: EventChange | undefined }[][] = [];
   const undoScopes: unknown[] = [];
+  /** `fail`: the next saves answer 500. */
+  const control = { fail: false };
   const requests: { path: string; body?: { changes?: Entry[] } }[] = [];
   const put = (key: string, data: EventChange | null | undefined) => {
     if (data) state.events[key] = data;
@@ -51,8 +55,9 @@ function fakeServer() {
     if (path === '/changes') return reply(state);
     const auth = (init.headers as Record<string, string>).Authorization;
     if (auth !== `Bearer ${CODE}`) return reply({ error: 'wrong code' }, 401);
-    if (path === '/me') return reply({ who: 'dana' });
+    if (path === '/me') return reply({ who: 'ayelet' });
     if (path === '/change') {
+      if (control.fail) return reply({ error: 'server error' }, 500);
       const entries: Entry[] = body.changes ?? [body];
       saves.push(entries.map(({ key }) => ({ key, before: state.events[key] })));
       for (const { key, data, merge } of entries) {
@@ -72,22 +77,26 @@ function fakeServer() {
     return reply({ error: 'not found' }, 404);
   });
   vi.stubGlobal('fetch', fetchMock);
-  return { state, requests, undoScopes };
+  return { state, requests, undoScopes, control };
+}
+
+/** The day's plan with a working sheet, so ✏️ opens the edit sheet. */
+function PlanWithSheet() {
+  const [current, setCurrent] = useState<SheetContent | null>(null);
+  return (
+    <SheetContext.Provider value={{ current, open: setCurrent, close: () => setCurrent(null) }}>
+      <DayPlan date={DAY} clock={{ kind: 'future' }} reached={0} />
+      <SheetHost />
+    </SheetContext.Provider>
+  );
 }
 
 function renderPlan() {
   const toasts: string[] = [];
-  const api = {
-    current: null,
-    open: (content: SheetContent) => void content,
-    close: () => undefined,
-  };
   render(
-    <SheetContext.Provider value={api}>
-      <ToastContext.Provider value={(message) => toasts.push(message)}>
-        <DayPlan date={DAY} now={null} reached={0} />
-      </ToastContext.Provider>
-    </SheetContext.Provider>,
+    <ToastContext.Provider value={(message) => toasts.push(message)}>
+      <PlanWithSheet />
+    </ToastContext.Provider>,
   );
   return { toasts };
 }
@@ -172,7 +181,7 @@ describe('swapTimes', () => {
   });
 });
 
-describe('editing a stop in place', () => {
+describe('editing a stop', () => {
   it('has no edit-all button; ✏️ asks for the code once, then saves for everyone', async () => {
     const server = fakeServer();
     const { toasts } = renderPlan();
@@ -204,8 +213,28 @@ describe('editing a stop in place', () => {
     ]);
     expect(getEvent(STOP)!.time).toBe('19:15');
     expect(screen.getByText('ראמן טבעוני')).toBeTruthy();
-    // The card is closed again.
-    expect(screen.queryByLabelText(i18n.t('live.fields.displayTitle'))).toBeNull();
+    // The sheet is closed again.
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('changes the time of a 📌 stop, which can’t be moved or taken out', async () => {
+    const server = fakeServer();
+    localStorage.setItem('japan-together.liveCode', JSON.stringify(CODE));
+    const { toasts } = renderPlan();
+    const pinned = stopsOfDay().find((stop) => stop.pinned && stop.time)!;
+
+    fireEvent.click(editButton(pinned.id));
+    expect(screen.queryByRole('button', { name: i18n.t('live.up') })).toBeNull();
+    expect(screen.getByText(i18n.t('live.pinned'))).toBeTruthy();
+    expect(screen.queryByRole('button', { name: i18n.t('live.remove') })).toBeNull();
+    fireEvent.change(field('live.fields.time'), { target: { value: '06:05' } });
+    fireEvent.click(button('live.save'));
+
+    await waitFor(() => expect(toasts).toEqual([i18n.t('live.saved')]));
+    const saved = server.requests.find((r) => r.path === '/change')!.body!.changes!;
+    expect(saved).toEqual([
+      { kind: 'events', key: pinned.id, data: { time: '06:05' }, merge: true },
+    ]);
   });
 
   it('moves a stop up by swapping times, and one undo puts both back', async () => {
@@ -237,8 +266,39 @@ describe('editing a stop in place', () => {
     fireEvent.click(button('live.remove'));
     // It asks first.
     expect(getEvent(STOP)).toBeDefined();
+    expect(screen.getByText(i18n.t('live.removeAsk'))).toBeTruthy();
     fireEvent.click(button('live.confirmRemove'));
     await waitFor(() => expect(getEvent(STOP)).toBeUndefined());
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('keeps the sheet open with what was typed when a save fails', async () => {
+    const server = fakeServer();
+    localStorage.setItem('japan-together.liveCode', JSON.stringify(CODE));
+    const { toasts } = renderPlan();
+    fireEvent.click(editButton(STOP));
+    fireEvent.change(field('live.fields.displayTitle'), { target: { value: 'not saved' } });
+    server.control.fail = true;
+    fireEvent.click(button('live.save'));
+
+    await waitFor(() => expect(toasts).toEqual([i18n.t('live.errors.failed')]));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    expect((field('live.fields.displayTitle') as HTMLInputElement).value).toBe('not saved');
+  });
+
+  it('asks before removing and keeps the stop on "keep it"; lock asks for the code again', () => {
+    fakeServer();
+    localStorage.setItem('japan-together.liveCode', JSON.stringify(CODE));
+    renderPlan();
+    fireEvent.click(editButton(STOP));
+    fireEvent.click(button('live.remove'));
+    fireEvent.click(button('live.keep'));
+    expect(screen.queryByText(i18n.t('live.removeAsk'))).toBeNull();
+    expect(getEvent(STOP)).toBeDefined();
+
+    fireEvent.click(button('live.lock'));
+    expect(localStorage.getItem('japan-together.liveCode')).toBeNull();
+    expect(button('live.unlock')).toBeTruthy();
   });
 
   it('keeps what is being typed when a new copy arrives from the other phone', () => {

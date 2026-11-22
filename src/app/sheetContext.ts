@@ -6,6 +6,8 @@ export type SheetContent =
   /** `noLeave`: opened from the tickets tab, so the leave time and route stay on the day screen. */
   | { kind: 'stop'; date: string; stopId: string; noLeave?: boolean }
   | { kind: 'add'; date: string }
+  | { kind: 'edit'; date: string; stopId: string }
+  | { kind: 'journal'; date: string; stopId: string }
   /** Without a date, the whole trip. */
   | { kind: 'export'; date?: string }
   | { kind: 'hotel'; hotelId: HotelId }

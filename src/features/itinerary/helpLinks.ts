@@ -1,4 +1,4 @@
-import { dayZones, proximity, restaurants, type Restaurant } from '../../data/dining';
+import { dayZones, nearbyRestaurants, plannedEventIds, type Restaurant } from '../../data/dining';
 import { hotelForMorning } from '../../data/hotels';
 import { inVenueEvents } from '../../data/routes';
 import { shoppingFor, type ShopPick } from '../../data/shopping';
@@ -58,9 +58,8 @@ export function helpAround(stops: PlanStop[], index: number): HelpAround {
 
   const zone = dayZones[stop.date];
   const food = zone
-    ? restaurants
-        .filter((restaurant) => !restaurant.eventIds.includes(stop.id))
-        .filter((restaurant) => ['same', 'near'].includes(proximity(restaurant, zone)))
+    ? nearbyRestaurants(zone)
+        .filter((restaurant) => !plannedEventIds(restaurant).includes(stop.id))
         .slice(0, 2)
     : [];
 

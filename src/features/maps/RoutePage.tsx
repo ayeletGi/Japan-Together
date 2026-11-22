@@ -10,7 +10,7 @@ import { routeFor } from '../../data/routes';
 import { neighbourDates } from '../../data/trip';
 import type { RouteSegment } from '../../data/types';
 import { useNow } from '../../hooks/useNow';
-import { placeName, useLanguage } from '../../i18n';
+import { placeName, useContentProps, useLanguage } from '../../i18n';
 import { formatDayMonth } from '../../lib/dates';
 import { directionsUrl } from '../../lib/maps';
 import { dayClock, reachedCount } from '../itinerary/progress';
@@ -21,6 +21,7 @@ import './route.css';
 
 function SegmentRow({ segment, index }: { segment: RouteSegment; index: number }) {
   const { t } = useTranslation();
+  const content = useContentProps();
   const ModeIcon = segment.shuttle ? Bus : segment.mode === 'walking' ? Footprints : TrainFront;
   return (
     <li className="route-step reveal-item">
@@ -30,10 +31,10 @@ function SegmentRow({ segment, index }: { segment: RouteSegment; index: number }
       <div className="route-step-body">
         <small className="muted">
           <span className="num">{index + 1}</span> · {t('common.fromPrefix')}
-          <bdi>{segment.fromLabel}</bdi>
+          <bdi {...content}>{segment.fromLabel}</bdi>
         </small>
         <span className="route-step-to">
-          <bdi>{segment.toLabel}</bdi>
+          <bdi {...content}>{segment.toLabel}</bdi>
         </span>
         <span className="route-step-pills">
           <Pill tone="gray">{t(`routePage.modes.${segment.mode}`)}</Pill>

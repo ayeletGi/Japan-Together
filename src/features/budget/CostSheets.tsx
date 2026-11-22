@@ -2,7 +2,7 @@ import { Trash2 } from 'lucide-react';
 import { useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  plannedExpenses,
+  isPlanned,
   type CostCategory,
   type Currency,
   type Expense,
@@ -11,9 +11,9 @@ import {
 } from '../../data/budget';
 import { useSave } from '../../hooks/useSave';
 import { saveEntries } from '../../lib/liveEdit';
-import { formatShekels } from '../../lib/money';
-import { parseAmount, useYenRate } from '../yen/rate';
-import { COST_CATEGORIES } from '../../../shared/liveSchema';
+import { CURRENCY_SYMBOL, formatShekels } from '../../lib/money';
+import { parseAmount, usdRateToSave, useRateOn, useUsdRateOn } from '../yen/rate';
+import { COST_CATEGORIES, TRAVELLERS } from '../../../shared/liveSchema';
 import {
   buildCost,
   buildPayment,
@@ -30,10 +30,8 @@ import {
   type ForWhom,
   type PaymentForm,
 } from './costForm';
+import type { PrivateProblem } from './privateForm';
 import '../../components/Chip.css';
-
-const TRAVELLERS: Traveller[] = ['dana', 'noa'];
-const SYMBOL: Record<Currency, string> = { JPY: '¥', ILS: '₪', USD: '$' };
 
 function Choice<T extends string>({
   legend,
@@ -68,7 +66,8 @@ function Choice<T extends string>({
   );
 }
 
-function Field({
+/** A labelled form field; the label points at the input `children` draws with the given id. */
+export function Field({
   label,
   hint,
   children,
@@ -96,6 +95,7 @@ function AmountFields({
   shekels,
   currencies,
   rate,
+  usdRate = null,
   onChange,
 }: {
   amount: string;
@@ -103,11 +103,14 @@ function AmountFields({
   shekels: string;
   currencies: readonly Currency[];
   rate: number;
+  /** That day's dollar rate, once fetched; until then a dollar cost asks for the card charge. */
+  usdRate?: number | null;
   onChange: (next: { amount?: string; currency?: Currency; shekels?: string }) => void;
 }) {
   const { t } = useTranslation();
   const value = parseAmount(amount);
-  const atRate = value && currency === 'JPY' ? formatShekels(Math.round(value * rate * 100)) : '';
+  const shown = currency === 'USD' ? usdRate : currency === 'JPY' ? rate : null;
+  const atRate = value && shown ? formatShekels(Math.round(value * shown * 100)) : '';
   return (
     <>
       <div className="cost-amount">
@@ -133,7 +136,7 @@ function AmountFields({
               aria-pressed={currency === each}
               onClick={() => onChange({ currency: each })}
             >
-              {SYMBOL[each]}
+              {CURRENCY_SYMBOL[each]}
             </button>
           ))}
         </div>
@@ -142,9 +145,7 @@ function AmountFields({
         <Field
           label={t('budget.form.inShekels')}
           hint={
-            currency === 'JPY'
-              ? t('budget.form.atRate', { amount: atRate || '₪0' })
-              : t('budget.form.usdHint')
+            shown ? t('budget.form.atRate', { amount: atRate || '₪0' }) : t('budget.form.usdHint')
           }
         >
           {(id) => (
@@ -164,7 +165,14 @@ function AmountFields({
   );
 }
 
-function Problem({ problem, amount }: { problem: CostProblem | null; amount?: string }) {
+/** Why a form can't be saved yet. */
+export function Problem({
+  problem,
+  amount,
+}: {
+  problem: CostProblem | PrivateProblem | null;
+  amount?: string;
+}) {
   const { t } = useTranslation();
   if (!problem) return null;
   return (
@@ -174,7 +182,8 @@ function Problem({ problem, amount }: { problem: CostProblem | null; amount?: st
   );
 }
 
-function DeleteButton({ onDelete }: { onDelete: () => void }) {
+/** Deletes after a second tap that confirms it. */
+export function DeleteButton({ onDelete }: { onDelete: () => void }) {
   const { t } = useTranslation();
   const [sure, setSure] = useState(false);
   return (
@@ -205,17 +214,18 @@ export function CostSheetForm({
 }) {
   const { t } = useTranslation();
   const save = useSave(onLocked);
-  const { rate } = useYenRate();
   const [form, setForm] = useState<CostForm>(() =>
     expense ? costFormFrom(expense, me) : emptyCostForm(me),
   );
+  const rate = useRateOn(form.date);
+  const usdRate = useUsdRateOn(form.date, form.currency === 'USD');
   const [problem, setProblem] = useState<CostProblem | null>(null);
   const [busy, setBusy] = useState(false);
   const set = (next: Partial<CostForm>) => {
     setProblem(null);
     setForm((now) => ({ ...now, ...next }));
   };
-  const planned = !!expense && plannedExpenses.some((each) => each.id === expense.id);
+  const planned = !!expense && isPlanned(expense.id);
   const currencies: Currency[] = form.currency === 'USD' ? ['JPY', 'ILS', 'USD'] : ['JPY', 'ILS'];
   const name = (each: Traveller) => t(`budget.${each}`);
   const forWhomLabel = (option: ForWhom) =>
@@ -230,11 +240,15 @@ export function CostSheetForm({
       className="cost-form"
       onSubmit={async (event) => {
         event.preventDefault();
-        const built = buildCost(form, rate.ilsPerJpy, expense);
-        if ('problem' in built) return setProblem(built.problem);
+        setBusy(true);
+        const ilsPerUsd = await usdRateToSave(form, usdRate);
+        const built = buildCost(form, rate, expense, ilsPerUsd);
+        if ('problem' in built) {
+          setBusy(false);
+          return setProblem(built.problem);
+        }
         if (!Object.keys(built.change).length) return onDone();
         const [id, change] = expense ? [expense.id, built.change] : newCost(built.change, who);
-        setBusy(true);
         const ok = await save(
           () => saveEntries('expenses', { [id]: change }),
           t('budget.form.saved'),
@@ -261,7 +275,8 @@ export function CostSheetForm({
         currency={form.currency}
         shekels={form.shekels}
         currencies={currencies}
-        rate={rate.ilsPerJpy}
+        rate={rate}
+        usdRate={usdRate}
         onChange={set}
       />
       <Choice
@@ -274,23 +289,23 @@ export function CostSheetForm({
       <Choice
         legend={t('budget.form.forWhom')}
         value={form.forWhom}
-        options={['both', 'dana', 'noa', 'parts'] as const}
+        options={['both', 'ayelet', 'flora', 'parts'] as const}
         label={forWhomLabel}
         onChange={(forWhom) => {
           // Exact amounts start from half-half, so only one needs typing.
           const total = parseAmount(form.amount);
-          if (forWhom !== 'parts' || form.danaPart || !total) return set({ forWhom });
-          const danaPart = String(Math.round(total * 50) / 100);
-          set({ forWhom, danaPart, noaPart: restOf(form.amount, danaPart) });
+          if (forWhom !== 'parts' || form.ayeletPart || !total) return set({ forWhom });
+          const ayeletPart = String(Math.round(total * 50) / 100);
+          set({ forWhom, ayeletPart, floraPart: restOf(form.amount, ayeletPart) });
         }}
       />
       {form.forWhom === 'parts' && (
         <div className="cost-parts">
           {TRAVELLERS.map((each) => {
-            const field = each === 'dana' ? 'danaPart' : 'noaPart';
-            const otherField = each === 'dana' ? 'noaPart' : 'danaPart';
+            const field = each === 'ayelet' ? 'ayeletPart' : 'floraPart';
+            const otherField = each === 'ayelet' ? 'floraPart' : 'ayeletPart';
             return (
-              <Field key={each} label={`${name(each)} (${SYMBOL[form.currency]})`}>
+              <Field key={each} label={`${name(each)} (${CURRENCY_SYMBOL[form.currency]})`}>
                 {(id) => (
                   <input
                     id={id}
@@ -342,7 +357,20 @@ export function CostSheetForm({
           )}
         </Field>
       </div>
-      <Problem problem={problem} amount={`${SYMBOL[form.currency]}${form.amount}`} />
+      <Field label={t('budget.form.receipts')}>
+        {(id) => (
+          <textarea
+            id={id}
+            className="input"
+            dir="ltr"
+            rows={2}
+            value={form.receipts}
+            placeholder={t('budget.form.receiptsPlaceholder')}
+            onChange={(event) => set({ receipts: event.target.value })}
+          />
+        )}
+      </Field>
+      <Problem problem={problem} amount={`${CURRENCY_SYMBOL[form.currency]}${form.amount}`} />
       <button type="submit" className="btn btn--primary btn--wide" disabled={busy}>
         {expense ? t('budget.form.save') : t('budget.form.add')}
       </button>
@@ -381,10 +409,10 @@ export function PaymentSheetForm({
 }) {
   const { t } = useTranslation();
   const save = useSave(onLocked);
-  const { rate } = useYenRate();
   const [form, setForm] = useState<PaymentForm>(() =>
     payment ? paymentFormFrom(payment) : emptyPaymentForm(owed, me),
   );
+  const rate = useRateOn(form.date);
   const [problem, setProblem] = useState<CostProblem | null>(null);
   const [busy, setBusy] = useState(false);
   const set = (next: Partial<PaymentForm>) => {
@@ -397,7 +425,7 @@ export function PaymentSheetForm({
       className="cost-form"
       onSubmit={async (event) => {
         event.preventDefault();
-        const built = buildPayment(form, rate.ilsPerJpy, payment);
+        const built = buildPayment(form, rate, payment);
         if ('problem' in built) return setProblem(built.problem);
         if (!Object.keys(built.change).length) return onDone();
         const [id, change] = payment ? [payment.id, built.change] : newPayment(built.change, who);
@@ -431,7 +459,7 @@ export function PaymentSheetForm({
         currency={form.currency}
         shekels={form.shekels}
         currencies={['ILS', 'JPY']}
-        rate={rate.ilsPerJpy}
+        rate={rate}
         onChange={(next) => set(next as Partial<PaymentForm>)}
       />
       <div className="cost-row">

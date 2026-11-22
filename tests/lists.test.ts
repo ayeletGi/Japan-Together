@@ -8,10 +8,12 @@ import {
   carriedCategory,
   categoryChoices,
   cleanLinks,
+  closeList,
   editItem,
   groupPoints,
   isPresetCategory,
   isTranslatedCategory,
+  itemsInOrder,
   itemView,
   linkKey,
   MAX_ITEM_LISTS,
@@ -51,7 +53,7 @@ const flightOf = (data: Parameters<typeof buildLists>[0]) =>
 describe('shared lists', () => {
   it('starts with the four lists and the 20 before-the-flight items', () => {
     const lists = buildLists(empty, 'he');
-    expect(lists.map((list) => list.id)).toEqual(['flight', 'pack', 'gifts-dana', 'gifts-noa']);
+    expect(lists.map((list) => list.id)).toEqual(['flight', 'pack', 'gifts-ayelet', 'gifts-flora']);
     expect(lists[0].items).toHaveLength(20);
     expect(listProgress(lists[0])).toMatchObject({
       done: 0,
@@ -113,6 +115,15 @@ describe('shared lists', () => {
     expect(buildLists(gone, 'en').some((each) => each.id === id)).toBe(false);
   });
 
+  it('closes a list and opens it again, keeping its items and whose it is', () => {
+    const closed = { lists: closeList('flight', true), listItems: {} };
+    expect(flightOf(closed)).toMatchObject({ closed: true, owner: flightOf(empty).owner });
+    expect(flightOf(closed).items).toHaveLength(20);
+    expect(entryProblem('lists', 'flight', closed.lists.flight)).toBeNull();
+    expect(flightOf({ lists: closeList('flight', false), listItems: {} }).closed).toBe(false);
+    expect(flightOf(empty).closed).toBe(false);
+  });
+
   it('renames a list, ours or one we start with', () => {
     const { id, change } = newList(empty, 'Kyoto', 'both');
     const data = {
@@ -132,16 +143,16 @@ describe('shared lists', () => {
   });
 
   it('says whose each list is: the built-in gift lists ours each, the rest both, unless set', () => {
-    const { id, change } = newList(empty, 'Shoes', 'noa');
-    expect(change.owner).toBe('noa');
-    const data = { lists: { [id]: change, pack: { owner: 'dana' as const } }, listItems: {} };
+    const { id, change } = newList(empty, 'Shoes', 'flora');
+    expect(change.owner).toBe('flora');
+    const data = { lists: { [id]: change, pack: { owner: 'ayelet' as const } }, listItems: {} };
     expect(Object.fromEntries(buildLists(data, 'en').map((list) => [list.id, list.owner]))).toEqual(
       {
         flight: 'both',
-        pack: 'dana',
-        'gifts-dana': 'dana',
-        'gifts-noa': 'noa',
-        [id]: 'noa',
+        pack: 'ayelet',
+        'gifts-ayelet': 'ayelet',
+        'gifts-flora': 'flora',
+        [id]: 'flora',
       },
     );
     expect(entryProblem('lists', id, change)).toBeNull();
@@ -149,14 +160,14 @@ describe('shared lists', () => {
   });
 
   it('reorders one group’s lists in their own places, the other groups’ staying put', () => {
-    const all = ['flight', 'pack', 'gifts-dana', 'food', 'gifts-noa'];
-    // Dana's lists are pack and gifts-dana; the others stay where they are.
-    expect(orderWithGroup(all, ['gifts-dana', 'pack'])).toEqual([
+    const all = ['flight', 'pack', 'gifts-ayelet', 'food', 'gifts-flora'];
+    // Ayelet's lists are pack and gifts-ayelet; the others stay where they are.
+    expect(orderWithGroup(all, ['gifts-ayelet', 'pack'])).toEqual([
       'flight',
-      'gifts-dana',
+      'gifts-ayelet',
       'pack',
       'food',
-      'gifts-noa',
+      'gifts-flora',
     ]);
     expect(orderWithGroup(all, [])).toEqual(all);
   });
@@ -242,9 +253,9 @@ describe('shared lists', () => {
     )[0];
     const socks = buildLists({ lists: {}, listItems: { [id]: change } }, 'en')[1].items[0];
     expect(
-      editItem(socks, { text: 'Socks', note: '', category: '', lists: ['gifts-dana'] }),
+      editItem(socks, { text: 'Socks', note: '', category: '', lists: ['gifts-ayelet'] }),
     ).toEqual({
-      [id]: { category: '', list: 'gifts-dana' },
+      [id]: { category: '', list: 'gifts-ayelet' },
     });
     // A built-in item keeps its id, its tick and both languages.
     const items: Items = { 'flight.vjw': { done: true } };
@@ -308,20 +319,20 @@ describe('shared lists', () => {
         text: 'Umbrella',
         note: '',
         category: 'clothes',
-        lists: ['pack', 'gifts-noa'],
+        lists: ['pack', 'gifts-flora'],
       }),
     );
-    expect(items[linkKey('gifts-noa', id)]).toEqual({ of: id, list: 'gifts-noa', done: false });
-    expect(of('pack')).toMatchObject({ lists: ['pack', 'gifts-noa'], done: false });
-    expect(of('gifts-noa')).toMatchObject({ id, text: 'Umbrella', done: false });
+    expect(items[linkKey('gifts-flora', id)]).toEqual({ of: id, list: 'gifts-flora', done: false });
+    expect(of('pack')).toMatchObject({ lists: ['pack', 'gifts-flora'], done: false });
+    expect(of('gifts-flora')).toMatchObject({ id, text: 'Umbrella', done: false });
 
-    items = merged(items, setDone(of('gifts-noa'), 'gifts-noa', true));
+    items = merged(items, setDone(of('gifts-flora'), 'gifts-flora', true));
     expect(of('pack').done).toBe(false);
-    expect(of('gifts-noa').done).toBe(true);
+    expect(of('gifts-flora').done).toBe(true);
 
     // One edit shows in both lists.
     items = merged(items, editItem(of('pack'), { text: 'Umbrella!', note: 'small' }));
-    expect(of('gifts-noa')).toMatchObject({ text: 'Umbrella!', note: 'small', done: true });
+    expect(of('gifts-flora')).toMatchObject({ text: 'Umbrella!', note: 'small', done: true });
   });
 
   it('keeps an item that is in several lists readable by apps from before links', () => {
@@ -329,11 +340,11 @@ describe('shared lists', () => {
     const hat = buildLists({ lists: {}, listItems: { [id]: change } }, 'en')[1].items[0];
     const items = merged(
       { [id]: change },
-      editItem(hat, { text: 'Hat', note: '', category: '', lists: ['pack', 'gifts-dana'] }),
+      editItem(hat, { text: 'Hat', note: '', category: '', lists: ['pack', 'gifts-ayelet'] }),
     );
     // The item's own entry keeps only fields every app knows; the link is an entry of its own.
     expect(Object.keys(items[id]).sort()).toEqual(['at', 'done', 'list', 'note', 'text']);
-    const link = linkKey('gifts-dana', id);
+    const link = linkKey('gifts-ayelet', id);
     expect(entryProblem('listItems', link, items[link])).toBeNull();
   });
 
@@ -342,21 +353,21 @@ describe('shared lists', () => {
     let items: Items = { [id]: { ...change, done: true } };
     const hat = () => buildLists({ lists: {}, listItems: items }, 'en')[1].items[0];
     expect(
-      editItem(hat(), { text: 'Hat', note: '', category: '', lists: ['pack', 'gifts-dana'] }),
+      editItem(hat(), { text: 'Hat', note: '', category: '', lists: ['pack', 'gifts-ayelet'] }),
     ).toEqual({
-      [linkKey('gifts-dana', id)]: { of: id, list: 'gifts-dana', done: false },
+      [linkKey('gifts-ayelet', id)]: { of: id, list: 'gifts-ayelet', done: false },
     });
     items = merged(
       items,
-      editItem(hat(), { text: 'Hat', note: '', category: '', lists: ['pack', 'gifts-dana'] }),
+      editItem(hat(), { text: 'Hat', note: '', category: '', lists: ['pack', 'gifts-ayelet'] }),
     );
     // Without its own list, the next one picked becomes its own, with that list's tick.
-    expect(editItem(hat(), { text: 'Hat', note: '', category: '', lists: ['gifts-dana'] })).toEqual(
-      {
-        [linkKey('gifts-dana', id)]: null,
-        [id]: { list: 'gifts-dana', done: false },
-      },
-    );
+    expect(
+      editItem(hat(), { text: 'Hat', note: '', category: '', lists: ['gifts-ayelet'] }),
+    ).toEqual({
+      [linkKey('gifts-ayelet', id)]: null,
+      [id]: { list: 'gifts-ayelet', done: false },
+    });
     // No list at all changes nothing.
     expect(editItem(hat(), { text: 'Hat!', note: '', category: '', lists: [] })).toEqual({});
   });
@@ -365,19 +376,19 @@ describe('shared lists', () => {
     const [id, change] = Object.entries(newItem('pack', { text: 'Hat', note: '' }))[0];
     const items: Items = {
       [id]: change,
-      [linkKey('gifts-dana', id)]: { of: id, list: 'gifts-dana', done: true },
+      [linkKey('gifts-ayelet', id)]: { of: id, list: 'gifts-ayelet', done: true },
     };
     const hat = buildLists({ lists: {}, listItems: items }, 'en')[1].items[0];
     expect(removeFrom(hat, 'pack')).toEqual({
-      [linkKey('gifts-dana', id)]: null,
-      [id]: { list: 'gifts-dana', done: true },
+      [linkKey('gifts-ayelet', id)]: null,
+      [id]: { list: 'gifts-ayelet', done: true },
     });
     const left = buildLists({ lists: {}, listItems: merged(items, removeFrom(hat, 'pack')) }, 'en');
     expect(left[1].items).toEqual([]);
-    expect(left[2].items[0]).toMatchObject({ id, done: true, lists: ['gifts-dana'] });
-    expect(removeFrom(left[2].items[0], 'gifts-dana')).toEqual({ [id]: null });
+    expect(left[2].items[0]).toMatchObject({ id, done: true, lists: ['gifts-ayelet'] });
+    expect(removeFrom(left[2].items[0], 'gifts-ayelet')).toEqual({ [id]: null });
     // Taken out of a linked list, only that link goes.
-    expect(removeFrom(hat, 'gifts-dana')).toEqual({ [linkKey('gifts-dana', id)]: null });
+    expect(removeFrom(hat, 'gifts-ayelet')).toEqual({ [linkKey('gifts-ayelet', id)]: null });
   });
 
   it('takes a built-in item out of either of its lists, keeping its id', () => {
@@ -426,19 +437,19 @@ describe('shared lists', () => {
     const [id, change] = Object.entries(newItem('pack', { text: 'Hat', note: '' }))[0];
     const before: Items = {
       [id]: change,
-      [linkKey('gifts-dana', id)]: { of: id, list: 'gifts-dana' },
-      [linkKey('gifts-noa', id)]: { of: id, list: 'gifts-noa' },
+      [linkKey('gifts-ayelet', id)]: { of: id, list: 'gifts-ayelet' },
+      [linkKey('gifts-flora', id)]: { of: id, list: 'gifts-flora' },
     };
     const hatIn = (items: Items, listId: string) =>
       buildLists({ lists: {}, listItems: items }, 'en')
         .find((list) => list.id === listId)!
         .items.find((each) => each.id === id)!;
     // Each phone ticks from the same copy; the server merges both saves.
-    const a = setDone(hatIn(before, 'gifts-dana'), 'gifts-dana', true);
-    const b = setDone(hatIn(before, 'gifts-noa'), 'gifts-noa', true);
+    const a = setDone(hatIn(before, 'gifts-ayelet'), 'gifts-ayelet', true);
+    const b = setDone(hatIn(before, 'gifts-flora'), 'gifts-flora', true);
     const after = merged(merged(before, a), b);
-    expect(hatIn(after, 'gifts-dana').done).toBe(true);
-    expect(hatIn(after, 'gifts-noa').done).toBe(true);
+    expect(hatIn(after, 'gifts-ayelet').done).toBe(true);
+    expect(hatIn(after, 'gifts-flora').done).toBe(true);
     expect(hatIn(after, 'pack').done).toBe(false);
     // Changing its lists writes only the links that change, so another list's tick stays.
     expect(
@@ -446,18 +457,18 @@ describe('shared lists', () => {
         text: 'Hat',
         note: '',
         category: '',
-        lists: ['pack', 'gifts-dana'],
+        lists: ['pack', 'gifts-ayelet'],
       }),
     ).toEqual({
-      [linkKey('gifts-noa', id)]: null,
+      [linkKey('gifts-flora', id)]: null,
     });
     // Deleting it clears its links too.
     expect(removeItem(hatIn(after, 'pack'))).toEqual({
-      [linkKey('gifts-dana', id)]: null,
-      [linkKey('gifts-noa', id)]: null,
+      [linkKey('gifts-ayelet', id)]: null,
+      [linkKey('gifts-flora', id)]: null,
       [id]: null,
     });
-    expect(linkKey('gifts-dana', 'item-old-' + 'x'.repeat(80)).length).toBeLessThanOrEqual(80);
+    expect(linkKey('gifts-ayelet', 'item-old-' + 'x'.repeat(80)).length).toBeLessThanOrEqual(80);
   });
 
   it('leaves out lists that were removed, and clears their links with the next edit', () => {
@@ -481,7 +492,7 @@ describe('shared lists', () => {
     const made = ['list-1', 'list-2', 'list-3', 'list-4', 'list-5', 'list-6'];
     const lists = Object.fromEntries(made.map((id) => [id, { name: id }]));
     const [id, change] = Object.entries(newItem('pack', { text: 'Hat', note: '' }))[0];
-    const links = ['flight', 'gifts-dana', 'gifts-noa', 'list-6'];
+    const links = ['flight', 'gifts-ayelet', 'gifts-flora', 'list-6'];
     expect(links.length + 1).toBe(MAX_ITEM_LISTS);
     const items: Items = { [id]: change };
     for (const list of [...links, ...Array.from({ length: 20 }, (_, n) => `list-gone-${n}`)]) {
@@ -528,9 +539,9 @@ describe('shared lists', () => {
     )[0];
     const hat = buildLists({ lists: {}, listItems: { [id]: change } }, 'en')[1].items[0];
     expect(
-      editItem(hat, { text: 'Hat', note: '', category: 'Winter', lists: ['gifts-dana'] }),
+      editItem(hat, { text: 'Hat', note: '', category: 'Winter', lists: ['gifts-ayelet'] }),
     ).toEqual({
-      [id]: { list: 'gifts-dana' },
+      [id]: { list: 'gifts-ayelet' },
     });
   });
 
@@ -551,7 +562,7 @@ describe('shared lists', () => {
       newItem('pack', { text: 'Socks', note: '', category: 'clothes' }),
     )[0];
     const [typedId, typed] = Object.entries(
-      newItem('gifts-dana', { text: 'Scarf', note: '', category: 'clothes' }),
+      newItem('gifts-ayelet', { text: 'Scarf', note: '', category: 'clothes' }),
     )[0];
     const socks = buildLists({ lists: {}, listItems: { [id]: change } }, 'en')[1].items[0];
     const linked = merged(
@@ -560,7 +571,7 @@ describe('shared lists', () => {
         text: 'Socks',
         note: '',
         category: 'clothes',
-        lists: ['pack', 'gifts-noa'],
+        lists: ['pack', 'gifts-flora'],
       }),
     );
     const lists = buildLists({ lists: {}, listItems: linked }, 'en');
@@ -584,12 +595,12 @@ describe('shared lists', () => {
       [link]: { done: true },
     });
     const gifts = Object.values(
-      oldGifts(empty, 'gifts-dana', [{ id: 'g1', for: 'Mom', what: 'Tea', bought: true }]),
+      oldGifts(empty, 'gifts-ayelet', [{ id: 'g1', for: 'Mom', what: 'Tea', bought: true }]),
     );
-    expect(gifts[0]).toMatchObject({ list: 'gifts-dana', text: 'Tea', note: 'Mom', done: true });
-    const moved = { lists: {}, listItems: { 'item-old-g1': { list: 'gifts-dana' } } };
+    expect(gifts[0]).toMatchObject({ list: 'gifts-ayelet', text: 'Tea', note: 'Mom', done: true });
+    const moved = { lists: {}, listItems: { 'item-old-g1': { list: 'gifts-ayelet' } } };
     expect(
-      oldGifts(moved, 'gifts-dana', [{ id: 'g1', for: '', what: 'Tea', bought: false }]),
+      oldGifts(moved, 'gifts-ayelet', [{ id: 'g1', for: '', what: 'Tea', bought: false }]),
     ).toEqual({});
   });
 
@@ -643,7 +654,7 @@ describe('shared lists', () => {
     const data = { lists: { 'list-food': { name: 'Food', order: 4 } }, listItems: {} };
     const ids = buildLists(data, 'en').map((list) => list.id);
     const order = moveId(ids, 4, 0);
-    expect(order).toEqual(['list-food', 'flight', 'pack', 'gifts-dana', 'gifts-noa']);
+    expect(order).toEqual(['list-food', 'flight', 'pack', 'gifts-ayelet', 'gifts-flora']);
     const changes = reorderLists(data, order);
     expect(changes['list-food']).toEqual({ order: 0 });
     const reordered = { ...data, lists: { ...data.lists, ...changes } };
@@ -722,22 +733,22 @@ describe('links in items', () => {
   });
 
   it('keeps the line breaks of a note the link is taken out of', () => {
-    expect(itemView({ text: 'שעון', note: 'זאב\nכחול https://s.jp/a' }).note).toBe('זאב\nכחול');
+    expect(itemView({ text: 'שעון', note: 'דני\nכחול https://s.jp/a' }).note).toBe('דני\nכחול');
   });
 
   it('saves a pasted shop link short enough to fit', () => {
-    const [entry] = Object.values(newItem('gifts-noa', { text: `שעון ${pasted}`, note: 'זאב' }));
+    const [entry] = Object.values(newItem('gifts-flora', { text: `שעון ${pasted}`, note: 'דני' }));
     expect(entry.text).toBe(`שעון ${shop}`);
     expect(entryProblem('listItems', 'item-x', entry)).toBeNull();
   });
 
   it('cleans a link added in an edit', () => {
     const [item] = buildLists(
-      { lists: {}, listItems: { 'item-1': { list: 'gifts-noa', text: 'שעון', note: 'זאב' } } },
+      { lists: {}, listItems: { 'item-1': { list: 'gifts-flora', text: 'שעון', note: 'דני' } } },
       'he',
-    ).find((list) => list.id === 'gifts-noa')!.items;
-    expect(editItem(item, { text: 'שעון', note: `זאב ${pasted}` })).toEqual({
-      'item-1': { note: `זאב ${shop}` },
+    ).find((list) => list.id === 'gifts-flora')!.items;
+    expect(editItem(item, { text: 'שעון', note: `דני ${pasted}` })).toEqual({
+      'item-1': { note: `דני ${shop}` },
     });
   });
 
@@ -745,30 +756,30 @@ describe('links in items', () => {
     const [item] = buildLists(
       {
         lists: {},
-        listItems: { 'item-1': { list: 'gifts-noa', text: 'שעון', note: `זאב ${shop}` } },
+        listItems: { 'item-1': { list: 'gifts-flora', text: 'שעון', note: `דני ${shop}` } },
       },
       'he',
-    ).find((list) => list.id === 'gifts-noa')!.items;
+    ).find((list) => list.id === 'gifts-flora')!.items;
     expect(editItem(item, { text: item.text, note: item.note, category: 'family' })).toEqual({
       'item-1': { category: 'family' },
     });
   });
 
   it('shows the link as its own button, out of the words', () => {
-    expect(itemView({ text: `שעון ${shop}`, note: 'זאב' })).toEqual({
+    expect(itemView({ text: `שעון ${shop}`, note: 'דני' })).toEqual({
       text: 'שעון',
-      note: 'זאב',
+      note: 'דני',
       link: shop,
     });
-    expect(itemView({ text: 'שעון', note: `זאב ${shop}` })).toEqual({
+    expect(itemView({ text: 'שעון', note: `דני ${shop}` })).toEqual({
       text: 'שעון',
-      note: 'זאב',
+      note: 'דני',
       link: shop,
     });
     expect(itemView({ text: shop, note: '' })).toMatchObject({ text: 'discovery-japan.me' });
-    expect(itemView({ text: 'שעון', note: 'זאב' })).toEqual({
+    expect(itemView({ text: 'שעון', note: 'דני' })).toEqual({
       text: 'שעון',
-      note: 'זאב',
+      note: 'דני',
       link: '',
     });
   });
@@ -820,21 +831,25 @@ describe("an item's link box", () => {
 });
 
 describe('searchItems', () => {
+  // A category key with its name, the way a list's own categories show translated.
+  const categoryName = (category: string) => (category === 'docs' ? 'Documents' : category);
   const pack = () => {
     let items: Items = {};
-    for (const [text, note] of [
-      ['Passport', ''],
-      ['Sunscreen', 'SPF 50'],
-      ['Café map', 'Kyoto'],
+    for (const [text, note, category] of [
+      ['Passport', '', 'docs'],
+      ['Sunscreen', 'SPF 50', ''],
+      ['Café map', 'Kyoto', ''],
+      ['שָׁעוֹן', 'ליד הדלת', 'בית'],
     ])
-      items = merged(items, newItem('pack', { text, note }));
+      items = merged(items, newItem('pack', { text, note, category }));
     const find = () =>
       buildLists({ lists: {}, listItems: items }, 'en').find((list) => list.id === 'pack')!;
     const passport = find().items.find((item) => item.text === 'Passport')!;
     items = merged(items, setDone(passport, 'pack', true));
-    return find();
+    return itemsInOrder(listSections(find()));
   };
-  const texts = (query: string) => searchItems(pack(), query).map((item) => item.text);
+  const texts = (query: string) =>
+    searchItems(pack(), query, categoryName).map((item) => item.text);
 
   it('finds by name or note, whatever the case or accents', () => {
     expect(texts('sun')).toEqual(['Sunscreen']);
@@ -844,7 +859,44 @@ describe('searchItems', () => {
     expect(texts('tokyo')).toEqual([]);
   });
 
+  it('finds by the category as it is named, not its key', () => {
+    expect(texts('documents')).toEqual(['Passport']);
+    expect(texts('docs')).toEqual([]);
+    expect(texts('בית')).toEqual(['שָׁעוֹן']);
+  });
+
+  it('finds Hebrew with or without vowel marks', () => {
+    expect(texts('שעון')).toEqual(['שָׁעוֹן']);
+    expect(texts('שָׁעוֹן')).toEqual(['שָׁעוֹן']);
+    expect(texts('הדלת')).toEqual(['שָׁעוֹן']);
+  });
+
+  it('orders open items category by category, then the done ones', () => {
+    expect(pack().map((item) => [item.text, item.done])).toEqual([
+      ['שָׁעוֹן', false],
+      ['Sunscreen', false],
+      ['Café map', false],
+      ['Passport', true],
+    ]);
+  });
+
   it('finds done items too, after the open ones', () => {
     expect(texts('p')).toEqual(['Sunscreen', 'Café map', 'Passport']);
+  });
+
+  it('leaves the link box out, so every "https" or "www" does not match', () => {
+    const linked = buildLists(
+      {
+        lists: {},
+        listItems: newItem('pack', { text: 'Tickets', link: 'https://www.example.com' }),
+      },
+      'en',
+    ).find((list) => list.id === 'pack')!.items;
+    expect(searchItems(linked, 'example', categoryName)).toEqual([]);
+    expect(searchItems(linked, 'tick', categoryName)).toHaveLength(1);
+  });
+
+  it('keeps everything when nothing but spaces is typed', () => {
+    expect(texts('   ')).toHaveLength(4);
   });
 });

@@ -40,15 +40,30 @@ const date: Check = (value) => typeof value === 'string' && DATE.test(value);
 const key: Check = (value) => typeof value === 'string' && KEY_PATTERN.test(value);
 const tags: Check = (value) => Array.isArray(value) && value.length <= 20 && value.every(text(200));
 const https: Check = (value) => typeof value === 'string' && /^https:\/\/\S+$/.test(value);
+/** A Google Drive file id, as in drive.google.com/file/d/<id>. */
+export const DRIVE_FILE_ID = /^[\w-]{20,100}$/;
+/** A cost's receipts: up to 10 Drive file ids (a long receipt can take several photos). */
+const driveFiles: Check = (value) =>
+  Array.isArray(value) &&
+  value.length <= 10 &&
+  value.every((id) => typeof id === 'string' && DRIVE_FILE_ID.test(id));
 const webAddress: Check = (value) => text(2000)(value) && /^https?:\/\/\S+$/i.test(value as string);
 
 const EVENT_STATUS = ['confirmed', 'planned', 'todo', 'needs-check'] as const;
 const CURRENCY = ['ILS', 'JPY', 'USD'] as const;
-const TRAVELLER = ['dana', 'noa'] as const;
-const WHO = ['dana', 'noa', 'claude'] as const;
+/** The two of us: who pays, settles up and writes in the journal. */
+export const TRAVELLERS = ['ayelet', 'flora'] as const;
+export const isTraveller = (who: unknown): who is (typeof TRAVELLERS)[number] =>
+  TRAVELLERS.includes(who as never);
+const WHO = ['ayelet', 'flora', 'claude'] as const;
 /** Whose list it is: one of us, or both of us together. */
-export const LIST_OWNERS = ['dana', 'noa', 'both'] as const;
+export const LIST_OWNERS = ['ayelet', 'flora', 'both'] as const;
 export type ListOwner = (typeof LIST_OWNERS)[number];
+/** The moods a journal note can carry, or '' for none. */
+export const JOURNAL_MOODS = ['😍', '🤩', '😋', '😴', '🥲', '🤯'] as const;
+export type JournalMood = (typeof JOURNAL_MOODS)[number];
+/** The longest journal note: "a sentence or two", with room to spare. */
+export const JOURNAL_MAX = 500;
 /** Kept in step with `CostCategory` in src/data/budget.ts. */
 export const COST_CATEGORIES = [
   'flight',
@@ -65,15 +80,15 @@ const nullable =
   (check: Check): Check =>
   (value) =>
     value === null || check(value);
-/** Exact parts of a cost, in its own currency: `{ dana, noa }`. */
+/** Exact parts of a cost, in its own currency: `{ ayelet, flora }`. */
 const parts: Check = (value) => {
   const record = value as Record<string, unknown> | null;
   return (
     !!record &&
     typeof record === 'object' &&
     Object.keys(record).length === 2 &&
-    amount(record.dana) &&
-    amount(record.noa)
+    amount(record.ayelet) &&
+    amount(record.flora)
   );
 };
 
@@ -154,9 +169,9 @@ const SHAPES: Record<LiveKind, Shape> = {
         );
       },
       discount: amount,
-      owner: oneOf('both', 'dana', 'noa', 'unassigned'),
+      owner: oneOf('both', 'ayelet', 'flora', 'unassigned'),
       state: oneOf('paid', 'reserved', 'onSite'),
-      paidBy: oneOf(...TRAVELLER),
+      paidBy: oneOf(...TRAVELLERS),
       settled: flag,
       estimate: flag,
       outsideTrip: flag,
@@ -164,6 +179,7 @@ const SHAPES: Record<LiveKind, Shape> = {
       date: nullable(date),
       shekels: nullable(amount),
       parts: nullable(parts),
+      receipts: driveFiles,
       at: number,
       addedBy: oneOf(...WHO),
       removed: flag,
@@ -171,8 +187,8 @@ const SHAPES: Record<LiveKind, Shape> = {
   },
   payments: {
     fields: {
-      from: oneOf(...TRAVELLER),
-      to: oneOf(...TRAVELLER),
+      from: oneOf(...TRAVELLERS),
+      to: oneOf(...TRAVELLERS),
       currency: oneOf('ILS', 'JPY'),
       amount,
       shekels: nullable(amount),
@@ -184,8 +200,41 @@ const SHAPES: Record<LiveKind, Shape> = {
     required: ['from', 'to', 'currency', 'amount', 'date', 'at'],
   },
   photoFolders: { fields: { url: https }, required: ['url'] },
+  /** One of us on how a stop went, a sentence or two; keyed `<stop>:<who>` (see `journalKey`). */
+  journal: {
+    fields: {
+      stop: key,
+      date,
+      who: oneOf(...TRAVELLERS),
+      text: text(JOURNAL_MAX),
+      mood: oneOf('', ...JOURNAL_MOODS),
+      at: number,
+    },
+    required: ['stop', 'date', 'who', 'text', 'at'],
+  },
+  /**
+   * A finished day's final weather, keyed by its date, saved by the Worker itself (`who` is
+   * SERVER_WHO in worker/limits.ts) once the day ended in Japan.
+   */
+  weather: {
+    fields: {
+      place: text(100),
+      max: number,
+      min: number,
+      rainChance: nullable(number),
+      code: number,
+      at: number,
+    },
+    required: ['place', 'max', 'min', 'rainChance', 'code', 'at'],
+  },
   lists: {
-    fields: { name: text(200), order: number, owner: oneOf(...LIST_OWNERS), removed: flag },
+    fields: {
+      name: text(200),
+      order: number,
+      owner: oneOf(...LIST_OWNERS),
+      closed: flag,
+      removed: flag,
+    },
   },
   listItems: {
     fields: {
@@ -212,11 +261,12 @@ const SHAPES: Record<LiveKind, Shape> = {
 /** The fields a cost needs when it isn't an edit of one already in `budget.ts`. */
 export const NEW_EXPENSE_FIELDS = ['title', 'category', 'currency', 'amount', 'owner', 'state'];
 
-/** What is wrong with an entry of the live database, or null when it is fine. */
-export function entryProblem(kind: LiveKind, entryKey: string, data: unknown): string | null {
-  if (!KEY_PATTERN.test(entryKey)) return 'bad key';
+/** Each of us has one note per stop, so the key says whose and where. */
+export const journalKey = (stop: string, who: string) => `${stop}:${who}`;
+
+/** What is wrong with an object against a shape: an unknown or bad field, or a missing one. */
+function shapeProblem({ fields, required = [] }: Shape, data: unknown): string | null {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return 'data must be an object';
-  const { fields, required = [] } = SHAPES[kind];
   const record = data as Record<string, unknown>;
   for (const [field, value] of Object.entries(record)) {
     const check = fields[field];
@@ -224,14 +274,53 @@ export function entryProblem(kind: LiveKind, entryKey: string, data: unknown): s
     if (!check(value)) return `bad ${field}`;
   }
   const missing = required.find((field) => !(field in record));
-  if (missing) return `missing ${missing}`;
+  return missing ? `missing ${missing}` : null;
+}
+
+/** What is wrong with an entry of the live database, or null when it is fine. */
+export function entryProblem(kind: LiveKind, entryKey: string, data: unknown): string | null {
+  if (!KEY_PATTERN.test(entryKey)) return 'bad key';
+  const problem = shapeProblem(SHAPES[kind], data);
+  if (problem) return problem;
+  const record = data as Record<string, unknown>;
   // A tick merged into a link that was just removed would leave a bare {done}: refuse it instead.
   if (kind === 'listItems' && entryKey.startsWith(LINK_PREFIX) && !(record.of && record.list)) {
     return 'a link needs of and list';
   }
+  if (kind === 'journal' && entryKey !== journalKey(String(record.stop), String(record.who))) {
+    return 'a journal note is keyed <stop>:<who>';
+  }
+  if (kind === 'weather' && !DATE.test(entryKey)) return 'weather is keyed by its date';
   if (kind === 'payments' && record.from === record.to) return 'a payment goes to the other one';
   if (kind === 'added' && (record.id !== entryKey || !entryKey.startsWith('live-'))) {
     return 'an added activity needs an id starting with live-, the same as its key';
   }
   return null;
+}
+
+/**
+ * One person's private purchase: never in the open changes, the history or the bundled seed. The
+ * Worker keeps these per code (`/api/private`), so only the code that saved one can read it.
+ */
+const PRIVATE_FIELDS: Shape = {
+  fields: {
+    date,
+    title: text(300),
+    currency: oneOf(...CURRENCY),
+    amount,
+    note: text(),
+    /** A dollar price in shekels, at the rate of the day it was paid. */
+    shekels: amount,
+    /** The tax-free refund in yen still to collect at customs, when the shop registered one. */
+    taxRefund: amount,
+    receipts: driveFiles,
+    at: number,
+  },
+  required: ['date', 'title', 'currency', 'amount', 'at'],
+};
+
+/** What is wrong with a private purchase, or null when it is fine. */
+export function privateProblem(entryKey: string, data: unknown): string | null {
+  if (!KEY_PATTERN.test(entryKey)) return 'bad key';
+  return shapeProblem(PRIVATE_FIELDS, data);
 }

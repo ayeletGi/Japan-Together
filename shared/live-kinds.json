@@ -7,7 +7,9 @@
     "photoFolders": "photo_folders",
     "lists": "lists",
     "listItems": "list_items",
-    "payments": "payments"
+    "payments": "payments",
+    "journal": "journal",
+    "weather": "day_weather"
   },
   "maxEntries": 10,
   "maxDataChars": 20000,

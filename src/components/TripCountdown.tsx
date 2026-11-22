@@ -14,8 +14,8 @@ export function TripCountdown() {
   const days = daysUntilTrip(useNow());
   if (days <= 0) return null;
   return (
-    <svg className="trip-countdown" viewBox="0 0 70 12" aria-hidden="true">
-      <path id={arc} d="M0 11 Q35 1 70 11" fill="none" />
+    <svg className="trip-countdown" viewBox="0 0 100 18" aria-hidden="true">
+      <path id={arc} d="M0 16 Q50 2 100 16" fill="none" />
       <text>
         <textPath href={`#${arc}`} startOffset="50%" textAnchor="middle">
           {t('countdown.days', { count: days })}

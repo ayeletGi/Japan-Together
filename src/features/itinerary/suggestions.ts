@@ -1,4 +1,4 @@
-import { dayZones, proximity, restaurants } from '../../data/dining';
+import { dayZones, nearbyRestaurants } from '../../data/dining';
 import { shoppingFor } from '../../data/shopping';
 import type { CustomStop } from './planEdits';
 import type { PlanStop } from './stops';
@@ -27,8 +27,7 @@ export const mentions = (stops: PlanStop[], name: string) => {
 export function daySuggestions(date: string, stops: PlanStop[]): Suggestion[] {
   const zone = dayZones[date];
   const food: Suggestion[] = zone
-    ? restaurants
-        .filter((restaurant) => ['same', 'near'].includes(proximity(restaurant, zone)))
+    ? nearbyRestaurants(zone)
         .filter((restaurant) => !restaurant.booked && !mentions(stops, restaurant.name))
         .slice(0, MAX_PER_KIND)
         .map((restaurant) => ({

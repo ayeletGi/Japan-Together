@@ -2,7 +2,10 @@
  * Departure advice for the Today screen and the departures page: checked plans for the confirmed
  * attractions, and the prototype's estimates for a few other stops.
  */
-import type { HotelId } from './hotels';
+import { formatDayDot } from '../lib/dates';
+import { hotels, type HotelId } from './hotels';
+import { luggageDays } from './luggage';
+import { orientalShuttleLink } from './shuttles';
 import type { ExternalResource } from './types';
 
 export interface InternalEvent {
@@ -40,11 +43,11 @@ export interface DeparturePlan {
   internalAdvice?: string;
 }
 
-export const checkedOn = '2037-10-13';
+export const checkedOn = '2026-10-13';
 
 const shuttleTimetable: ExternalResource = {
   label: 'לוח ההסעות הרשמי של המלון',
-  url: 'https://www.oriental-hotel.co.jp/access/timeshuttle/',
+  url: orientalShuttleLink,
 };
 
 const disneyPark = (park: 'tdl' | 'tds'): ExternalResource => ({
@@ -71,7 +74,7 @@ const disneyShuttle = {
 export const departurePlans: DeparturePlan[] = [
   {
     eventId: 'd4-01',
-    date: '2037-11-04',
+    date: '2026-11-04',
     title: 'teamLab Planets',
     hotel: 'shinagawa',
     startsFrom: 'hotel',
@@ -92,7 +95,7 @@ export const departurePlans: DeparturePlan[] = [
   },
   {
     eventId: 'd9-03',
-    date: '2037-11-09',
+    date: '2026-11-09',
     title: 'MOMO · קימונו בגיון',
     hotel: 'osakaNamba',
     startsFrom: 'hotel',
@@ -110,23 +113,23 @@ export const departurePlans: DeparturePlan[] = [
   },
   {
     eventId: 'd10-01',
-    date: '2037-11-10',
+    date: '2026-11-10',
     title: 'Universal Studios Japan',
     hotel: 'osakaNamba',
     startsFrom: 'hotel',
     destination: 'Universal Studios Japan Osaka',
     leave: '07:10',
     arriveBy: '08:00',
-    booking: 'כרטיס לפארק מאושר · ללא שעת כניסה במקור',
+    booking: 'כרטיס לפארק מאושר · פתיחה רשמית: 09:00',
     route:
       'הליכה ל־Kintetsu-Nippombashi → רכבת בהמשך לקו Hanshin Namba עד Nishikujo → קו JR Yumesaki ל־Universal City → הליכה לשער.',
     reason:
       'מקדימות ב־15 דקות את המסלול שנמצא, עם החלפה אחת ב־Nishikujo. יעד ההגעה ב־08:00 נועד להשאיר זמן לתור ולבידוק; זו המלצת תכנון.',
     evidence:
       'Google Maps ל־10.11, הגעה עד 08:00: מסלול 07:25–07:57, 32 דקות כולל 12 דקות הליכה, Kintetsu-Nara + JR Yumesaki.',
-    note: 'שעת פתיחת הפארק ל־10.11 לא אומתה כאן. בדקו בלוח הרשמי ערב קודם והתאימו את היציאה אם צריך. לכל המתקנים יוצאות מהמלון פעם אחת בלבד.',
-    source: {
-      label: 'שעות הפתיחה באתר USJ',
+    note: 'הפארק פתוח ב־10.11 מ־09:00 עד 21:00 לפי הלוח הרשמי של USJ (נבדק 2.11). הערכה, לא נבדקה: לפי המסלול של 32 דקות, יציאה עד 07:45 אמורה עדיין להגיע לפני הפתיחה. לכל המתקנים יוצאות מהמלון פעם אחת בלבד.',
+    parkCalendar: {
+      label: 'לוח הפתיחה הרשמי של USJ',
       url: 'https://www.usj.co.jp/web/ja/jp/park-guide/schedule/park-hour/',
     },
     internalEvents: [
@@ -142,7 +145,7 @@ export const departurePlans: DeparturePlan[] = [
   },
   {
     eventId: 'd12-04',
-    date: '2037-11-12',
+    date: '2026-11-12',
     title: 'The Head Spa Tokyo · ANNEX',
     hotel: 'omori',
     startsFrom: 'hotel',
@@ -164,7 +167,7 @@ export const departurePlans: DeparturePlan[] = [
   },
   {
     eventId: 'd16-01',
-    date: '2037-11-16',
+    date: '2026-11-16',
     title: 'Tokyo Disneyland',
     ...disneyShuttle,
     destination: 'Tokyo Disneyland',
@@ -173,7 +176,7 @@ export const departurePlans: DeparturePlan[] = [
   },
   {
     eventId: 'd17-01',
-    date: '2037-11-17',
+    date: '2026-11-17',
     title: 'Tokyo DisneySea',
     ...disneyShuttle,
     destination: 'Tokyo DisneySea',
@@ -219,7 +222,7 @@ export const estimatedLeaves: LeaveInfo[] = [
       'הליכה מקורה עד Broadway',
     ],
     booking: 'החנויות נפתחות ב־12:00',
-    tip: 'המזוודות נשלחו לקובה ב־4.11, אז יוצאות רק עם תיק קטן',
+    tip: `המזוודות נשלחו לקובה ב־${formatDayDot(luggageDays.toKobe)}, אז יוצאות רק עם תיק קטן`,
     estimate: true,
   },
   {
@@ -255,7 +258,7 @@ export const estimatedLeaves: LeaveInfo[] = [
       'Hanshin מ־Kobe-Sannomiya עד Osaka-Namba',
       'להשאיר מזוודות במלון לפני הצ׳ק־אין',
     ],
-    booking: 'צ׳ק־אאוט מ־CANDEO Kobe',
+    booking: `צ׳ק־אאוט מ־${hotels.kobe.shortName}`,
     tip: 'הקו Hanshin נוסע ישר, בלי החלפות',
     estimate: true,
   },

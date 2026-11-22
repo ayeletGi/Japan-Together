@@ -32,7 +32,7 @@ function fakeServer() {
     if (path === '/changes') return reply(state);
     const auth = (init.headers as Record<string, string>).Authorization;
     if (auth !== `Bearer ${CODE}`) return reply({ error: 'wrong code' }, 401);
-    if (path === '/me') return reply({ who: 'dana' });
+    if (path === '/me') return reply({ who: 'ayelet' });
     if (path === '/change') {
       const entries: Entry[] = body.changes ?? [body];
       if (server.failures > 0 && entries.some((entry) => entry.kind === 'listItems')) {
@@ -84,6 +84,13 @@ const saveButton = () => screen.getByRole('button', { name: i18n.t('lists.save')
 /** Taps a list in the edit form: adds it, or takes it away when it is picked. */
 const tapList = (name: string) => fireEvent.click(listChips().getByRole('button', { name }));
 const PACK = i18n.t('lists.presets.pack');
+const actionsButton = (name = PACK) =>
+  screen.getByRole('button', { name: i18n.t('lists.listActions', { name }) });
+/** Opens the list title's ⋯ menu and picks one of its actions. */
+const pickListAction = (label: string) => {
+  fireEvent.click(actionsButton());
+  fireEvent.click(screen.getByRole('button', { name: label }));
+};
 
 /** Picks "+ New" in the edit form's lists and names the new list. */
 function newListNamed(name: string) {
@@ -100,7 +107,7 @@ const madeLists = (state: LiveChanges) =>
 beforeEach(() => {
   localStorage.clear();
   localStorage.setItem('japan-together.liveCode', JSON.stringify(CODE));
-  localStorage.setItem('japan-together.liveWho', JSON.stringify('dana'));
+  localStorage.setItem('japan-together.liveWho', JSON.stringify('ayelet'));
   // One newer than the bundled seed, so it replaces the lists that are live now.
   setLiveChanges(structuredClone({ ...base, version: base.version + 1 }));
 });
@@ -171,24 +178,30 @@ describe('editing a list item in place', () => {
 });
 
 describe('searching a list', () => {
+  const card = () => screen.queryByRole('button', { name: new RegExp(`^${textOf()}`) });
+  const doneToggle = () =>
+    screen.queryByRole('button', { name: new RegExp(i18n.t('lists.doneCount', { count: 1 })) });
+  const searchBox = () =>
+    screen.getByRole('searchbox', { name: i18n.t('lists.search', { name: PACK }) });
+
   it('shows only the items that match, done ones too, and clears back to the list', async () => {
     const server = fakeServer();
     renderLists();
-    const card = () => screen.queryByRole('button', { name: new RegExp(`^${textOf()}`) });
     fireEvent.click(
       screen.getByRole('button', { name: i18n.t('lists.doneToggle', { name: textOf() }) }),
     );
     await waitFor(() => expect(server.state.listItems[ITEM]).toMatchObject({ done: true }));
     expect(card()).toBeNull();
 
-    const box = screen.getByRole('searchbox', { name: i18n.t('lists.search', { name: PACK }) });
+    // The count line is there before any search, so a screen reader hears it change.
+    const count = document.querySelector('[aria-live="polite"].list-search-count')!;
+    expect(count.textContent).toBe('');
+    const box = searchBox();
     fireEvent.change(box, { target: { value: textOf().toUpperCase() } });
+    expect(count.textContent).toBe(i18n.t('lists.searchCount', { count: 1 }));
     expect(card()).not.toBeNull();
-    expect(
-      screen.queryByRole('button', {
-        name: new RegExp(i18n.t('lists.doneCount', { count: 1 })),
-      }),
-    ).toBeNull();
+    expect(doneToggle()).toBeNull();
+    expect(screen.getByText(i18n.t('lists.searchCount', { count: 1 }))).toBeTruthy();
 
     fireEvent.change(box, { target: { value: 'zzz-nothing' } });
     expect(card()).toBeNull();
@@ -197,9 +210,22 @@ describe('searching a list', () => {
     fireEvent.click(screen.getByRole('button', { name: i18n.t('lists.clearSearch') }));
     expect(box).toHaveProperty('value', '');
     expect(card()).toBeNull();
-    expect(
-      screen.getByRole('button', { name: new RegExp(i18n.t('lists.doneCount', { count: 1 })) }),
-    ).toBeTruthy();
+    expect(doneToggle()).toBeTruthy();
+  });
+
+  it('clears with Esc, and a search of only spaces keeps the list as it is', () => {
+    fakeServer();
+    renderLists();
+    const box = searchBox();
+    fireEvent.change(box, { target: { value: '   ' } });
+    expect(screen.queryByRole('button', { name: i18n.t('lists.clearSearch') })).toBeNull();
+    expect(card()).not.toBeNull();
+
+    fireEvent.change(box, { target: { value: 'zzz-nothing' } });
+    expect(card()).toBeNull();
+    fireEvent.keyDown(box, { key: 'Escape' });
+    expect(box).toHaveProperty('value', '');
+    expect(card()).not.toBeNull();
   });
 });
 
@@ -218,7 +244,7 @@ describe('an item card', () => {
     await waitFor(() => expect(server.state.listItems[ITEM]).toMatchObject({ done: true }));
   });
 
-  it('moves a ticked item under its category’s "✓ done" toggle, folded away until it is opened', async () => {
+  it('moves a ticked item under its own category’s "✓ done" toggle, folded away until it is opened', async () => {
     const server = fakeServer();
     renderLists();
     const card = () => screen.queryByRole('button', { name: new RegExp(`^${textOf()}`) });
@@ -231,7 +257,16 @@ describe('an item card', () => {
       name: new RegExp(i18n.t('lists.doneCount', { count: 1 })),
     });
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    // Named for its category too, as every category has one.
+    expect(document.getElementById(toggle.getAttribute('aria-describedby')!)?.textContent).toMatch(
+      i18n.t('lists.categories.documents'),
+    );
     expect(card()).toBeNull();
+    // The toggle sits in the item's category, under that category's heading, not at the bottom.
+    const category = toggle.parentElement!;
+    expect(within(category).getByRole('heading').textContent).toMatch(
+      i18n.t('lists.categories.documents'),
+    );
 
     fireEvent.click(toggle);
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
@@ -388,8 +423,8 @@ describe('an item in several lists', () => {
     for (const name of [
       i18n.t('lists.presets.flight'),
       // The two gift lists say whose they are, where all the lists are side by side.
-      `${i18n.t('lists.presets.giftsDana')} · ${i18n.t('lists.groups.dana')}`,
-      `${i18n.t('lists.presets.giftsNoa')} · ${i18n.t('lists.groups.noa')}`,
+      `${i18n.t('lists.presets.giftsAyelet')} · ${i18n.t('lists.groups.ayelet')}`,
+      `${i18n.t('lists.presets.giftsFlora')} · ${i18n.t('lists.groups.flora')}`,
       'אוכל',
     ]) {
       tapList(name);
@@ -499,25 +534,25 @@ describe('reordering the lists', () => {
   it('moves a list to another group when it is let go over that group’s stamp', async () => {
     const server = fakeServer();
     renderLists();
-    const noa = screen.getByRole('button', {
-      name: new RegExp(i18n.t('lists.groups.noa')),
+    const flora = screen.getByRole('button', {
+      name: new RegExp(i18n.t('lists.groups.flora')),
       pressed: false,
     });
-    document.elementFromPoint = () => noa;
+    document.elementFromPoint = () => flora;
 
     await hold(chipsNav().getByRole('link', { name: 'אוכל' }));
     moveTo(120);
     expect(
-      screen.getByText(i18n.t('lists.dropHint', { to: i18n.t('lists.moveTo.noa') })),
+      screen.getByText(i18n.t('lists.dropHint', { to: i18n.t('lists.moveTo.flora') })),
     ).toBeTruthy();
-    expect(noa.className).toContain('list-group--drop');
+    expect(flora.className).toContain('list-group--drop');
     fireEvent.pointerUp(window);
 
     await waitFor(() => expect(server.saves).toHaveLength(1));
     expect(server.saves[0]).toHaveLength(1);
-    expect(server.saves[0][0]).toMatchObject({ key: 'list-food', data: { owner: 'noa' } });
+    expect(server.saves[0][0]).toMatchObject({ key: 'list-food', data: { owner: 'flora' } });
     expect(location.hash).toBe('#/lists/list-food');
-    expect(noa.getAttribute('aria-pressed')).toBe('true');
+    expect(flora.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('asks for the code when the hold begins on a phone without one, and lifts nothing', async () => {
@@ -562,11 +597,11 @@ describe('reordering the lists', () => {
 
 describe('whose lists', () => {
   const groups = () => within(screen.getByRole('group', { name: i18n.t('lists.chooseGroup') }));
-  const stamp = (owner: 'dana' | 'noa' | 'both') =>
+  const stamp = (owner: 'ayelet' | 'flora' | 'both') =>
     groups().getByRole('button', { name: new RegExp(i18n.t(`lists.groups.${owner}`)) });
-  // Noa's one list, made Dana's, so Noa has none.
-  const noaHasNone = (state: LiveChanges) => {
-    state.lists['gifts-noa'] = { owner: 'dana' };
+  // Flora's one list, made Ayelet's, so Flora has none.
+  const floraHasNone = (state: LiveChanges) => {
+    state.lists['gifts-flora'] = { owner: 'ayelet' };
     setLiveChanges(structuredClone(state));
   };
   const chipNames = () =>
@@ -583,45 +618,45 @@ describe('whose lists', () => {
       i18n.t('lists.presets.pack'),
       'אוכל',
     ]);
-    expect(stamp('noa').textContent).toContain(i18n.t('lists.groupCount', { count: 1 }));
+    expect(stamp('flora').textContent).toContain(i18n.t('lists.groupCount', { count: 1 }));
 
-    fireEvent.click(stamp('noa'));
-    expect(stamp('noa').getAttribute('aria-pressed')).toBe('true');
-    expect(chipNames()).toEqual([i18n.t('lists.presets.giftsNoa')]);
-    expect(location.hash).toBe('#/lists/gifts-noa');
+    fireEvent.click(stamp('flora'));
+    expect(stamp('flora').getAttribute('aria-pressed')).toBe('true');
+    expect(chipNames()).toEqual([i18n.t('lists.presets.giftsFlora')]);
+    expect(location.hash).toBe('#/lists/gifts-flora');
   });
 
   it('opens the new-list form for a group with no lists, and saves the list as that group’s', async () => {
     const server = fakeServer();
-    noaHasNone(server.state);
+    floraHasNone(server.state);
     renderLists();
-    fireEvent.click(stamp('noa'));
-    const noa = screen.getByRole('button', { name: i18n.t('lists.groups.noa'), pressed: true });
-    expect(noa).toBeTruthy();
+    fireEvent.click(stamp('flora'));
+    const flora = screen.getByRole('button', { name: i18n.t('lists.groups.flora'), pressed: true });
+    expect(flora).toBeTruthy();
 
     fireEvent.change(screen.getByRole('textbox', { name: i18n.t('lists.listName') }), {
       target: { value: 'Shoes' },
     });
     fireEvent.click(screen.getByRole('button', { name: i18n.t('lists.save') }));
     await waitFor(() => expect(server.saves).toHaveLength(1));
-    expect(server.saves[0][0].data).toMatchObject({ name: 'Shoes', owner: 'noa' });
+    expect(server.saves[0][0].data).toMatchObject({ name: 'Shoes', owner: 'flora' });
   });
 
   it('goes back to the open list’s group when the new list is cancelled', () => {
-    noaHasNone(fakeServer().state);
+    floraHasNone(fakeServer().state);
     renderLists();
-    fireEvent.click(stamp('noa'));
+    fireEvent.click(stamp('flora'));
     fireEvent.click(screen.getByRole('button', { name: i18n.t('lists.cancel') }));
     expect(stamp('both').getAttribute('aria-pressed')).toBe('true');
     expect(screen.queryByRole('textbox', { name: i18n.t('lists.listName') })).toBeNull();
   });
 
   const editPack = () => {
-    fireEvent.click(screen.getByRole('button', { name: i18n.t('lists.editList', { name: PACK }) }));
+    pickListAction(i18n.t('lists.editListTitle'));
     fireEvent.change(screen.getByRole('textbox', { name: i18n.t('lists.listName') }), {
       target: { value: 'Suitcase' },
     });
-    fireEvent.click(screen.getByRole('button', { name: i18n.t('lists.groups.dana') }));
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('lists.groups.ayelet') }));
     fireEvent.click(saveButton());
   };
 
@@ -630,8 +665,8 @@ describe('whose lists', () => {
     renderLists();
     editPack();
     await waitFor(() => expect(server.saves).toHaveLength(1));
-    expect(server.state.lists.pack).toMatchObject({ name: 'Suitcase', owner: 'dana' });
-    await waitFor(() => expect(stamp('dana').getAttribute('aria-pressed')).toBe('true'));
+    expect(server.state.lists.pack).toMatchObject({ name: 'Suitcase', owner: 'ayelet' });
+    await waitFor(() => expect(stamp('ayelet').getAttribute('aria-pressed')).toBe('true'));
     expect(screen.queryByRole('textbox', { name: i18n.t('lists.listName') })).toBeNull();
   });
 
@@ -648,20 +683,157 @@ describe('whose lists', () => {
     expect(stamp('both').getAttribute('aria-pressed')).toBe('true');
   });
 
-  it('moves a list with ⇄ and a tap on the other group', async () => {
+  it('moves a list from the ⋯ menu and a tap on the other group', async () => {
     const server = fakeServer();
     renderLists();
-    fireEvent.click(screen.getByRole('button', { name: i18n.t('lists.moveList') }));
+    pickListAction(i18n.t('lists.moveList'));
     fireEvent.click(
       screen.getByRole('button', {
-        name: i18n.t('lists.moveListTo', { to: i18n.t('lists.moveTo.noa') }),
+        name: i18n.t('lists.moveListTo', { to: i18n.t('lists.moveTo.flora') }),
       }),
     );
-    await waitFor(() => expect(server.state.lists.pack).toMatchObject({ owner: 'noa' }));
+    await waitFor(() => expect(server.state.lists.pack).toMatchObject({ owner: 'flora' }));
     expect(
       screen.queryByRole('button', {
-        name: i18n.t('lists.moveListTo', { to: i18n.t('lists.moveTo.noa') }),
+        name: i18n.t('lists.moveListTo', { to: i18n.t('lists.moveTo.flora') }),
       }),
     ).toBeNull();
+  });
+});
+
+describe('closed lists', () => {
+  const chipNames = () =>
+    within(screen.getByRole('navigation', { name: i18n.t('lists.choose') }))
+      .getAllByRole('link')
+      .map((chip) => chip.textContent);
+  const closedRow = () => screen.queryByRole('navigation', { name: i18n.t('lists.closedLists') });
+  const closedToggle = (count: number) =>
+    screen.getByRole('button', { name: new RegExp(i18n.t('lists.closedCount', { count })) });
+  const FLIGHT = i18n.t('lists.presets.flight');
+
+  it('closes the open list: its chip leaves the row for the closed ones, open while it is shown', async () => {
+    const server = fakeServer();
+    renderLists();
+    pickListAction(i18n.t('lists.closeList'));
+    await waitFor(() => expect(server.state.lists.pack).toMatchObject({ closed: true }));
+    await waitFor(() => expect(chipNames()).not.toContain(PACK));
+    expect(closedToggle(1).getAttribute('aria-expanded')).toBe('true');
+    const chip = within(closedRow()!).getByRole('link', { name: PACK });
+    expect(chip.getAttribute('aria-current')).toBe('page');
+  });
+
+  it('folds another closed list away until its toggle is tapped, then links to it', () => {
+    const server = fakeServer();
+    server.state.lists.flight = { ...server.state.lists.flight, closed: true };
+    setLiveChanges(structuredClone(server.state));
+    renderLists();
+    expect(chipNames()).toEqual([PACK, 'אוכל']);
+    expect(closedRow()).toBeNull();
+
+    fireEvent.click(closedToggle(1));
+    const chip = within(closedRow()!).getByRole('link', { name: FLIGHT });
+    expect(chip.getAttribute('href')).toBe('#/lists/flight');
+  });
+
+  it('opens a closed list again, back among the chips', async () => {
+    const server = fakeServer();
+    server.state.lists.pack = { ...server.state.lists.pack, closed: true };
+    setLiveChanges(structuredClone(server.state));
+    renderLists();
+    pickListAction(i18n.t('lists.reopenList'));
+    await waitFor(() => expect(server.state.lists.pack).toMatchObject({ closed: false }));
+    await waitFor(() => expect(chipNames()).toContain(PACK));
+    expect(closedRow()).toBeNull();
+  });
+
+  const stamp = (owner: 'flora' | 'both') =>
+    within(screen.getByRole('group', { name: i18n.t('lists.chooseGroup') })).getByRole('button', {
+      name: new RegExp(i18n.t(`lists.groups.${owner}`)),
+    });
+
+  it('opens a group’s first list still open when its stamp is tapped, not a closed one', () => {
+    const server = fakeServer();
+    // The flight list, first of all, made Flora's and closed: Flora's gift list is the one to open.
+    server.state.lists.flight = { ...server.state.lists.flight, owner: 'flora', closed: true };
+    setLiveChanges(structuredClone(server.state));
+    renderLists();
+    fireEvent.click(stamp('flora'));
+    expect(location.hash).toBe('#/lists/gifts-flora');
+    expect(closedRow()).toBeNull();
+  });
+
+  it('keeps each group’s closed lists folded until its own toggle is tapped', () => {
+    const server = fakeServer();
+    server.state.lists['list-food'] = { ...server.state.lists['list-food'], closed: true };
+    server.state.lists.flight = { ...server.state.lists.flight, owner: 'flora', closed: true };
+    setLiveChanges(structuredClone(server.state));
+    renderLists();
+    fireEvent.click(closedToggle(1));
+    expect(closedRow()).not.toBeNull();
+    fireEvent.click(stamp('flora'));
+    expect(closedToggle(1).getAttribute('aria-expanded')).toBe('false');
+    expect(closedRow()).toBeNull();
+  });
+
+  it('keeps the list among the chips when closing it fails', async () => {
+    const server = fakeServer();
+    server.listFailures = 1;
+    const { toasts } = renderLists();
+    pickListAction(i18n.t('lists.closeList'));
+    await waitFor(() => expect(toasts).toEqual([i18n.t('live.errors.failed')]));
+    expect(server.state.lists.pack?.closed).toBeUndefined();
+    expect(chipNames()).toContain(PACK);
+    expect(closedRow()).toBeNull();
+  });
+});
+
+describe('the list title’s ⋯ menu', () => {
+  type Item = 'lists.editListTitle' | 'lists.moveList' | 'lists.closeList' | 'lists.deleteList';
+  const menuItem = (key: Item) => screen.queryByRole('button', { name: i18n.t(key) });
+
+  it('opens edit, move, close and delete, and folds away on Escape or a tap outside', () => {
+    fakeServer();
+    renderLists();
+    expect(menuItem('lists.closeList')).toBeNull();
+    fireEvent.click(actionsButton());
+    expect(actionsButton().getAttribute('aria-expanded')).toBe('true');
+    const all: Item[] = [
+      'lists.editListTitle',
+      'lists.moveList',
+      'lists.closeList',
+      'lists.deleteList',
+    ];
+    for (const key of all) expect(menuItem(key)).not.toBeNull();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(menuItem('lists.closeList')).toBeNull();
+    expect(document.activeElement).toBe(actionsButton());
+
+    fireEvent.click(actionsButton());
+    fireEvent.pointerDown(document.body);
+    expect(menuItem('lists.closeList')).toBeNull();
+  });
+
+  it('keeps focus on ⋯ after an action that leaves it there', async () => {
+    const server = fakeServer();
+    renderLists();
+    pickListAction(i18n.t('lists.closeList'));
+    expect(document.activeElement).toBe(actionsButton());
+    await waitFor(() => expect(server.state.lists.pack).toMatchObject({ closed: true }));
+  });
+
+  it('asks before deleting a list, and never offers to delete the flight list', async () => {
+    const server = fakeServer();
+    renderLists();
+    pickListAction(i18n.t('lists.deleteList'));
+    fireEvent.click(
+      screen.getByRole('button', { name: i18n.t('lists.confirmDeleteList', { name: PACK }) }),
+    );
+    await waitFor(() => expect(server.state.lists.pack).toMatchObject({ removed: true }));
+    await waitFor(() => expect(location.hash).toBe('#/lists/flight'));
+
+    fireEvent.click(actionsButton(i18n.t('lists.presets.flight')));
+    expect(menuItem('lists.closeList')).not.toBeNull();
+    expect(menuItem('lists.deleteList')).toBeNull();
   });
 });
